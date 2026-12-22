@@ -66,3 +66,5 @@ Top level: `schema_version`, `captured_at` (ISO), `generator`, `sources` (with q
 - DC Vision Zero crash dashboard: https://dcvisionzero.github.io/Crash-Injury-Dashboard/
 - Ward 2022 boundaries (DCGIS): .../Administrative_Other_Boundaries_WebMercator/MapServer/53
 - D.C. Law Library: https://code.dccouncil.gov/
+
+Legislative correction (2026-12-22): B26-0057 is enacted as D.C. Law 26-155, effective 2026-08-14 and applicable 2027-10-01; it belongs in legislation.json, not pending bills. The lineage now starts with verified D.C. Law 21-155 (2016); the unsupported 2014-act entry was removed. Council Period 26 spans January 2, 2025 through January 2, 2027. Campaign/contact captures remain dated July where unverified.

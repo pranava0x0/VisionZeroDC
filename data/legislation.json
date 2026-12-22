@@ -3,13 +3,43 @@
   "captured_at": "2026-06-22",
   "source_title": "D.C. Law Library",
   "source_agency": "Council of the District of Columbia",
-  "methodology": "Hand-verified inventory of enacted traffic-safety laws and one codified fund that map to Vision Zero delivery questions. Each record summarizes legal requirements only; implementation status and compliance claims require separate source review.",
+  "methodology": "Hand-verified inventory of enacted traffic-safety laws and one codified fund that map to Vision Zero delivery questions. Each record summarizes legal requirements only; implementation status and compliance claims require separate source review. Insurance modernization was verified against D.C. Law 26-155 on 2026-12-22; other records retain their original capture date.",
   "caveats": [
     "This file is not legal advice.",
     "Dollar figures from press coverage are intentionally excluded until verified against OCFO, OAG, court, or budget primary sources.",
     "Delivery pointers are tracking prompts, not findings that an agency is compliant or non-compliant."
   ],
   "laws": [
+    {
+      "id": "bicycle-pedestrian-safety-2016",
+      "title": "Bicycle and Pedestrian Safety Amendment Act of 2016",
+      "citation": "D.C. Law 21-155",
+      "effective_date": "2016-10-08",
+      "status": "enacted",
+      "law_url": "https://code.dccouncil.gov/us/dc/council/laws/21-155",
+      "source_title": "D.C. Law Library: D.C. Law 21-155",
+      "verified_at": "2026-12-22",
+      "summary": "Requires crash and moving-infraction data publication, dangerous-location reports, a Complete Streets policy, and a Major Crash Review Task Force.",
+      "requirements": [
+        "The Mayor must publish crash and moving-infraction data as specified by the act.",
+        "DDOT must report dangerous collision locations and recommendations for bicycle and pedestrian safety.",
+        "DDOT must adopt a Complete Streets policy.",
+        "Establishes a Major Crash Review Task Force."
+      ],
+      "delivery_pointers": [
+        {
+          "label": "Compare reported dangerous locations with the High Injury Network",
+          "href": "hotspots.html",
+          "note": "Use the law as authority for reporting questions; the HIN join does not establish compliance with the reporting mandate."
+        }
+      ],
+      "tags": [
+        "accountability",
+        "bicycle safety",
+        "pedestrian safety",
+        "public data"
+      ]
+    },
     {
       "id": "vision-zero-enhancement-2020",
       "title": "Vision Zero Enhancement Omnibus Amendment Act of 2020",
@@ -37,7 +67,13 @@
           "note": "The law's reporting standard gives ANCs a concrete question: what safety project is promised for this corridor, and how does it reduce speed or increase safe access?"
         }
       ],
-      "tags": ["corridors", "speed management", "protected bike lanes", "right on red", "accountability"]
+      "tags": [
+        "corridors",
+        "speed management",
+        "protected bike lanes",
+        "right on red",
+        "accountability"
+      ]
     },
     {
       "id": "safer-streets-2022",
@@ -61,7 +97,12 @@
           "note": "Pair crash records near schools, stations, parks, and bike lanes with DDOT's published exception list before making any compliance claim."
         }
       ],
-      "tags": ["right on red", "bicycles", "intersections", "public list"]
+      "tags": [
+        "right on red",
+        "bicycles",
+        "intersections",
+        "public list"
+      ]
     },
     {
       "id": "safe-streets-students-2022",
@@ -85,7 +126,13 @@
           "note": "The law promises action plans for at least 25 schools a year; pair the school list with nearby crash records before claiming a given school zone is treated."
         }
       ],
-      "tags": ["school zones", "safe routes to school", "speed management", "education", "accountability"]
+      "tags": [
+        "school zones",
+        "safe routes to school",
+        "speed management",
+        "education",
+        "accountability"
+      ]
     },
     {
       "id": "steer-2024",
@@ -109,7 +156,12 @@
           "note": "Use STEER as legal authority context, not as a substitute for street-design fixes where the crash pattern points to speed management or infrastructure."
         }
       ],
-      "tags": ["repeat dangerous driving", "intelligent speed assistance", "education", "enforcement"]
+      "tags": [
+        "repeat dangerous driving",
+        "intelligent speed assistance",
+        "education",
+        "enforcement"
+      ]
     },
     {
       "id": "ate-revenue-designation-2022",
@@ -132,16 +184,21 @@
           "note": "Press-reported camera revenue figures are useful leads, but the site should wait for OCFO or budget source records before displaying dollar totals."
         }
       ],
-      "tags": ["automated enforcement", "funding", "budget", "implementation"]
+      "tags": [
+        "automated enforcement",
+        "funding",
+        "budget",
+        "implementation"
+      ]
     },
     {
       "id": "vision-zero-ped-bike-fund",
       "title": "Vision Zero Pedestrian and Bicycle Safety Fund",
-      "citation": "D.C. Code § 50-921.20",
+      "citation": "D.C. Code \u00a7 50-921.20",
       "effective_date": null,
       "status": "codified fund",
       "law_url": "https://code.dccouncil.gov/us/dc/council/code/sections/50-921.20",
-      "source_title": "D.C. Law Library: D.C. Code § 50-921.20",
+      "source_title": "D.C. Law Library: D.C. Code \u00a7 50-921.20",
       "summary": "A special fund for pedestrian and bicycle safety that receives specified automated-enforcement fines and DMV fees, and may be used only for safety and quality improvements including education, engineering, enforcement, traffic calming, and safe routes.",
       "requirements": [
         "$500,000 per fiscal year from automated traffic enforcement fines is deposited in the fund.",
@@ -155,7 +212,42 @@
           "note": "The code creates the fund and allowed uses; actual annual deposits and expenditures need budget and financial records."
         }
       ],
-      "tags": ["funding", "pedestrian safety", "bicycle safety", "automated enforcement"]
+      "tags": [
+        "funding",
+        "pedestrian safety",
+        "bicycle safety",
+        "automated enforcement"
+      ]
+    },
+    {
+      "id": "insurance-modernization-2026",
+      "title": "Motor Vehicle Insurance Modernization Amendment Act of 2026",
+      "citation": "D.C. Law 26-155",
+      "effective_date": "2026-08-14",
+      "status": "enacted; applies October 1, 2027",
+      "law_url": "https://code.dccouncil.gov/us/dc/council/laws/26-155",
+      "source_title": "D.C. Law Library: D.C. Law 26-155",
+      "verified_at": "2026-12-22",
+      "summary": "Raises mandatory motor-vehicle liability coverage minimums and establishes enhanced underinsured coverage with written waiver options. Enacted from B26-0057; effective August 14, 2026, with applicability beginning October 1, 2027.",
+      "requirements": [
+        "Increases mandatory minimum property-damage and bodily-injury liability coverage.",
+        "Insurers must include enhanced underinsured coverage unless the insured makes the written waiver provided by the law.",
+        "The act applies as of October 1, 2027; enactment does not establish that the new coverage requirements already apply.",
+        "The Commissioner must study consumer and compensation impacts and submit interim and final reports by December 31, 2030 and December 31, 2032."
+      ],
+      "delivery_pointers": [
+        {
+          "label": "Read the enacted law and applicability clause",
+          "href": "https://code.dccouncil.gov/us/dc/council/laws/26-155",
+          "note": "Check section 3 before describing the new coverage requirements as operational; the law applies October 1, 2027."
+        }
+      ],
+      "tags": [
+        "post-crash care",
+        "insurance",
+        "accountability"
+      ]
     }
-  ]
+  ],
+  "reviewed_at": "2026-12-22"
 }

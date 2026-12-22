@@ -5,7 +5,7 @@
     "methodology": "Organizations identified through Vision Zero DC network, DC ANC records, nonprofit directories, and public websites. Focus areas derived from each organization's stated mission and public materials.",
     "captured_at": "2026-06-07",
     "last_updated": "2026-06-07",
-    "notes": "This is a representative sample, not an exhaustive directory. Organizations added through council testimony, website visibility, and network recommendations. Future versions should integrate with DDOT and DC Council data systems for canonical listing."
+    "notes": "This is a representative sample, not an exhaustive directory. Organizations added through council testimony, website visibility, and network recommendations. Future versions should integrate with DDOT and DC Council data systems for canonical listing. Legislative correction 2026-12-22: insurance modernization is enacted; other organization details retain their original verification date."
   },
   "organizations": [
     {
@@ -15,7 +15,7 @@
       "description": "Advocates for life-saving changes and provides support to those affected by deadly crashes. Focuses on victim support and policy changes that might have prevented deaths.",
       "initiatives": [
         "Intelligent Speed Assistance (ISA) deployment",
-        "Motor Vehicle Insurance Modernization",
+        "Motor Vehicle Insurance Modernization — enacted as D.C. Law 26-155; applies October 1, 2027",
         "STEER Amendment Act (repeat speeder accountability)",
         "#StopSuperSpeeders campaign",
         "Safer Fleets Challenge for government vehicles"

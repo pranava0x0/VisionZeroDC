@@ -140,7 +140,7 @@
   function renderBills(doc) {
     const bills = billsLogic.bills(doc);
     const prov = doc._provenance || {};
-    els.billsNote.textContent = `${bills.length} tracked; sourced from DC Council LIMS. Statuses are advocacy-campaign references pending LIMS confirmation. Captured ${prov.captured_at || "n/a"}.`;
+    els.billsNote.textContent = `${bills.length} tracked; sourced from DC Council LIMS. Statuses are advocacy-campaign references pending LIMS confirmation. Captured ${prov.captured_at || "n/a"}.${prov.reviewed_at ? ` Legislative corrections reviewed ${prov.reviewed_at}.` : ""} ${prov.council_period || ""}.`;
     setHTML(els.billsGrid, bills
       .map((bill) => {
         const badge = bill.status_verified
@@ -247,7 +247,7 @@
       legislation = await response.json();
       const errors = logic.validateDoc(legislation);
       if (errors.length) throw new Error(errors.join("; "));
-      els.source.textContent = `Verified against ${legislation.source_title}; captured ${legislation.captured_at}.`;
+      els.source.textContent = `Verified against ${legislation.source_title}; original inventory captured ${legislation.captured_at}.${legislation.reviewed_at ? ` Legislative corrections reviewed ${legislation.reviewed_at}.` : ""}`;
       renderFilters();
       renderCards();
       renderCaveats();
