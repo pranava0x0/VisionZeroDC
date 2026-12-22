@@ -23,9 +23,14 @@ test("every unverified bill is badge-gated with a status note", () => {
   }
 });
 
-test("the flagship insurance-modernization bill is present", () => {
-  const ids = Bills.bills(doc).map((b) => b.id);
-  assert.ok(ids.includes("b26-0057-insurance-modernization"));
+test("enacted insurance modernization is absent from pending bills and linked in the lineage", () => {
+  assert.ok(!Bills.bills(doc).some((b) => b.bill_number === "B26-0057"));
+  const enacted = JSON.parse(readFileSync(new URL("../data/legislation.json", import.meta.url), "utf8"));
+  const law = enacted.laws.find((l) => l.id === "insurance-modernization-2026");
+  assert.equal(law.citation, "D.C. Law 26-155");
+  assert.equal(law.effective_date, "2026-08-14");
+  assert.match(law.status, /October 1, 2027/);
+  assert.ok(Bills.lineageEntries(doc).some((e) => e.law_id === law.id));
 });
 
 test("lineage entries in the tracker carry a law_id; others are verification-flagged", () => {

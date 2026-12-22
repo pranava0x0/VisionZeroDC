@@ -17,6 +17,8 @@ test("law tracker includes the verified enacted laws from the campaign sweep", (
   const ids = doc.laws.map((law) => law.id).sort();
   assert.deepEqual(ids, [
     "ate-revenue-designation-2022",
+    "bicycle-pedestrian-safety-2016",
+    "insurance-modernization-2026",
     "safe-streets-students-2022",
     "safer-streets-2022",
     "steer-2024",

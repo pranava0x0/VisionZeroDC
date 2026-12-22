@@ -109,6 +109,15 @@ Keep this current so a triggered move is mechanical:
 
 ---
 
+## Refresh recovery (December 22, 2026)
+
+Automated PR creation was blocked by the repository Actions setting, despite YAML
+write scopes. Enabled the setting allowing Actions to create PRs; the default
+workflow token remains read-only. Manual run 51169635378 succeeded and opened PR
+#18. The refresh workflow now validates all JS tests, pins the test Node version,
+and reports the retained branch and settings link if PR creation fails. A PR
+created by automation may need workflow approval: verify checks before merging.
+
 ## Decision log
 
 | Date | Decision | Rationale |
