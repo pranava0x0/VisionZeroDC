@@ -48,6 +48,7 @@ jobs:
           python3 tests/test_snapshot.py
           python3 tests/test_hotspots_pipeline.py
           python3 tests/test_refresh_workflow.py
+          python3 tests/test_baseline.py
 
       - name: Open PR if data changed
         env:

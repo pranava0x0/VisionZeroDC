@@ -49,3 +49,20 @@ test('corridor coverage, identifiers, audit dates and top features reconcile', (
     for (const key of ['crashes', 'fatalities', 'major_injuries', 'injuries', 'ksi']) assert.equal(f.properties.severity[key], c[key]);
   }
 });
+
+
+test('logical corridor ward allocations conserve all severity totals', () => {
+  assert.equal(new Set(hin.corridors.map(c => c.corridor_id)).size, hin.corridors.length);
+  const sourceIds = hin.corridors.flatMap(c => c.source_feature_ids);
+  assert.equal(new Set(sourceIds).size, sourceIds.length);
+  for (const c of hin.corridors) {
+    for (const key of ['crashes','fatalities','major_injuries','minor_injuries','injuries','ksi']) {
+      assert.equal(sum(Object.values(c.ward_metrics),key),c[key],`${c.corridor_id}: ${key}`);
+    }
+    for (const candidate of c.recommended_interventions) {
+      assert.equal(candidate.review_status,'unreviewed');
+      assert.equal(candidate.confidence,'low');
+      assert.ok(c.ksi>0);
+    }
+  }
+});

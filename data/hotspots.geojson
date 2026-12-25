@@ -6,16 +6,17 @@
     "source_title": "Crashes in DC x High Injury Network",
     "source_url": "https://opendata.dc.gov/datasets/DCGIS::crashes-in-dc",
     "hin_source_url": "https://opendata.dc.gov/datasets/high-injury-network",
-    "captured_at": "2026-12-22T21:05:38Z",
-    "method": "Each crash since 2022-01-01 is assigned to the nearest HIN corridor whose centerline passes within 25 m (point-to-segment, local equirectangular projection). KSI = people killed + seriously (major) injured. Injuries = all reported injured people (major + minor). Ward(s) are read from the joined crash records. Each corridor carries an `audit` block (date range, join-distance stats, and a sample of CRIMEID record IDs) and `totals` reports fetched/geocoded/joined/excluded counts so the figures are traceable back to source records. Recommended interventions are a screening suggestion ranked by the corridor's own mode mix and severity (each carries its trigger), not a DDOT plan; effect sizes come from data/countermeasures.json (research-grade until verified).",
+    "captured_at": "2026-12-25T06:26:40Z",
+    "method": "Each crash since 2022-01-01 is assigned to the nearest HIN corridor whose centerline passes within 25 m (point-to-segment, local equirectangular projection). KSI = people killed + seriously (major) injured. Injuries = all reported injured people (major + minor). Ward(s) are wards with joined crashes, not geometric coverage; ward_metrics contains only local counts. All source paths are retained and shared CORRIDORIDs are grouped. Length is computed from unique geometry, not summed source LENGTH_MI. Each corridor carries an `audit` block (date range, join-distance stats, and a sample of CRIMEID record IDs) and `totals` reports fetched/geocoded/joined/excluded counts so the figures are traceable back to source records. Recommended interventions are a unranked, unreviewed candidate supported by observed mode-specific KSI (each carries its trigger), not a DDOT plan; effect sizes come from data/countermeasures.json (research-grade until verified).",
     "caveats": "Counts are crashes within 25 m of the DDOT High Injury Network centerline, 2022-present, from the open, police-reported Crashes in DC dataset; they may differ from DDOT's curated figures. Ungeocoded crashes and crashes off the HIN are excluded. A crash near two corridors is assigned to the nearest.",
     "totals": {
-      "crashes_fetched": 95416,
-      "crashes_geocoded": 95416,
+      "crashes_fetched": 95494,
+      "crashes_geocoded": 95494,
       "crashes_ungeocoded": 0,
-      "crashes_joined_to_corridor": 32590,
-      "crashes_excluded_off_network": 62826,
-      "hin_corridors": 77,
+      "crashes_joined_to_corridor": 32595,
+      "crashes_excluded_off_network": 62899,
+      "hin_corridors": 59,
+      "hin_source_features": 77,
       "record_id_field": "CRIMEID"
     }
   },
@@ -33,7 +34,7 @@
           "major_injuries": 56,
           "fatalities": 6,
           "ksi": 62,
-          "crashes": 2623,
+          "crashes": 2628,
           "period": "2022-present"
         },
         "mode_breakdown": {
@@ -47,45 +48,66 @@
             "id": "automated_speed_camera",
             "name": "Automated speed enforcement",
             "effect": "A DDOT study reported injury crashes falling from 841 to 673 (about -20% injuries) around enforced locations; Portland measured -71% to -93% top-end speeding within 30 days of activation.",
-            "trigger": "6 traffic death(s) on this corridor"
+            "trigger": "6 deaths; assess speed evidence, existing cameras and enforcement burden",
+            "review_status": "unreviewed",
+            "confidence": "low",
+            "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
           },
           {
-            "id": "road_diet",
-            "name": "Road diet / lane rechannelization",
-            "effect": "FHWA cites ~19-47% total crash reductions for road diets; Seattle's Nickerson St saw roughly -93% aggressive (top-end) speeding.",
-            "trigger": "62 KSI concentrated on one arterial"
+            "id": "curb_extension",
+            "name": "Curb extensions / bump-outs",
+            "effect": "A standard component of low-cost Vision Zero packages (e.g. Hoboken's 60+ curb extensions) credited in its sustained zero-death record.",
+            "trigger": "16 pedestrian KSI; assess crossing conditions",
+            "review_status": "unreviewed",
+            "confidence": "low",
+            "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
           },
           {
-            "id": "protected_intersection",
-            "name": "Protected intersections",
-            "effect": "Widely deployed in Vision Zero programs to remove turning conflicts at high-injury intersections; effect varies by site (verify locally).",
-            "trigger": "turning conflicts: drivers/passengers are 56% of KSI"
+            "id": "daylighting",
+            "name": "Daylighting (clear-sight corners)",
+            "effect": "Core to Hoboken NJ's multi-year stretch with zero traffic deaths, deployed at 130+ intersections alongside high-visibility crosswalks and curb extensions.",
+            "trigger": "16 pedestrian KSI; assess crossing conditions",
+            "review_status": "unreviewed",
+            "confidence": "low",
+            "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
           },
           {
-            "id": "speed_limit_20",
-            "name": "20 mph default speed limit",
-            "effect": "Part of Hoboken's and London's Vision Zero approach; pedestrian survival probability is far higher in a 20 mph than a 30+ mph impact.",
-            "trigger": "speed is the key driver of crash severity"
+            "id": "leading_pedestrian_interval",
+            "name": "Leading pedestrian intervals",
+            "effect": "Seattle reported roughly -34% serious-injury/fatal pedestrian crashes and -48% pedestrian turning collisions at LPI locations.",
+            "trigger": "16 pedestrian KSI; assess crossing conditions",
+            "review_status": "unreviewed",
+            "confidence": "low",
+            "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
+          },
+          {
+            "id": "protected_bike_lane",
+            "name": "Protected bike lanes",
+            "effect": "physically separates people biking from traffic",
+            "trigger": "8 cyclist KSI; assess network gaps",
+            "review_status": "unreviewed",
+            "confidence": "low",
+            "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
           }
         ],
         "equity_notes": "Serves Ward 1, Ward 4. HIN Tier 1. Equity context is ward-level; pair with DC Equity Emphasis Areas before prioritizing.",
         "confidence": "high",
-        "confidence_note": "2623 crashes joined within 25 m; 62 KSI (6 killed). Counts from Open Data DC; corridor extent per DDOT HIN.",
+        "confidence_note": "2628 crashes joined within 25 m; 62 KSI (6 killed). Count-volume confidence only, not treatment confidence. Counts from Open Data DC; corridor extent per DDOT HIN.",
         "priority": "URGENT",
         "data_source": "Crashes in DC x DDOT High Injury Network (Open Data DC)",
-        "last_updated": "2026-12-22",
+        "last_updated": "2026-12-25",
         "audit": {
           "date_range": [
             "2022-01-01",
-            "2026-12-20"
+            "2026-12-22"
           ],
-          "mean_join_distance_m": 1.6,
-          "max_join_distance_m": 24.7,
+          "mean_join_distance_m": 1.4,
+          "max_join_distance_m": 24.9,
           "sample_record_ids": [
             "30749246009",
-            "30775016073",
             "30755499231",
             "30756016872",
+            "30775016073",
             "30758333597",
             "30759864468",
             "31042062349",
@@ -94,210 +116,222 @@
             "30826646624",
             "30872220113",
             "31115095797",
-            "31065446843",
             "31108932216",
+            "31065446843",
             "31189289816"
           ]
         }
       },
       "geometry": {
-        "type": "LineString",
+        "type": "MultiLineString",
         "coordinates": [
           [
-            -77.0219,
-            38.91627
+            [
+              -77.0266079349142,
+              38.984260266326274
+            ],
+            [
+              -77.02660009656134,
+              38.98428729275414
+            ]
           ],
           [
-            -77.0219,
-            38.91861
-          ],
-          [
-            -77.02193,
-            38.92008
-          ],
-          [
-            -77.02215,
-            38.92159
-          ],
-          [
-            -77.02253,
-            38.92426
-          ],
-          [
-            -77.02275,
-            38.92572
-          ],
-          [
-            -77.02291,
-            38.92686
-          ],
-          [
-            -77.02304,
-            38.92775
-          ],
-          [
-            -77.02318,
-            38.92871
-          ],
-          [
-            -77.02345,
-            38.93054
-          ],
-          [
-            -77.02366,
-            38.93204
-          ],
-          [
-            -77.02388,
-            38.93357
-          ],
-          [
-            -77.02402,
-            38.93451
-          ],
-          [
-            -77.02421,
-            38.93577
-          ],
-          [
-            -77.0245,
-            38.93762
-          ],
-          [
-            -77.0246,
-            38.93823
-          ],
-          [
-            -77.02466,
-            38.93856
-          ],
-          [
-            -77.02499,
-            38.93983
-          ],
-          [
-            -77.02554,
-            38.94198
-          ],
-          [
-            -77.02599,
-            38.94371
-          ],
-          [
-            -77.02634,
-            38.94507
-          ],
-          [
-            -77.02681,
-            38.94738
-          ],
-          [
-            -77.02703,
-            38.94892
-          ],
-          [
-            -77.02714,
-            38.94974
-          ],
-          [
-            -77.02725,
-            38.95055
-          ],
-          [
-            -77.02739,
-            38.95155
-          ],
-          [
-            -77.02757,
-            38.95291
-          ],
-          [
-            -77.02783,
-            38.95476
-          ],
-          [
-            -77.02803,
-            38.95622
-          ],
-          [
-            -77.02821,
-            38.9575
-          ],
-          [
-            -77.02824,
-            38.95829
-          ],
-          [
-            -77.02821,
-            38.95878
-          ],
-          [
-            -77.02815,
-            38.95957
-          ],
-          [
-            -77.02802,
-            38.96123
-          ],
-          [
-            -77.02788,
-            38.96279
-          ],
-          [
-            -77.02775,
-            38.96448
-          ],
-          [
-            -77.02764,
-            38.96572
-          ],
-          [
-            -77.02748,
-            38.96754
-          ],
-          [
-            -77.02736,
-            38.9689
-          ],
-          [
-            -77.02721,
-            38.97061
-          ],
-          [
-            -77.02702,
-            38.97238
-          ],
-          [
-            -77.02682,
-            38.97428
-          ],
-          [
-            -77.02651,
-            38.9772
-          ],
-          [
-            -77.02643,
-            38.97809
-          ],
-          [
-            -77.02646,
-            38.97931
-          ],
-          [
-            -77.02653,
-            38.98145
-          ],
-          [
-            -77.02657,
-            38.9833
-          ],
-          [
-            -77.02662,
-            38.98468
-          ],
-          [
-            -77.02662,
-            38.98481
+            [
+              -77.02189563151434,
+              38.916269122499585
+            ],
+            [
+              -77.02190096189105,
+              38.918607143987536
+            ],
+            [
+              -77.02193404878825,
+              38.92008180121026
+            ],
+            [
+              -77.02215338509767,
+              38.92159317682484
+            ],
+            [
+              -77.02253454323828,
+              38.92426109891893
+            ],
+            [
+              -77.02274650734846,
+              38.92571896426154
+            ],
+            [
+              -77.02291074754538,
+              38.9268563223076
+            ],
+            [
+              -77.02304216290736,
+              38.92775496602318
+            ],
+            [
+              -77.02318201870513,
+              38.92870945930785
+            ],
+            [
+              -77.02344729941701,
+              38.930540345712515
+            ],
+            [
+              -77.02366404490569,
+              38.93204450942159
+            ],
+            [
+              -77.02388219039332,
+              38.93356903078624
+            ],
+            [
+              -77.02402379553801,
+              38.93451352244747
+            ],
+            [
+              -77.02421233785306,
+              38.93576915078491
+            ],
+            [
+              -77.02450143796453,
+              38.93761768368923
+            ],
+            [
+              -77.02459726807116,
+              38.9382290567091
+            ],
+            [
+              -77.02465793848837,
+              38.93856135998846
+            ],
+            [
+              -77.0249875772699,
+              38.93983416210206
+            ],
+            [
+              -77.02554108444677,
+              38.94197603421359
+            ],
+            [
+              -77.02598938981582,
+              38.94371138227013
+            ],
+            [
+              -77.02633894821135,
+              38.9450681321135
+            ],
+            [
+              -77.02681381079239,
+              38.94737981985675
+            ],
+            [
+              -77.02702630757364,
+              38.94891766445055
+            ],
+            [
+              -77.02713771404869,
+              38.94974180597264
+            ],
+            [
+              -77.02725003881187,
+              38.950547119747085
+            ],
+            [
+              -77.0273857671242,
+              38.95154557241012
+            ],
+            [
+              -77.02757454949557,
+              38.95291360719926
+            ],
+            [
+              -77.02782988810931,
+              38.95476393540553
+            ],
+            [
+              -77.028031322407,
+              38.956223947187745
+            ],
+            [
+              -77.02820557737265,
+              38.957495962312855
+            ],
+            [
+              -77.02824027528268,
+              38.958293905847654
+            ],
+            [
+              -77.02821150833131,
+              38.95878017875252
+            ],
+            [
+              -77.02814870998415,
+              38.959572380311855
+            ],
+            [
+              -77.0280160978179,
+              38.96122533747273
+            ],
+            [
+              -77.02788390589448,
+              38.96278848154961
+            ],
+            [
+              -77.02775348793772,
+              38.96447737975531
+            ],
+            [
+              -77.02764215964066,
+              38.96571739172079
+            ],
+            [
+              -77.027479128761,
+              38.96754285954047
+            ],
+            [
+              -77.02735848806593,
+              38.96890052212045
+            ],
+            [
+              -77.027207976968,
+              38.9706141049303
+            ],
+            [
+              -77.02702482047516,
+              38.972379762113356
+            ],
+            [
+              -77.02682347091695,
+              38.974276942762245
+            ],
+            [
+              -77.02651101176455,
+              38.977202256738046
+            ],
+            [
+              -77.02643021019605,
+              38.9780903961391
+            ],
+            [
+              -77.02645859026823,
+              38.97930559930013
+            ],
+            [
+              -77.02652794275299,
+              38.981450981768205
+            ],
+            [
+              -77.02656845078052,
+              38.98330207138139
+            ],
+            [
+              -77.0266199206059,
+              38.984682123692984
+            ],
+            [
+              -77.02662415224589,
+              38.98480668110755
+            ]
           ]
         ]
       }
@@ -309,13 +343,13 @@
         "rank": 2,
         "corridor_name": "Connecticut Ave NW",
         "location_scope": "17th St NW/K St NW Service Rd/K St NW To Chevy Chase Cir NW",
-        "ward": "Ward 2, Ward 3",
+        "ward": "Ward 1, Ward 2, Ward 3",
         "severity": {
           "injuries": 409,
           "major_injuries": 38,
           "fatalities": 7,
           "ksi": 45,
-          "crashes": 1343,
+          "crashes": 1346,
           "period": "2022-present"
         },
         "mode_breakdown": {
@@ -329,261 +363,294 @@
             "id": "automated_speed_camera",
             "name": "Automated speed enforcement",
             "effect": "A DDOT study reported injury crashes falling from 841 to 673 (about -20% injuries) around enforced locations; Portland measured -71% to -93% top-end speeding within 30 days of activation.",
-            "trigger": "7 traffic death(s) on this corridor"
+            "trigger": "7 deaths; assess speed evidence, existing cameras and enforcement burden",
+            "review_status": "unreviewed",
+            "confidence": "low",
+            "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
           },
           {
-            "id": "road_diet",
-            "name": "Road diet / lane rechannelization",
-            "effect": "FHWA cites ~19-47% total crash reductions for road diets; Seattle's Nickerson St saw roughly -93% aggressive (top-end) speeding.",
-            "trigger": "45 KSI concentrated on one arterial"
+            "id": "curb_extension",
+            "name": "Curb extensions / bump-outs",
+            "effect": "A standard component of low-cost Vision Zero packages (e.g. Hoboken's 60+ curb extensions) credited in its sustained zero-death record.",
+            "trigger": "16 pedestrian KSI; assess crossing conditions",
+            "review_status": "unreviewed",
+            "confidence": "low",
+            "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
           },
           {
-            "id": "protected_intersection",
-            "name": "Protected intersections",
-            "effect": "Widely deployed in Vision Zero programs to remove turning conflicts at high-injury intersections; effect varies by site (verify locally).",
-            "trigger": "turning conflicts: drivers/passengers are 53% of KSI"
+            "id": "daylighting",
+            "name": "Daylighting (clear-sight corners)",
+            "effect": "Core to Hoboken NJ's multi-year stretch with zero traffic deaths, deployed at 130+ intersections alongside high-visibility crosswalks and curb extensions.",
+            "trigger": "16 pedestrian KSI; assess crossing conditions",
+            "review_status": "unreviewed",
+            "confidence": "low",
+            "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
           },
           {
-            "id": "speed_limit_20",
-            "name": "20 mph default speed limit",
-            "effect": "Part of Hoboken's and London's Vision Zero approach; pedestrian survival probability is far higher in a 20 mph than a 30+ mph impact.",
-            "trigger": "speed is the key driver of crash severity"
+            "id": "leading_pedestrian_interval",
+            "name": "Leading pedestrian intervals",
+            "effect": "Seattle reported roughly -34% serious-injury/fatal pedestrian crashes and -48% pedestrian turning collisions at LPI locations.",
+            "trigger": "16 pedestrian KSI; assess crossing conditions",
+            "review_status": "unreviewed",
+            "confidence": "low",
+            "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
+          },
+          {
+            "id": "protected_bike_lane",
+            "name": "Protected bike lanes",
+            "effect": "physically separates people biking from traffic",
+            "trigger": "3 cyclist KSI; assess network gaps",
+            "review_status": "unreviewed",
+            "confidence": "low",
+            "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
           }
         ],
-        "equity_notes": "Serves Ward 2, Ward 3. HIN Tier 2. Equity context is ward-level; pair with DC Equity Emphasis Areas before prioritizing.",
+        "equity_notes": "Serves Ward 1, Ward 2, Ward 3. HIN Tier 2. Equity context is ward-level; pair with DC Equity Emphasis Areas before prioritizing.",
         "confidence": "high",
-        "confidence_note": "1343 crashes joined within 25 m; 45 KSI (7 killed). Counts from Open Data DC; corridor extent per DDOT HIN.",
+        "confidence_note": "1346 crashes joined within 25 m; 45 KSI (7 killed). Count-volume confidence only, not treatment confidence. Counts from Open Data DC; corridor extent per DDOT HIN.",
         "priority": "URGENT",
         "data_source": "Crashes in DC x DDOT High Injury Network (Open Data DC)",
-        "last_updated": "2026-12-22",
+        "last_updated": "2026-12-25",
         "audit": {
           "date_range": [
             "2022-01-01",
             "2026-12-20"
           ],
-          "mean_join_distance_m": 1.6,
-          "max_join_distance_m": 24.7,
+          "mean_join_distance_m": 1.4,
+          "max_join_distance_m": 24.8,
           "sample_record_ids": [
             "30750475810",
             "31310322218",
             "31345193083",
             "31313084616",
-            "31347610613",
             "31382163783",
             "31386329040",
+            "31347610613",
             "31414837235",
             "31401847929",
             "31408431068",
             "31464191571",
             "31467845878",
             "31472447697",
-            "31554108156",
-            "31511529589"
+            "31511529589",
+            "31554108156"
           ]
         }
       },
       "geometry": {
-        "type": "LineString",
+        "type": "MultiLineString",
         "coordinates": [
           [
-            -77.03945,
-            38.90253
+            [
+              -77.05938315569222,
+              38.93708224816723
+            ],
+            [
+              -77.05939969652941,
+              38.93709844119065
+            ]
           ],
           [
-            -77.03946,
-            38.90274
-          ],
-          [
-            -77.0396,
-            38.90303
-          ],
-          [
-            -77.03993,
-            38.9036
-          ],
-          [
-            -77.04104,
-            38.90552
-          ],
-          [
-            -77.04159,
-            38.90647
-          ],
-          [
-            -77.04312,
-            38.90909
-          ],
-          [
-            -77.04521,
-            38.91269
-          ],
-          [
-            -77.04625,
-            38.91477
-          ],
-          [
-            -77.0465,
-            38.91636
-          ],
-          [
-            -77.04678,
-            38.91684
-          ],
-          [
-            -77.04757,
-            38.9184
-          ],
-          [
-            -77.04774,
-            38.91855
-          ],
-          [
-            -77.04785,
-            38.9186
-          ],
-          [
-            -77.04831,
-            38.91872
-          ],
-          [
-            -77.04871,
-            38.91885
-          ],
-          [
-            -77.04889,
-            38.91902
-          ],
-          [
-            -77.04909,
-            38.91938
-          ],
-          [
-            -77.05015,
-            38.92118
-          ],
-          [
-            -77.05143,
-            38.92339
-          ],
-          [
-            -77.05234,
-            38.92495
-          ],
-          [
-            -77.05316,
-            38.92637
-          ],
-          [
-            -77.05411,
-            38.92801
-          ],
-          [
-            -77.05482,
-            38.92923
-          ],
-          [
-            -77.05576,
-            38.93083
-          ],
-          [
-            -77.05677,
-            38.93258
-          ],
-          [
-            -77.05759,
-            38.93399
-          ],
-          [
-            -77.05851,
-            38.93557
-          ],
-          [
-            -77.0594,
-            38.9371
-          ],
-          [
-            -77.06031,
-            38.93867
-          ],
-          [
-            -77.06123,
-            38.94024
-          ],
-          [
-            -77.06174,
-            38.94112
-          ],
-          [
-            -77.06299,
-            38.94328
-          ],
-          [
-            -77.06399,
-            38.94499
-          ],
-          [
-            -77.06467,
-            38.94617
-          ],
-          [
-            -77.06562,
-            38.9478
-          ],
-          [
-            -77.06626,
-            38.94891
-          ],
-          [
-            -77.06765,
-            38.95129
-          ],
-          [
-            -77.06843,
-            38.95264
-          ],
-          [
-            -77.06928,
-            38.95409
-          ],
-          [
-            -77.06974,
-            38.95489
-          ],
-          [
-            -77.07055,
-            38.95627
-          ],
-          [
-            -77.07146,
-            38.95784
-          ],
-          [
-            -77.07224,
-            38.95918
-          ],
-          [
-            -77.07291,
-            38.96032
-          ],
-          [
-            -77.07371,
-            38.96171
-          ],
-          [
-            -77.07469,
-            38.96339
-          ],
-          [
-            -77.07576,
-            38.96522
-          ],
-          [
-            -77.07632,
-            38.96619
-          ],
-          [
-            -77.07694,
-            38.96726
+            [
+              -77.03944812470442,
+              38.902530886290535
+            ],
+            [
+              -77.0394568882614,
+              38.90274257971741
+            ],
+            [
+              -77.03959899378509,
+              38.90302925050526
+            ],
+            [
+              -77.03992932344349,
+              38.903602717196655
+            ],
+            [
+              -77.04103898832012,
+              38.905516889801035
+            ],
+            [
+              -77.04159323631772,
+              38.90646746313472
+            ],
+            [
+              -77.04311882569952,
+              38.90909125009437
+            ],
+            [
+              -77.04520914003814,
+              38.912690498548464
+            ],
+            [
+              -77.0462492926523,
+              38.914772142907644
+            ],
+            [
+              -77.04650004038913,
+              38.9163569457029
+            ],
+            [
+              -77.04677673366926,
+              38.91684272499687
+            ],
+            [
+              -77.04757160412007,
+              38.918399015143116
+            ],
+            [
+              -77.04773854820952,
+              38.91855293367038
+            ],
+            [
+              -77.04785281083173,
+              38.91859933568962
+            ],
+            [
+              -77.04830801612222,
+              38.91872287240614
+            ],
+            [
+              -77.04871142208921,
+              38.91884604249494
+            ],
+            [
+              -77.04889008028186,
+              38.91902437336323
+            ],
+            [
+              -77.04909199054582,
+              38.91937947995933
+            ],
+            [
+              -77.05014603655145,
+              38.92118418697361
+            ],
+            [
+              -77.0514305214542,
+              38.92339156917618
+            ],
+            [
+              -77.05233958002361,
+              38.92495275816722
+            ],
+            [
+              -77.05316126919593,
+              38.926368675254345
+            ],
+            [
+              -77.05411313192394,
+              38.92800531982133
+            ],
+            [
+              -77.05482344891536,
+              38.92922669638951
+            ],
+            [
+              -77.05575586960785,
+              38.930828473689566
+            ],
+            [
+              -77.05677255117516,
+              38.932577345693765
+            ],
+            [
+              -77.0575942778848,
+              38.93399328189615
+            ],
+            [
+              -77.05851169638973,
+              38.935573963791086
+            ],
+            [
+              -77.05939969652941,
+              38.93709844119065
+            ],
+            [
+              -77.06031245591194,
+              38.93866730955592
+            ],
+            [
+              -77.06122641388723,
+              38.94024193502556
+            ],
+            [
+              -77.06174001023119,
+              38.941123396730426
+            ],
+            [
+              -77.06299448905442,
+              38.94328462735987
+            ],
+            [
+              -77.06398539633703,
+              38.94499305158108
+            ],
+            [
+              -77.06467421189211,
+              38.94617311832853
+            ],
+            [
+              -77.06562209565841,
+              38.94780020677359
+            ],
+            [
+              -77.0662629118115,
+              38.948912097801156
+            ],
+            [
+              -77.06765146068157,
+              38.95128786651819
+            ],
+            [
+              -77.06843275598278,
+              38.952635096608546
+            ],
+            [
+              -77.06928083234841,
+              38.954092720293836
+            ],
+            [
+              -77.06974158932428,
+              38.95488877659117
+            ],
+            [
+              -77.07054639940752,
+              38.95627106302723
+            ],
+            [
+              -77.07146126346865,
+              38.95783839620408
+            ],
+            [
+              -77.0722375977265,
+              38.959177087647234
+            ],
+            [
+              -77.0729064616586,
+              38.96032396471102
+            ],
+            [
+              -77.07371110385887,
+              38.96170857921953
+            ],
+            [
+              -77.07468963188123,
+              38.96338681809016
+            ],
+            [
+              -77.07575611801872,
+              38.96521994223966
+            ],
+            [
+              -77.07632001832414,
+              38.96619120554651
+            ],
+            [
+              -77.07693924365743,
+              38.9672581620285
+            ]
           ]
         ]
       }
@@ -597,7 +664,7 @@
         "location_scope": "5th St SE To Bowen Rd SE/Burns St SE/Stanley St SE",
         "ward": "Ward 7, Ward 8",
         "severity": {
-          "injuries": 619,
+          "injuries": 621,
           "major_injuries": 35,
           "fatalities": 2,
           "ksi": 37,
@@ -615,40 +682,52 @@
             "id": "automated_speed_camera",
             "name": "Automated speed enforcement",
             "effect": "A DDOT study reported injury crashes falling from 841 to 673 (about -20% injuries) around enforced locations; Portland measured -71% to -93% top-end speeding within 30 days of activation.",
-            "trigger": "2 traffic death(s) on this corridor"
+            "trigger": "2 deaths; assess speed evidence, existing cameras and enforcement burden",
+            "review_status": "unreviewed",
+            "confidence": "low",
+            "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
           },
           {
-            "id": "protected_intersection",
-            "name": "Protected intersections",
-            "effect": "Widely deployed in Vision Zero programs to remove turning conflicts at high-injury intersections; effect varies by site (verify locally).",
-            "trigger": "turning conflicts: drivers/passengers are 76% of KSI"
+            "id": "curb_extension",
+            "name": "Curb extensions / bump-outs",
+            "effect": "A standard component of low-cost Vision Zero packages (e.g. Hoboken's 60+ curb extensions) credited in its sustained zero-death record.",
+            "trigger": "9 pedestrian KSI; assess crossing conditions",
+            "review_status": "unreviewed",
+            "confidence": "low",
+            "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
           },
           {
-            "id": "road_diet",
-            "name": "Road diet / lane rechannelization",
-            "effect": "FHWA cites ~19-47% total crash reductions for road diets; Seattle's Nickerson St saw roughly -93% aggressive (top-end) speeding.",
-            "trigger": "37 KSI concentrated on one arterial"
+            "id": "daylighting",
+            "name": "Daylighting (clear-sight corners)",
+            "effect": "Core to Hoboken NJ's multi-year stretch with zero traffic deaths, deployed at 130+ intersections alongside high-visibility crosswalks and curb extensions.",
+            "trigger": "9 pedestrian KSI; assess crossing conditions",
+            "review_status": "unreviewed",
+            "confidence": "low",
+            "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
           },
           {
-            "id": "speed_limit_20",
-            "name": "20 mph default speed limit",
-            "effect": "Part of Hoboken's and London's Vision Zero approach; pedestrian survival probability is far higher in a 20 mph than a 30+ mph impact.",
-            "trigger": "speed is the key driver of crash severity"
+            "id": "leading_pedestrian_interval",
+            "name": "Leading pedestrian intervals",
+            "effect": "Seattle reported roughly -34% serious-injury/fatal pedestrian crashes and -48% pedestrian turning collisions at LPI locations.",
+            "trigger": "9 pedestrian KSI; assess crossing conditions",
+            "review_status": "unreviewed",
+            "confidence": "low",
+            "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
           }
         ],
         "equity_notes": "Serves Ward 7, Ward 8. HIN Tier 1. Equity context is ward-level; pair with DC Equity Emphasis Areas before prioritizing.",
         "confidence": "high",
-        "confidence_note": "1557 crashes joined within 25 m; 37 KSI (2 killed). Counts from Open Data DC; corridor extent per DDOT HIN.",
+        "confidence_note": "1557 crashes joined within 25 m; 37 KSI (2 killed). Count-volume confidence only, not treatment confidence. Counts from Open Data DC; corridor extent per DDOT HIN.",
         "priority": "URGENT",
         "data_source": "Crashes in DC x DDOT High Injury Network (Open Data DC)",
-        "last_updated": "2026-12-22",
+        "last_updated": "2026-12-25",
         "audit": {
           "date_range": [
             "2022-01-03",
-            "2026-12-19"
+            "2026-12-20"
           ],
-          "mean_join_distance_m": 2.0,
-          "max_join_distance_m": 24.6,
+          "mean_join_distance_m": 1.8,
+          "max_join_distance_m": 24.5,
           "sample_record_ids": [
             "30773642436",
             "30766286790",
@@ -656,212 +735,224 @@
             "30769225336",
             "30782221977",
             "31115353839",
-            "31064359817",
             "31093260696",
             "31108566928",
             "31112000122",
+            "31064359817",
             "31214459043",
             "31205182144",
-            "31307567066",
             "31279939608",
-            "31292517848"
+            "31292517848",
+            "31307567066"
           ]
         }
       },
       "geometry": {
-        "type": "LineString",
+        "type": "MultiLineString",
         "coordinates": [
           [
-            -76.99951,
-            38.84307
+            [
+              -76.95749306320693,
+              38.86225069669647
+            ],
+            [
+              -76.95750022576303,
+              38.86224225210803
+            ]
           ],
           [
-            -76.99755,
-            38.84316
-          ],
-          [
-            -76.99533,
-            38.84351
-          ],
-          [
-            -76.99309,
-            38.84389
-          ],
-          [
-            -76.98991,
-            38.84444
-          ],
-          [
-            -76.98709,
-            38.845
-          ],
-          [
-            -76.98518,
-            38.84551
-          ],
-          [
-            -76.98268,
-            38.84622
-          ],
-          [
-            -76.98026,
-            38.84693
-          ],
-          [
-            -76.97957,
-            38.84722
-          ],
-          [
-            -76.97887,
-            38.84767
-          ],
-          [
-            -76.97814,
-            38.8484
-          ],
-          [
-            -76.97735,
-            38.84946
-          ],
-          [
-            -76.97638,
-            38.85021
-          ],
-          [
-            -76.97519,
-            38.85072
-          ],
-          [
-            -76.97349,
-            38.85113
-          ],
-          [
-            -76.97273,
-            38.85121
-          ],
-          [
-            -76.97232,
-            38.85127
-          ],
-          [
-            -76.97193,
-            38.85139
-          ],
-          [
-            -76.97146,
-            38.8516
-          ],
-          [
-            -76.97028,
-            38.85239
-          ],
-          [
-            -76.96998,
-            38.85298
-          ],
-          [
-            -76.96998,
-            38.85513
-          ],
-          [
-            -76.96862,
-            38.85842
-          ],
-          [
-            -76.96701,
-            38.85988
-          ],
-          [
-            -76.96422,
-            38.86094
-          ],
-          [
-            -76.96218,
-            38.86166
-          ],
-          [
-            -76.96039,
-            38.86182
-          ],
-          [
-            -76.95913,
-            38.86192
-          ],
-          [
-            -76.95865,
-            38.86198
-          ],
-          [
-            -76.95769,
-            38.8622
-          ],
-          [
-            -76.95731,
-            38.86231
-          ],
-          [
-            -76.95667,
-            38.8627
-          ],
-          [
-            -76.95593,
-            38.86374
-          ],
-          [
-            -76.95533,
-            38.86416
-          ],
-          [
-            -76.95348,
-            38.86482
-          ],
-          [
-            -76.95138,
-            38.86557
-          ],
-          [
-            -76.95047,
-            38.8663
-          ],
-          [
-            -76.94969,
-            38.86719
-          ],
-          [
-            -76.94794,
-            38.86908
-          ],
-          [
-            -76.94751,
-            38.8694
-          ],
-          [
-            -76.9468,
-            38.86984
-          ],
-          [
-            -76.94562,
-            38.87032
-          ],
-          [
-            -76.94376,
-            38.87073
-          ],
-          [
-            -76.94055,
-            38.87138
-          ],
-          [
-            -76.93982,
-            38.87153
-          ],
-          [
-            -76.93912,
-            38.87179
-          ],
-          [
-            -76.93823,
-            38.87223
+            [
+              -76.99951482126258,
+              38.84306603034494
+            ],
+            [
+              -76.99755022680901,
+              38.843164805830966
+            ],
+            [
+              -76.9953344060992,
+              38.84350913127749
+            ],
+            [
+              -76.99309079930829,
+              38.843890707972015
+            ],
+            [
+              -76.98990972010064,
+              38.84443607474182
+            ],
+            [
+              -76.98709016547693,
+              38.84500436324636
+            ],
+            [
+              -76.98518499530915,
+              38.84551491584442
+            ],
+            [
+              -76.9826799310065,
+              38.846221643836444
+            ],
+            [
+              -76.98026432518708,
+              38.84692617112791
+            ],
+            [
+              -76.97957214139166,
+              38.84722233972526
+            ],
+            [
+              -76.97887046115918,
+              38.84766894345673
+            ],
+            [
+              -76.97813815881716,
+              38.848395789789144
+            ],
+            [
+              -76.9773518223252,
+              38.8494559332126
+            ],
+            [
+              -76.97638170031694,
+              38.85021290021088
+            ],
+            [
+              -76.97518561620387,
+              38.8507215387375
+            ],
+            [
+              -76.97348657601175,
+              38.85112753583361
+            ],
+            [
+              -76.97273207895503,
+              38.8512124016932
+            ],
+            [
+              -76.97232112509175,
+              38.85127473345209
+            ],
+            [
+              -76.9719336529064,
+              38.85138562488076
+            ],
+            [
+              -76.97145823611969,
+              38.85160414436186
+            ],
+            [
+              -76.97028006432821,
+              38.852392358716045
+            ],
+            [
+              -76.96998305079352,
+              38.8529756689213
+            ],
+            [
+              -76.96997899861134,
+              38.855127089539806
+            ],
+            [
+              -76.96861742411886,
+              38.85842117578716
+            ],
+            [
+              -76.96701096535844,
+              38.859882757919934
+            ],
+            [
+              -76.96421576037228,
+              38.860943980036055
+            ],
+            [
+              -76.96217554412553,
+              38.86166338008969
+            ],
+            [
+              -76.96039323318477,
+              38.861820796841215
+            ],
+            [
+              -76.9591297859962,
+              38.86191972433019
+            ],
+            [
+              -76.95864593844792,
+              38.861983333591255
+            ],
+            [
+              -76.9576885561081,
+              38.8622025258064
+            ],
+            [
+              -76.95730803040696,
+              38.862313280952655
+            ],
+            [
+              -76.95666646483892,
+              38.86270349116047
+            ],
+            [
+              -76.95593013957517,
+              38.863744296924864
+            ],
+            [
+              -76.95532634185662,
+              38.86415575217587
+            ],
+            [
+              -76.95348393826285,
+              38.86481805226968
+            ],
+            [
+              -76.95138425594558,
+              38.86556786828621
+            ],
+            [
+              -76.95046884854037,
+              38.86630302066901
+            ],
+            [
+              -76.94968997389998,
+              38.86719370990715
+            ],
+            [
+              -76.9479433425271,
+              38.86907651315904
+            ],
+            [
+              -76.94751444431161,
+              38.86939620982157
+            ],
+            [
+              -76.94680049444023,
+              38.86983550705226
+            ],
+            [
+              -76.94561770277642,
+              38.87032194690826
+            ],
+            [
+              -76.9437589987589,
+              38.87073410206852
+            ],
+            [
+              -76.94055390138439,
+              38.8713771561703
+            ],
+            [
+              -76.93982213835542,
+              38.87153289707652
+            ],
+            [
+              -76.93911966798659,
+              38.87179341644035
+            ],
+            [
+              -76.93822786897888,
+              38.8722293955051
+            ]
           ]
         ]
       }
@@ -875,15 +966,15 @@
         "location_scope": "Thomas Cir NW To Iowa Ave NW",
         "ward": "Ward 1, Ward 2, Ward 4",
         "severity": {
-          "injuries": 476,
-          "major_injuries": 34,
+          "injuries": 477,
+          "major_injuries": 35,
           "fatalities": 1,
-          "ksi": 35,
-          "crashes": 1435,
+          "ksi": 36,
+          "crashes": 1436,
           "period": "2022-present"
         },
         "mode_breakdown": {
-          "pedestrian_ksi": 17,
+          "pedestrian_ksi": 18,
           "cyclist_ksi": 11,
           "driver_ksi": 7,
           "passenger_ksi": 0
@@ -893,249 +984,272 @@
             "id": "automated_speed_camera",
             "name": "Automated speed enforcement",
             "effect": "A DDOT study reported injury crashes falling from 841 to 673 (about -20% injuries) around enforced locations; Portland measured -71% to -93% top-end speeding within 30 days of activation.",
-            "trigger": "1 traffic death(s) on this corridor"
-          },
-          {
-            "id": "leading_pedestrian_interval",
-            "name": "Leading pedestrian intervals",
-            "effect": "Seattle reported roughly -34% serious-injury/fatal pedestrian crashes and -48% pedestrian turning collisions at LPI locations.",
-            "trigger": "pedestrians are 49% of KSI here"
-          },
-          {
-            "id": "road_diet",
-            "name": "Road diet / lane rechannelization",
-            "effect": "FHWA cites ~19-47% total crash reductions for road diets; Seattle's Nickerson St saw roughly -93% aggressive (top-end) speeding.",
-            "trigger": "35 KSI concentrated on one arterial"
+            "trigger": "1 deaths; assess speed evidence, existing cameras and enforcement burden",
+            "review_status": "unreviewed",
+            "confidence": "low",
+            "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
           },
           {
             "id": "curb_extension",
             "name": "Curb extensions / bump-outs",
             "effect": "A standard component of low-cost Vision Zero packages (e.g. Hoboken's 60+ curb extensions) credited in its sustained zero-death record.",
-            "trigger": "17 pedestrian KSI on this corridor"
+            "trigger": "18 pedestrian KSI; assess crossing conditions",
+            "review_status": "unreviewed",
+            "confidence": "low",
+            "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
+          },
+          {
+            "id": "daylighting",
+            "name": "Daylighting (clear-sight corners)",
+            "effect": "Core to Hoboken NJ's multi-year stretch with zero traffic deaths, deployed at 130+ intersections alongside high-visibility crosswalks and curb extensions.",
+            "trigger": "18 pedestrian KSI; assess crossing conditions",
+            "review_status": "unreviewed",
+            "confidence": "low",
+            "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
+          },
+          {
+            "id": "leading_pedestrian_interval",
+            "name": "Leading pedestrian intervals",
+            "effect": "Seattle reported roughly -34% serious-injury/fatal pedestrian crashes and -48% pedestrian turning collisions at LPI locations.",
+            "trigger": "18 pedestrian KSI; assess crossing conditions",
+            "review_status": "unreviewed",
+            "confidence": "low",
+            "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
+          },
+          {
+            "id": "protected_bike_lane",
+            "name": "Protected bike lanes",
+            "effect": "physically separates people biking from traffic",
+            "trigger": "11 cyclist KSI; assess network gaps",
+            "review_status": "unreviewed",
+            "confidence": "low",
+            "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
           }
         ],
         "equity_notes": "Serves Ward 1, Ward 2, Ward 4. HIN Tier 2. Equity context is ward-level; pair with DC Equity Emphasis Areas before prioritizing.",
         "confidence": "high",
-        "confidence_note": "1435 crashes joined within 25 m; 35 KSI (1 killed). Counts from Open Data DC; corridor extent per DDOT HIN.",
+        "confidence_note": "1436 crashes joined within 25 m; 36 KSI (1 killed). Count-volume confidence only, not treatment confidence. Counts from Open Data DC; corridor extent per DDOT HIN.",
         "priority": "HIGH",
         "data_source": "Crashes in DC x DDOT High Injury Network (Open Data DC)",
-        "last_updated": "2026-12-22",
+        "last_updated": "2026-12-25",
         "audit": {
           "date_range": [
             "2022-01-01",
             "2026-12-20"
           ],
-          "mean_join_distance_m": 1.7,
-          "max_join_distance_m": 24.6,
+          "mean_join_distance_m": 1.5,
+          "max_join_distance_m": 24.9,
           "sample_record_ids": [
             "30749384345",
             "30750292922",
-            "31041743484",
             "31040242988",
+            "31041743484",
             "31116001517",
             "31088311934",
             "31112628176",
-            "31129228330",
             "31201298160",
             "31202282327",
+            "31129228330",
             "31302372485",
             "31303370545",
             "31303372704",
-            "31342910860",
+            "31316168319",
             "31345529867"
           ]
         }
       },
       "geometry": {
-        "type": "LineString",
+        "type": "MultiLineString",
         "coordinates": [
           [
-            -77.03196,
-            38.906
-          ],
-          [
-            -77.03195,
-            38.90897
-          ],
-          [
-            -77.03195,
-            38.90975
-          ],
-          [
-            -77.03196,
-            38.91072
-          ],
-          [
-            -77.03195,
-            38.91179
-          ],
-          [
-            -77.03195,
-            38.91271
-          ],
-          [
-            -77.03195,
-            38.91401
-          ],
-          [
-            -77.03195,
-            38.91488
-          ],
-          [
-            -77.03196,
-            38.91567
-          ],
-          [
-            -77.03195,
-            38.91701
-          ],
-          [
-            -77.03195,
-            38.91911
-          ],
-          [
-            -77.03195,
-            38.91998
-          ],
-          [
-            -77.03187,
-            38.92033
-          ],
-          [
-            -77.03184,
-            38.92069
-          ],
-          [
-            -77.03192,
-            38.92159
-          ],
-          [
-            -77.03201,
-            38.92244
-          ],
-          [
-            -77.03207,
-            38.92302
-          ],
-          [
-            -77.03215,
-            38.92381
-          ],
-          [
-            -77.03224,
-            38.92476
-          ],
-          [
-            -77.03233,
-            38.92559
-          ],
-          [
-            -77.03239,
-            38.92619
-          ],
-          [
-            -77.03249,
-            38.92729
-          ],
-          [
-            -77.03256,
-            38.92784
-          ],
-          [
-            -77.03262,
-            38.92848
-          ],
-          [
-            -77.03266,
-            38.92895
-          ],
-          [
-            -77.03272,
-            38.92946
-          ],
-          [
-            -77.03275,
-            38.93029
-          ],
-          [
-            -77.03272,
-            38.93116
-          ],
-          [
-            -77.03274,
-            38.93183
-          ],
-          [
-            -77.03273,
-            38.93309
-          ],
-          [
-            -77.03273,
-            38.93359
-          ],
-          [
-            -77.03273,
-            38.93421
-          ],
-          [
-            -77.03273,
-            38.93494
-          ],
-          [
-            -77.03273,
-            38.93554
-          ],
-          [
-            -77.03273,
-            38.93635
-          ],
-          [
-            -77.03273,
-            38.93753
-          ],
-          [
-            -77.03273,
-            38.93843
-          ],
-          [
-            -77.03273,
-            38.93966
-          ],
-          [
-            -77.03273,
-            38.94081
-          ],
-          [
-            -77.03273,
-            38.94198
-          ],
-          [
-            -77.03273,
-            38.94328
-          ],
-          [
-            -77.03273,
-            38.9441
-          ],
-          [
-            -77.03273,
-            38.94514
-          ],
-          [
-            -77.03273,
-            38.94648
-          ],
-          [
-            -77.03273,
-            38.94817
-          ],
-          [
-            -77.03272,
-            38.94909
-          ],
-          [
-            -77.03287,
-            38.94936
+            [
+              -77.03195564980966,
+              38.905997377315764
+            ],
+            [
+              -77.03195300683026,
+              38.90897122041448
+            ],
+            [
+              -77.03195462336599,
+              38.909748550116134
+            ],
+            [
+              -77.03195533629662,
+              38.91072212761994
+            ],
+            [
+              -77.03195138843725,
+              38.91179272426412
+            ],
+            [
+              -77.03195491056202,
+              38.91270553848175
+            ],
+            [
+              -77.03195434332153,
+              38.914012918882534
+            ],
+            [
+              -77.03195449955773,
+              38.91487627788211
+            ],
+            [
+              -77.03195738999227,
+              38.91566558748191
+            ],
+            [
+              -77.03195303217574,
+              38.917005578374344
+            ],
+            [
+              -77.03195362915675,
+              38.91910992439379
+            ],
+            [
+              -77.03195448216532,
+              38.919984182468816
+            ],
+            [
+              -77.0318682662627,
+              38.92032985555044
+            ],
+            [
+              -77.03184167299972,
+              38.920687673555506
+            ],
+            [
+              -77.03192464235622,
+              38.92158902402905
+            ],
+            [
+              -77.03201277500452,
+              38.92243542210314
+            ],
+            [
+              -77.03207381396977,
+              38.92301968522548
+            ],
+            [
+              -77.03214924256774,
+              38.92380888361633
+            ],
+            [
+              -77.0322444676391,
+              38.92476346914095
+            ],
+            [
+              -77.03232614404774,
+              38.925589329295036
+            ],
+            [
+              -77.0323880132652,
+              38.926187203249384
+            ],
+            [
+              -77.03249401671177,
+              38.927292344747976
+            ],
+            [
+              -77.03255822286015,
+              38.927844376260005
+            ],
+            [
+              -77.03261742553187,
+              38.9284812610873
+            ],
+            [
+              -77.03265924810422,
+              38.92894711253315
+            ],
+            [
+              -77.03272401589388,
+              38.92946041238844
+            ],
+            [
+              -77.03274954356951,
+              38.93028785287556
+            ],
+            [
+              -77.03271990001718,
+              38.931157309929915
+            ],
+            [
+              -77.03273713698684,
+              38.931826661174924
+            ],
+            [
+              -77.03273402852311,
+              38.933094761429345
+            ],
+            [
+              -77.03273229454035,
+              38.93358859722533
+            ],
+            [
+              -77.03273477197881,
+              38.93421161087748
+            ],
+            [
+              -77.03273499332185,
+              38.9349448867156
+            ],
+            [
+              -77.03273491876232,
+              38.935536101617
+            ],
+            [
+              -77.03273310244522,
+              38.93635315503581
+            ],
+            [
+              -77.03273191173274,
+              38.9375280177767
+            ],
+            [
+              -77.03273175026433,
+              38.938432450902255
+            ],
+            [
+              -77.03273150840221,
+              38.939664245334484
+            ],
+            [
+              -77.03272996010787,
+              38.940814154462096
+            ],
+            [
+              -77.03272968623622,
+              38.941976314255
+            ],
+            [
+              -77.03272797895562,
+              38.94328260680748
+            ],
+            [
+              -77.03272812179532,
+              38.9440962353181
+            ],
+            [
+              -77.03272767929772,
+              38.945142457795235
+            ],
+            [
+              -77.03272777839862,
+              38.946476392763294
+            ],
+            [
+              -77.03272618458648,
+              38.94816834034135
+            ],
+            [
+              -77.03272436773217,
+              38.94908565301691
+            ],
+            [
+              -77.03287047377523,
+              38.94936279764366
+            ]
           ]
         ]
       }
@@ -1149,17 +1263,17 @@
         "location_scope": "15th St NE/Bladensburg Rd NE/H St NE/Maryland Ave NE To Benning Rd SE/East Capitol St Bn",
         "ward": "Ward 5, Ward 6, Ward 7",
         "severity": {
-          "injuries": 529,
-          "major_injuries": 28,
+          "injuries": 556,
+          "major_injuries": 30,
           "fatalities": 5,
-          "ksi": 33,
-          "crashes": 1326,
+          "ksi": 35,
+          "crashes": 1406,
           "period": "2022-present"
         },
         "mode_breakdown": {
           "pedestrian_ksi": 12,
-          "cyclist_ksi": 2,
-          "driver_ksi": 14,
+          "cyclist_ksi": 3,
+          "driver_ksi": 15,
           "passenger_ksi": 4
         },
         "recommended_interventions": [
@@ -1167,245 +1281,268 @@
             "id": "automated_speed_camera",
             "name": "Automated speed enforcement",
             "effect": "A DDOT study reported injury crashes falling from 841 to 673 (about -20% injuries) around enforced locations; Portland measured -71% to -93% top-end speeding within 30 days of activation.",
-            "trigger": "5 traffic death(s) on this corridor"
+            "trigger": "5 deaths; assess speed evidence, existing cameras and enforcement burden",
+            "review_status": "unreviewed",
+            "confidence": "low",
+            "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
           },
           {
-            "id": "road_diet",
-            "name": "Road diet / lane rechannelization",
-            "effect": "FHWA cites ~19-47% total crash reductions for road diets; Seattle's Nickerson St saw roughly -93% aggressive (top-end) speeding.",
-            "trigger": "33 KSI concentrated on one arterial"
+            "id": "curb_extension",
+            "name": "Curb extensions / bump-outs",
+            "effect": "A standard component of low-cost Vision Zero packages (e.g. Hoboken's 60+ curb extensions) credited in its sustained zero-death record.",
+            "trigger": "12 pedestrian KSI; assess crossing conditions",
+            "review_status": "unreviewed",
+            "confidence": "low",
+            "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
           },
           {
-            "id": "protected_intersection",
-            "name": "Protected intersections",
-            "effect": "Widely deployed in Vision Zero programs to remove turning conflicts at high-injury intersections; effect varies by site (verify locally).",
-            "trigger": "turning conflicts: drivers/passengers are 55% of KSI"
+            "id": "daylighting",
+            "name": "Daylighting (clear-sight corners)",
+            "effect": "Core to Hoboken NJ's multi-year stretch with zero traffic deaths, deployed at 130+ intersections alongside high-visibility crosswalks and curb extensions.",
+            "trigger": "12 pedestrian KSI; assess crossing conditions",
+            "review_status": "unreviewed",
+            "confidence": "low",
+            "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
           },
           {
-            "id": "speed_limit_20",
-            "name": "20 mph default speed limit",
-            "effect": "Part of Hoboken's and London's Vision Zero approach; pedestrian survival probability is far higher in a 20 mph than a 30+ mph impact.",
-            "trigger": "speed is the key driver of crash severity"
+            "id": "leading_pedestrian_interval",
+            "name": "Leading pedestrian intervals",
+            "effect": "Seattle reported roughly -34% serious-injury/fatal pedestrian crashes and -48% pedestrian turning collisions at LPI locations.",
+            "trigger": "12 pedestrian KSI; assess crossing conditions",
+            "review_status": "unreviewed",
+            "confidence": "low",
+            "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
+          },
+          {
+            "id": "protected_bike_lane",
+            "name": "Protected bike lanes",
+            "effect": "physically separates people biking from traffic",
+            "trigger": "3 cyclist KSI; assess network gaps",
+            "review_status": "unreviewed",
+            "confidence": "low",
+            "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
           }
         ],
         "equity_notes": "Serves Ward 5, Ward 6, Ward 7. HIN Tier 1. Equity context is ward-level; pair with DC Equity Emphasis Areas before prioritizing.",
         "confidence": "high",
-        "confidence_note": "1326 crashes joined within 25 m; 33 KSI (5 killed). Counts from Open Data DC; corridor extent per DDOT HIN.",
+        "confidence_note": "1406 crashes joined within 25 m; 35 KSI (5 killed). Count-volume confidence only, not treatment confidence. Counts from Open Data DC; corridor extent per DDOT HIN.",
         "priority": "URGENT",
         "data_source": "Crashes in DC x DDOT High Injury Network (Open Data DC)",
-        "last_updated": "2026-12-22",
+        "last_updated": "2026-12-25",
         "audit": {
           "date_range": [
             "2022-01-02",
-            "2026-12-18"
+            "2026-12-20"
           ],
-          "mean_join_distance_m": 0.7,
-          "max_join_distance_m": 24.8,
+          "mean_join_distance_m": 0.5,
+          "max_join_distance_m": 24.7,
           "sample_record_ids": [
             "30759445989",
             "31042297251",
-            "30799211803",
             "30867059328",
-            "31228991143",
-            "31241460923",
+            "30799211803",
             "31285073251",
             "31298154658",
-            "31314861253",
+            "31228991143",
+            "31241460923",
             "31327654556",
+            "31329479311",
+            "31314861253",
             "31352567933",
             "31399462480",
             "31399665188",
-            "31405123571",
-            "31435450674"
+            "31405123571"
           ]
         }
       },
       "geometry": {
-        "type": "LineString",
+        "type": "MultiLineString",
         "coordinates": [
           [
-            -76.98344,
-            38.90014
-          ],
-          [
-            -76.98303,
-            38.90007
-          ],
-          [
-            -76.98158,
-            38.89983
-          ],
-          [
-            -76.98023,
-            38.8996
-          ],
-          [
-            -76.97912,
-            38.89938
-          ],
-          [
-            -76.97743,
-            38.89908
-          ],
-          [
-            -76.97646,
-            38.89891
-          ],
-          [
-            -76.97579,
-            38.8988
-          ],
-          [
-            -76.97486,
-            38.89863
-          ],
-          [
-            -76.97393,
-            38.89847
-          ],
-          [
-            -76.97266,
-            38.89824
-          ],
-          [
-            -76.97135,
-            38.89801
-          ],
-          [
-            -76.97082,
-            38.89792
-          ],
-          [
-            -76.9702,
-            38.89781
-          ],
-          [
-            -76.96969,
-            38.89773
-          ],
-          [
-            -76.96901,
-            38.89765
-          ],
-          [
-            -76.96784,
-            38.89755
-          ],
-          [
-            -76.96521,
-            38.89733
-          ],
-          [
-            -76.96115,
-            38.89701
-          ],
-          [
-            -76.95999,
-            38.8969
-          ],
-          [
-            -76.95766,
-            38.89656
-          ],
-          [
-            -76.9562,
-            38.89632
-          ],
-          [
-            -76.95195,
-            38.89564
-          ],
-          [
-            -76.94936,
-            38.89523
-          ],
-          [
-            -76.94803,
-            38.89462
-          ],
-          [
-            -76.94732,
-            38.89432
-          ],
-          [
-            -76.94651,
-            38.89397
-          ],
-          [
-            -76.94587,
-            38.89374
-          ],
-          [
-            -76.94544,
-            38.89363
-          ],
-          [
-            -76.94473,
-            38.89348
-          ],
-          [
-            -76.94358,
-            38.89324
-          ],
-          [
-            -76.94324,
-            38.89315
-          ],
-          [
-            -76.94282,
-            38.89302
-          ],
-          [
-            -76.94242,
-            38.89287
-          ],
-          [
-            -76.94098,
-            38.89228
-          ],
-          [
-            -76.94025,
-            38.89198
-          ],
-          [
-            -76.93966,
-            38.89175
-          ],
-          [
-            -76.93934,
-            38.8916
-          ],
-          [
-            -76.93912,
-            38.89149
-          ],
-          [
-            -76.93884,
-            38.89132
-          ],
-          [
-            -76.93854,
-            38.8911
-          ],
-          [
-            -76.93828,
-            38.89086
-          ],
-          [
-            -76.93804,
-            38.89061
-          ],
-          [
-            -76.9379,
-            38.89042
-          ],
-          [
-            -76.9376,
-            38.8899
-          ],
-          [
-            -76.93755,
-            38.88978
+            [
+              -76.98344469999341,
+              38.900138540306926
+            ],
+            [
+              -76.98302572007339,
+              38.90006871674432
+            ],
+            [
+              -76.9815809793013,
+              38.89983427694096
+            ],
+            [
+              -76.98022549529284,
+              38.89959588693639
+            ],
+            [
+              -76.97912151520511,
+              38.89938002569131
+            ],
+            [
+              -76.97743141681359,
+              38.89908144458331
+            ],
+            [
+              -76.97645861313255,
+              38.898910880165026
+            ],
+            [
+              -76.97579128603705,
+              38.89879542144084
+            ],
+            [
+              -76.9748580395203,
+              38.89862719584984
+            ],
+            [
+              -76.9739313661966,
+              38.89846796902413
+            ],
+            [
+              -76.97265598584309,
+              38.89824448987737
+            ],
+            [
+              -76.97135041467575,
+              38.89801333408863
+            ],
+            [
+              -76.97082327623025,
+              38.897919975170815
+            ],
+            [
+              -76.97019514029428,
+              38.89781273508736
+            ],
+            [
+              -76.96968554867237,
+              38.89772838297033
+            ],
+            [
+              -76.9690142924102,
+              38.897648799032275
+            ],
+            [
+              -76.96783895985693,
+              38.89754706612246
+            ],
+            [
+              -76.96521343245695,
+              38.897331067969745
+            ],
+            [
+              -76.96114791186235,
+              38.897014885730975
+            ],
+            [
+              -76.9599875502677,
+              38.89689632142435
+            ],
+            [
+              -76.95766055431264,
+              38.89656112780294
+            ],
+            [
+              -76.95619964055867,
+              38.8963203135317
+            ],
+            [
+              -76.9519500645464,
+              38.89564323335269
+            ],
+            [
+              -76.9493563535442,
+              38.89522880314005
+            ],
+            [
+              -76.94802683752508,
+              38.89461849039323
+            ],
+            [
+              -76.94732216231746,
+              38.89431936710181
+            ],
+            [
+              -76.94651470507053,
+              38.89397361924692
+            ],
+            [
+              -76.94586832002557,
+              38.89374045510182
+            ],
+            [
+              -76.9454416692539,
+              38.8936284627222
+            ],
+            [
+              -76.94473320630935,
+              38.89348381557071
+            ],
+            [
+              -76.9435827557567,
+              38.89324481399859
+            ],
+            [
+              -76.94323897406493,
+              38.89315447364873
+            ],
+            [
+              -76.94281834110188,
+              38.893022385923906
+            ],
+            [
+              -76.94242100784805,
+              38.89287355259264
+            ],
+            [
+              -76.94098038497741,
+              38.89228314545608
+            ],
+            [
+              -76.9402476373571,
+              38.89198324448184
+            ],
+            [
+              -76.93966204057887,
+              38.89174629345381
+            ],
+            [
+              -76.9393421763689,
+              38.891603345043066
+            ],
+            [
+              -76.93912026851862,
+              38.891487201721674
+            ],
+            [
+              -76.93883996770694,
+              38.89131598623929
+            ],
+            [
+              -76.93854403235002,
+              38.89109773812849
+            ],
+            [
+              -76.93827635750117,
+              38.89085842459267
+            ],
+            [
+              -76.93804431251797,
+              38.89060687794219
+            ],
+            [
+              -76.93789733025291,
+              38.89042125974468
+            ],
+            [
+              -76.93759933328029,
+              38.88989500084175
+            ],
+            [
+              -76.93754520543236,
+              38.889779411531755
+            ]
           ]
         ]
       }
@@ -1417,13 +1554,13 @@
         "rank": 6,
         "corridor_name": "New York Ave NE",
         "location_scope": "New York Ave NW/N St NE To Eastern Ave NE",
-        "ward": "Ward 5",
+        "ward": "Ward 5, Ward 6, Ward 7",
         "severity": {
-          "injuries": 601,
+          "injuries": 605,
           "major_injuries": 29,
           "fatalities": 3,
           "ksi": 32,
-          "crashes": 1797,
+          "crashes": 1812,
           "period": "2022-present"
         },
         "mode_breakdown": {
@@ -1437,40 +1574,61 @@
             "id": "automated_speed_camera",
             "name": "Automated speed enforcement",
             "effect": "A DDOT study reported injury crashes falling from 841 to 673 (about -20% injuries) around enforced locations; Portland measured -71% to -93% top-end speeding within 30 days of activation.",
-            "trigger": "3 traffic death(s) on this corridor"
+            "trigger": "3 deaths; assess speed evidence, existing cameras and enforcement burden",
+            "review_status": "unreviewed",
+            "confidence": "low",
+            "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
           },
           {
-            "id": "road_diet",
-            "name": "Road diet / lane rechannelization",
-            "effect": "FHWA cites ~19-47% total crash reductions for road diets; Seattle's Nickerson St saw roughly -93% aggressive (top-end) speeding.",
-            "trigger": "32 KSI concentrated on one arterial"
+            "id": "curb_extension",
+            "name": "Curb extensions / bump-outs",
+            "effect": "A standard component of low-cost Vision Zero packages (e.g. Hoboken's 60+ curb extensions) credited in its sustained zero-death record.",
+            "trigger": "7 pedestrian KSI; assess crossing conditions",
+            "review_status": "unreviewed",
+            "confidence": "low",
+            "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
           },
           {
-            "id": "protected_intersection",
-            "name": "Protected intersections",
-            "effect": "Widely deployed in Vision Zero programs to remove turning conflicts at high-injury intersections; effect varies by site (verify locally).",
-            "trigger": "turning conflicts: drivers/passengers are 69% of KSI"
+            "id": "daylighting",
+            "name": "Daylighting (clear-sight corners)",
+            "effect": "Core to Hoboken NJ's multi-year stretch with zero traffic deaths, deployed at 130+ intersections alongside high-visibility crosswalks and curb extensions.",
+            "trigger": "7 pedestrian KSI; assess crossing conditions",
+            "review_status": "unreviewed",
+            "confidence": "low",
+            "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
           },
           {
-            "id": "speed_limit_20",
-            "name": "20 mph default speed limit",
-            "effect": "Part of Hoboken's and London's Vision Zero approach; pedestrian survival probability is far higher in a 20 mph than a 30+ mph impact.",
-            "trigger": "speed is the key driver of crash severity"
+            "id": "leading_pedestrian_interval",
+            "name": "Leading pedestrian intervals",
+            "effect": "Seattle reported roughly -34% serious-injury/fatal pedestrian crashes and -48% pedestrian turning collisions at LPI locations.",
+            "trigger": "7 pedestrian KSI; assess crossing conditions",
+            "review_status": "unreviewed",
+            "confidence": "low",
+            "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
+          },
+          {
+            "id": "protected_bike_lane",
+            "name": "Protected bike lanes",
+            "effect": "physically separates people biking from traffic",
+            "trigger": "2 cyclist KSI; assess network gaps",
+            "review_status": "unreviewed",
+            "confidence": "low",
+            "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
           }
         ],
-        "equity_notes": "Serves Ward 5. HIN Tier 1. Equity context is ward-level; pair with DC Equity Emphasis Areas before prioritizing.",
+        "equity_notes": "Serves Ward 5, Ward 6, Ward 7. HIN Tier 1. Equity context is ward-level; pair with DC Equity Emphasis Areas before prioritizing.",
         "confidence": "high",
-        "confidence_note": "1797 crashes joined within 25 m; 32 KSI (3 killed). Counts from Open Data DC; corridor extent per DDOT HIN.",
+        "confidence_note": "1812 crashes joined within 25 m; 32 KSI (3 killed). Count-volume confidence only, not treatment confidence. Counts from Open Data DC; corridor extent per DDOT HIN.",
         "priority": "URGENT",
         "data_source": "Crashes in DC x DDOT High Injury Network (Open Data DC)",
-        "last_updated": "2026-12-22",
+        "last_updated": "2026-12-25",
         "audit": {
           "date_range": [
             "2022-01-01",
-            "2026-12-18"
+            "2026-12-19"
           ],
-          "mean_join_distance_m": 1.7,
-          "max_join_distance_m": 24.8,
+          "mean_join_distance_m": 1.3,
+          "max_join_distance_m": 23.6,
           "sample_record_ids": [
             "27003676733",
             "30748608064",
@@ -1480,190 +1638,192 @@
             "30859916740",
             "30907674617",
             "31124465309",
+            "31103628319",
             "31064296527",
             "31066038267",
-            "31103628319",
-            "31176655631",
             "31191819918",
             "31195447683",
-            "31198463163"
+            "31198463163",
+            "31200868497"
           ]
         }
       },
       "geometry": {
-        "type": "LineString",
+        "type": "MultiLineString",
         "coordinates": [
           [
-            -77.00906,
-            38.90736
-          ],
-          [
-            -77.00719,
-            38.90801
-          ],
-          [
-            -77.00477,
-            38.90885
-          ],
-          [
-            -76.99838,
-            38.91104
-          ],
-          [
-            -76.99728,
-            38.91142
-          ],
-          [
-            -76.99371,
-            38.91267
-          ],
-          [
-            -76.99264,
-            38.91305
-          ],
-          [
-            -76.99175,
-            38.91336
-          ],
-          [
-            -76.99074,
-            38.91372
-          ],
-          [
-            -76.98912,
-            38.91426
-          ],
-          [
-            -76.98569,
-            38.91545
-          ],
-          [
-            -76.98393,
-            38.91606
-          ],
-          [
-            -76.9813,
-            38.91698
-          ],
-          [
-            -76.9802,
-            38.91719
-          ],
-          [
-            -76.97934,
-            38.91721
-          ],
-          [
-            -76.97753,
-            38.91725
-          ],
-          [
-            -76.9761,
-            38.91728
-          ],
-          [
-            -76.97472,
-            38.9173
-          ],
-          [
-            -76.97369,
-            38.91732
-          ],
-          [
-            -76.97252,
-            38.91734
-          ],
-          [
-            -76.97145,
-            38.91739
-          ],
-          [
-            -76.96954,
-            38.91737
-          ],
-          [
-            -76.9664,
-            38.91724
-          ],
-          [
-            -76.96472,
-            38.91711
-          ],
-          [
-            -76.96413,
-            38.91707
-          ],
-          [
-            -76.96156,
-            38.91695
-          ],
-          [
-            -76.95918,
-            38.91685
-          ],
-          [
-            -76.95856,
-            38.91685
-          ],
-          [
-            -76.95815,
-            38.91689
-          ],
-          [
-            -76.95772,
-            38.91699
-          ],
-          [
-            -76.95678,
-            38.91736
-          ],
-          [
-            -76.95527,
-            38.9181
-          ],
-          [
-            -76.9544,
-            38.91852
-          ],
-          [
-            -76.95355,
-            38.91891
-          ],
-          [
-            -76.9531,
-            38.91906
-          ],
-          [
-            -76.95261,
-            38.91919
-          ],
-          [
-            -76.95211,
-            38.91923
-          ],
-          [
-            -76.95161,
-            38.91923
-          ],
-          [
-            -76.95099,
-            38.91921
-          ],
-          [
-            -76.94886,
-            38.91888
-          ],
-          [
-            -76.94695,
-            38.91857
-          ],
-          [
-            -76.94411,
-            38.91812
-          ],
-          [
-            -76.94129,
-            38.91813
+            [
+              -77.00905525120487,
+              38.90735825888281
+            ],
+            [
+              -77.00719172764889,
+              38.90800670126231
+            ],
+            [
+              -77.0047659987908,
+              38.90884571149941
+            ],
+            [
+              -76.99837863241093,
+              38.91104326420471
+            ],
+            [
+              -76.99728061821328,
+              38.91141573877023
+            ],
+            [
+              -76.9937124212171,
+              38.91267199457932
+            ],
+            [
+              -76.99264076140553,
+              38.91304992193542
+            ],
+            [
+              -76.99175439067706,
+              38.91336326286948
+            ],
+            [
+              -76.99074150098247,
+              38.913717661526015
+            ],
+            [
+              -76.98912167123173,
+              38.91425777089625
+            ],
+            [
+              -76.98569455643573,
+              38.915453711380444
+            ],
+            [
+              -76.98393418587581,
+              38.91606454770386
+            ],
+            [
+              -76.98129736980025,
+              38.916977340134444
+            ],
+            [
+              -76.9802037890234,
+              38.91719026202018
+            ],
+            [
+              -76.97934351570582,
+              38.917207483895375
+            ],
+            [
+              -76.97753326957888,
+              38.917245203799425
+            ],
+            [
+              -76.97609788606002,
+              38.91727562033136
+            ],
+            [
+              -76.97472299628525,
+              38.91729974001177
+            ],
+            [
+              -76.97369032383602,
+              38.91731704139809
+            ],
+            [
+              -76.97252218616457,
+              38.91733957536242
+            ],
+            [
+              -76.97144920845676,
+              38.91738526064014
+            ],
+            [
+              -76.9695381770798,
+              38.91736918199665
+            ],
+            [
+              -76.96640282238434,
+              38.917236738833886
+            ],
+            [
+              -76.96471811264004,
+              38.917112789439216
+            ],
+            [
+              -76.9641331146851,
+              38.91707371517314
+            ],
+            [
+              -76.96155551463127,
+              38.91695201189066
+            ],
+            [
+              -76.9591757165374,
+              38.91685059877274
+            ],
+            [
+              -76.95856283211262,
+              38.9168503830542
+            ],
+            [
+              -76.95815415072789,
+              38.916893971081215
+            ],
+            [
+              -76.957715952333,
+              38.916987493707026
+            ],
+            [
+              -76.95678068326838,
+              38.91735870114791
+            ],
+            [
+              -76.95526708085741,
+              38.91809833450612
+            ],
+            [
+              -76.95440199735008,
+              38.91852440682115
+            ],
+            [
+              -76.95354756583619,
+              38.91890894402964
+            ],
+            [
+              -76.95309733228271,
+              38.91906382188078
+            ],
+            [
+              -76.9526148759804,
+              38.91918576038692
+            ],
+            [
+              -76.95211186887465,
+              38.91922921421484
+            ],
+            [
+              -76.9516131862167,
+              38.91923236800307
+            ],
+            [
+              -76.95099414901037,
+              38.919211959314374
+            ],
+            [
+              -76.94885852368522,
+              38.91887806659703
+            ],
+            [
+              -76.94694671690382,
+              38.918570535569174
+            ],
+            [
+              -76.94410912398047,
+              38.91811887554645
+            ],
+            [
+              -76.94128742755437,
+              38.91813267816685
+            ]
           ]
         ]
       }
@@ -1677,11 +1837,11 @@
         "location_scope": "Sycamore Dr SE To Unnamed Access Road",
         "ward": "Ward 6, Ward 7, Ward 8",
         "severity": {
-          "injuries": 496,
+          "injuries": 504,
           "major_injuries": 26,
           "fatalities": 2,
           "ksi": 28,
-          "crashes": 1234,
+          "crashes": 1245,
           "period": "2022-present"
         },
         "mode_breakdown": {
@@ -1695,40 +1855,52 @@
             "id": "automated_speed_camera",
             "name": "Automated speed enforcement",
             "effect": "A DDOT study reported injury crashes falling from 841 to 673 (about -20% injuries) around enforced locations; Portland measured -71% to -93% top-end speeding within 30 days of activation.",
-            "trigger": "2 traffic death(s) on this corridor"
+            "trigger": "2 deaths; assess speed evidence, existing cameras and enforcement burden",
+            "review_status": "unreviewed",
+            "confidence": "low",
+            "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
           },
           {
-            "id": "protected_intersection",
-            "name": "Protected intersections",
-            "effect": "Widely deployed in Vision Zero programs to remove turning conflicts at high-injury intersections; effect varies by site (verify locally).",
-            "trigger": "turning conflicts: drivers/passengers are 82% of KSI"
+            "id": "curb_extension",
+            "name": "Curb extensions / bump-outs",
+            "effect": "A standard component of low-cost Vision Zero packages (e.g. Hoboken's 60+ curb extensions) credited in its sustained zero-death record.",
+            "trigger": "5 pedestrian KSI; assess crossing conditions",
+            "review_status": "unreviewed",
+            "confidence": "low",
+            "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
           },
           {
-            "id": "road_diet",
-            "name": "Road diet / lane rechannelization",
-            "effect": "FHWA cites ~19-47% total crash reductions for road diets; Seattle's Nickerson St saw roughly -93% aggressive (top-end) speeding.",
-            "trigger": "28 KSI concentrated on one arterial"
+            "id": "daylighting",
+            "name": "Daylighting (clear-sight corners)",
+            "effect": "Core to Hoboken NJ's multi-year stretch with zero traffic deaths, deployed at 130+ intersections alongside high-visibility crosswalks and curb extensions.",
+            "trigger": "5 pedestrian KSI; assess crossing conditions",
+            "review_status": "unreviewed",
+            "confidence": "low",
+            "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
           },
           {
-            "id": "speed_limit_20",
-            "name": "20 mph default speed limit",
-            "effect": "Part of Hoboken's and London's Vision Zero approach; pedestrian survival probability is far higher in a 20 mph than a 30+ mph impact.",
-            "trigger": "speed is the key driver of crash severity"
+            "id": "leading_pedestrian_interval",
+            "name": "Leading pedestrian intervals",
+            "effect": "Seattle reported roughly -34% serious-injury/fatal pedestrian crashes and -48% pedestrian turning collisions at LPI locations.",
+            "trigger": "5 pedestrian KSI; assess crossing conditions",
+            "review_status": "unreviewed",
+            "confidence": "low",
+            "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
           }
         ],
         "equity_notes": "Serves Ward 6, Ward 7, Ward 8. HIN Tier 1. Equity context is ward-level; pair with DC Equity Emphasis Areas before prioritizing.",
         "confidence": "high",
-        "confidence_note": "1234 crashes joined within 25 m; 28 KSI (2 killed). Counts from Open Data DC; corridor extent per DDOT HIN.",
+        "confidence_note": "1245 crashes joined within 25 m; 28 KSI (2 killed). Count-volume confidence only, not treatment confidence. Counts from Open Data DC; corridor extent per DDOT HIN.",
         "priority": "URGENT",
         "data_source": "Crashes in DC x DDOT High Injury Network (Open Data DC)",
-        "last_updated": "2026-12-22",
+        "last_updated": "2026-12-25",
         "audit": {
           "date_range": [
             "2022-01-02",
-            "2026-12-19"
+            "2026-12-20"
           ],
-          "mean_join_distance_m": 1.9,
-          "max_join_distance_m": 24.3,
+          "mean_join_distance_m": 1.6,
+          "max_join_distance_m": 24.5,
           "sample_record_ids": [
             "30755427868",
             "30756756555",
@@ -1737,195 +1909,197 @@
             "30857139491",
             "31115673650",
             "31126676744",
-            "31064149483",
             "31109402798",
+            "31064149483",
             "31210930669",
-            "31157468583",
             "31199549456",
+            "31157468583",
             "31298938836",
-            "31346088961",
-            "31328019368"
+            "31328019368",
+            "31346088961"
           ]
         }
       },
       "geometry": {
-        "type": "LineString",
+        "type": "MultiLineString",
         "coordinates": [
           [
-            -76.98508,
-            38.88015
-          ],
-          [
-            -76.98282,
-            38.87924
-          ],
-          [
-            -76.98148,
-            38.87867
-          ],
-          [
-            -76.98042,
-            38.87811
-          ],
-          [
-            -76.97629,
-            38.87601
-          ],
-          [
-            -76.97562,
-            38.87568
-          ],
-          [
-            -76.97475,
-            38.87529
-          ],
-          [
-            -76.97412,
-            38.87503
-          ],
-          [
-            -76.97341,
-            38.87474
-          ],
-          [
-            -76.973,
-            38.87456
-          ],
-          [
-            -76.97283,
-            38.87448
-          ],
-          [
-            -76.9727,
-            38.87442
-          ],
-          [
-            -76.97212,
-            38.87415
-          ],
-          [
-            -76.97146,
-            38.87385
-          ],
-          [
-            -76.97125,
-            38.87375
-          ],
-          [
-            -76.97065,
-            38.87347
-          ],
-          [
-            -76.96959,
-            38.87305
-          ],
-          [
-            -76.96938,
-            38.87296
-          ],
-          [
-            -76.96924,
-            38.8729
-          ],
-          [
-            -76.96907,
-            38.87283
-          ],
-          [
-            -76.96847,
-            38.8726
-          ],
-          [
-            -76.96768,
-            38.87228
-          ],
-          [
-            -76.96682,
-            38.87193
-          ],
-          [
-            -76.96655,
-            38.87182
-          ],
-          [
-            -76.96543,
-            38.87136
-          ],
-          [
-            -76.96467,
-            38.87105
-          ],
-          [
-            -76.96327,
-            38.87048
-          ],
-          [
-            -76.962,
-            38.86996
-          ],
-          [
-            -76.96021,
-            38.86923
-          ],
-          [
-            -76.95869,
-            38.86861
-          ],
-          [
-            -76.95842,
-            38.8685
-          ],
-          [
-            -76.95722,
-            38.86801
-          ],
-          [
-            -76.95633,
-            38.86764
-          ],
-          [
-            -76.95575,
-            38.86741
-          ],
-          [
-            -76.95405,
-            38.86671
-          ],
-          [
-            -76.95324,
-            38.86638
-          ],
-          [
-            -76.95288,
-            38.86624
-          ],
-          [
-            -76.95222,
-            38.86597
-          ],
-          [
-            -76.95147,
-            38.86566
-          ],
-          [
-            -76.95025,
-            38.86517
-          ],
-          [
-            -76.94981,
-            38.86498
-          ],
-          [
-            -76.94896,
-            38.86464
-          ],
-          [
-            -76.94754,
-            38.86405
-          ],
-          [
-            -76.94667,
-            38.86371
+            [
+              -76.98507561728415,
+              38.88014683298659
+            ],
+            [
+              -76.98282417178925,
+              38.87923675973972
+            ],
+            [
+              -76.98147892922461,
+              38.878667394845124
+            ],
+            [
+              -76.98042496888246,
+              38.878109150208374
+            ],
+            [
+              -76.97628840450074,
+              38.876011118987634
+            ],
+            [
+              -76.97562478461376,
+              38.87568377931338
+            ],
+            [
+              -76.97475026504175,
+              38.875294473010854
+            ],
+            [
+              -76.9741198195019,
+              38.8750310104742
+            ],
+            [
+              -76.97341112656511,
+              38.87474232843551
+            ],
+            [
+              -76.97299963416151,
+              38.87456477934575
+            ],
+            [
+              -76.97282727284114,
+              38.8744804693839
+            ],
+            [
+              -76.97269800245114,
+              38.87441787228754
+            ],
+            [
+              -76.97212103135138,
+              38.874150577430285
+            ],
+            [
+              -76.97145511982328,
+              38.87385257268506
+            ],
+            [
+              -76.97125115274888,
+              38.8737516780976
+            ],
+            [
+              -76.97065029374724,
+              38.87347138264407
+            ],
+            [
+              -76.96959077479758,
+              38.87305283340705
+            ],
+            [
+              -76.96937517628238,
+              38.87295906625342
+            ],
+            [
+              -76.96924371497104,
+              38.87289975641172
+            ],
+            [
+              -76.96907400057741,
+              38.87282719394459
+            ],
+            [
+              -76.96847025429297,
+              38.872598219049905
+            ],
+            [
+              -76.96767802628075,
+              38.87227505118443
+            ],
+            [
+              -76.96682427971784,
+              38.871928979116014
+            ],
+            [
+              -76.96655375590446,
+              38.87181854898974
+            ],
+            [
+              -76.96543157489592,
+              38.87136050512095
+            ],
+            [
+              -76.96467025013796,
+              38.87105200962046
+            ],
+            [
+              -76.96326893910629,
+              38.870479453350754
+            ],
+            [
+              -76.96199610981925,
+              38.86995556748997
+            ],
+            [
+              -76.96020659550115,
+              38.86922646138488
+            ],
+            [
+              -76.9586850821803,
+              38.8686062444774
+            ],
+            [
+              -76.9584178051984,
+              38.868504084319106
+            ],
+            [
+              -76.95722223345165,
+              38.868009451045054
+            ],
+            [
+              -76.95633000045389,
+              38.86764076683293
+            ],
+            [
+              -76.95575054100084,
+              38.86740542913683
+            ],
+            [
+              -76.95404893580992,
+              38.8667111241443
+            ],
+            [
+              -76.95324070989493,
+              38.866382806956246
+            ],
+            [
+              -76.95288060424032,
+              38.8662373564821
+            ],
+            [
+              -76.95222456239279,
+              38.86597089126549
+            ],
+            [
+              -76.95147061222649,
+              38.86566123139089
+            ],
+            [
+              -76.9502546667178,
+              38.865166082926834
+            ],
+            [
+              -76.94980687378334,
+              38.864981653876704
+            ],
+            [
+              -76.94895873272382,
+              38.86463561075552
+            ],
+            [
+              -76.94753726964959,
+              38.86405378018831
+            ],
+            [
+              -76.94666859984882,
+              38.863708640812156
+            ]
           ]
         ]
       }
@@ -1937,13 +2111,13 @@
         "rank": 8,
         "corridor_name": "Southern Ave SE",
         "location_scope": "Unnamed Access Road/South Capitol St Bn To Naylor Rd SE",
-        "ward": "Ward 8",
+        "ward": "Ward 7, Ward 8",
         "severity": {
-          "injuries": 333,
+          "injuries": 334,
           "major_injuries": 25,
           "fatalities": 3,
           "ksi": 28,
-          "crashes": 677,
+          "crashes": 679,
           "period": "2022-present"
         },
         "mode_breakdown": {
@@ -1957,40 +2131,61 @@
             "id": "automated_speed_camera",
             "name": "Automated speed enforcement",
             "effect": "A DDOT study reported injury crashes falling from 841 to 673 (about -20% injuries) around enforced locations; Portland measured -71% to -93% top-end speeding within 30 days of activation.",
-            "trigger": "3 traffic death(s) on this corridor"
+            "trigger": "3 deaths; assess speed evidence, existing cameras and enforcement burden",
+            "review_status": "unreviewed",
+            "confidence": "low",
+            "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
           },
           {
-            "id": "road_diet",
-            "name": "Road diet / lane rechannelization",
-            "effect": "FHWA cites ~19-47% total crash reductions for road diets; Seattle's Nickerson St saw roughly -93% aggressive (top-end) speeding.",
-            "trigger": "28 KSI concentrated on one arterial"
+            "id": "curb_extension",
+            "name": "Curb extensions / bump-outs",
+            "effect": "A standard component of low-cost Vision Zero packages (e.g. Hoboken's 60+ curb extensions) credited in its sustained zero-death record.",
+            "trigger": "10 pedestrian KSI; assess crossing conditions",
+            "review_status": "unreviewed",
+            "confidence": "low",
+            "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
           },
           {
-            "id": "protected_intersection",
-            "name": "Protected intersections",
-            "effect": "Widely deployed in Vision Zero programs to remove turning conflicts at high-injury intersections; effect varies by site (verify locally).",
-            "trigger": "turning conflicts: drivers/passengers are 50% of KSI"
+            "id": "daylighting",
+            "name": "Daylighting (clear-sight corners)",
+            "effect": "Core to Hoboken NJ's multi-year stretch with zero traffic deaths, deployed at 130+ intersections alongside high-visibility crosswalks and curb extensions.",
+            "trigger": "10 pedestrian KSI; assess crossing conditions",
+            "review_status": "unreviewed",
+            "confidence": "low",
+            "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
           },
           {
-            "id": "speed_limit_20",
-            "name": "20 mph default speed limit",
-            "effect": "Part of Hoboken's and London's Vision Zero approach; pedestrian survival probability is far higher in a 20 mph than a 30+ mph impact.",
-            "trigger": "speed is the key driver of crash severity"
+            "id": "leading_pedestrian_interval",
+            "name": "Leading pedestrian intervals",
+            "effect": "Seattle reported roughly -34% serious-injury/fatal pedestrian crashes and -48% pedestrian turning collisions at LPI locations.",
+            "trigger": "10 pedestrian KSI; assess crossing conditions",
+            "review_status": "unreviewed",
+            "confidence": "low",
+            "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
+          },
+          {
+            "id": "protected_bike_lane",
+            "name": "Protected bike lanes",
+            "effect": "physically separates people biking from traffic",
+            "trigger": "3 cyclist KSI; assess network gaps",
+            "review_status": "unreviewed",
+            "confidence": "low",
+            "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
           }
         ],
-        "equity_notes": "Serves Ward 8. HIN Tier 1. Equity context is ward-level; pair with DC Equity Emphasis Areas before prioritizing.",
+        "equity_notes": "Serves Ward 7, Ward 8. HIN Tier 1. Equity context is ward-level; pair with DC Equity Emphasis Areas before prioritizing.",
         "confidence": "high",
-        "confidence_note": "677 crashes joined within 25 m; 28 KSI (3 killed). Counts from Open Data DC; corridor extent per DDOT HIN.",
+        "confidence_note": "679 crashes joined within 25 m; 28 KSI (3 killed). Count-volume confidence only, not treatment confidence. Counts from Open Data DC; corridor extent per DDOT HIN.",
         "priority": "URGENT",
         "data_source": "Crashes in DC x DDOT High Injury Network (Open Data DC)",
-        "last_updated": "2026-12-22",
+        "last_updated": "2026-12-25",
         "audit": {
           "date_range": [
             "2022-01-01",
-            "2026-12-18"
+            "2026-12-21"
           ],
-          "mean_join_distance_m": 4.7,
-          "max_join_distance_m": 23.9,
+          "mean_join_distance_m": 4.5,
+          "max_join_distance_m": 23.7,
           "sample_record_ids": [
             "29692558994",
             "30770553798",
@@ -1999,219 +2194,221 @@
             "30783832429",
             "31115071620",
             "31119782705",
+            "31194874558",
             "31216386217",
             "31208415775",
             "31128070052",
             "31152970384",
-            "31194874558",
             "31306805612",
             "31346087448",
-            "31388868654"
+            "31348627361"
           ]
         }
       },
       "geometry": {
-        "type": "LineString",
+        "type": "MultiLineString",
         "coordinates": [
           [
-            -77.00132,
-            38.82129
-          ],
-          [
-            -77.00112,
-            38.82144
-          ],
-          [
-            -77.00098,
-            38.82154
-          ],
-          [
-            -77.00083,
-            38.82166
-          ],
-          [
-            -77.00073,
-            38.82174
-          ],
-          [
-            -77.00062,
-            38.82181
-          ],
-          [
-            -76.99939,
-            38.82276
-          ],
-          [
-            -76.99883,
-            38.82319
-          ],
-          [
-            -76.99817,
-            38.82371
-          ],
-          [
-            -76.99787,
-            38.82394
-          ],
-          [
-            -76.99773,
-            38.82404
-          ],
-          [
-            -76.99759,
-            38.82414
-          ],
-          [
-            -76.9974,
-            38.82426
-          ],
-          [
-            -76.99722,
-            38.8244
-          ],
-          [
-            -76.99654,
-            38.82492
-          ],
-          [
-            -76.99584,
-            38.82547
-          ],
-          [
-            -76.99502,
-            38.82611
-          ],
-          [
-            -76.9941,
-            38.82683
-          ],
-          [
-            -76.99321,
-            38.82753
-          ],
-          [
-            -76.99276,
-            38.82788
-          ],
-          [
-            -76.99202,
-            38.82845
-          ],
-          [
-            -76.99128,
-            38.82903
-          ],
-          [
-            -76.99069,
-            38.8295
-          ],
-          [
-            -76.99035,
-            38.82976
-          ],
-          [
-            -76.98904,
-            38.83078
-          ],
-          [
-            -76.98822,
-            38.83142
-          ],
-          [
-            -76.98733,
-            38.83211
-          ],
-          [
-            -76.98647,
-            38.83279
-          ],
-          [
-            -76.98565,
-            38.83343
-          ],
-          [
-            -76.98492,
-            38.83399
-          ],
-          [
-            -76.98368,
-            38.83496
-          ],
-          [
-            -76.98236,
-            38.836
-          ],
-          [
-            -76.98025,
-            38.83765
-          ],
-          [
-            -76.97751,
-            38.83979
-          ],
-          [
-            -76.97695,
-            38.84022
-          ],
-          [
-            -76.97566,
-            38.84123
-          ],
-          [
-            -76.97466,
-            38.84201
-          ],
-          [
-            -76.97319,
-            38.84316
-          ],
-          [
-            -76.97257,
-            38.84364
-          ],
-          [
-            -76.97193,
-            38.84414
-          ],
-          [
-            -76.97109,
-            38.84479
-          ],
-          [
-            -76.97044,
-            38.8453
-          ],
-          [
-            -76.96991,
-            38.84571
-          ],
-          [
-            -76.96871,
-            38.84665
-          ],
-          [
-            -76.96698,
-            38.84799
-          ],
-          [
-            -76.9656,
-            38.84907
-          ],
-          [
-            -76.96509,
-            38.84947
-          ],
-          [
-            -76.9635,
-            38.85071
-          ],
-          [
-            -76.96235,
-            38.85161
-          ],
-          [
-            -76.96197,
-            38.85193
+            [
+              -77.00131677186482,
+              38.82129164460619
+            ],
+            [
+              -77.00112008960691,
+              38.821438124526615
+            ],
+            [
+              -77.00097891086347,
+              38.821543434912556
+            ],
+            [
+              -77.0008347377922,
+              38.821659915660504
+            ],
+            [
+              -77.00072891072294,
+              38.82174045216656
+            ],
+            [
+              -77.00061605886201,
+              38.821814952932804
+            ],
+            [
+              -76.99938710877807,
+              38.82275561818045
+            ],
+            [
+              -76.99883167410886,
+              38.82318700376293
+            ],
+            [
+              -76.99816641749999,
+              38.82370599963159
+            ],
+            [
+              -76.99786555810357,
+              38.82394255708161
+            ],
+            [
+              -76.9977338704064,
+              38.82404308918202
+            ],
+            [
+              -76.99759394868931,
+              38.824136053844065
+            ],
+            [
+              -76.99740105200495,
+              38.82426126750946
+            ],
+            [
+              -76.99721863383255,
+              38.82439575983228
+            ],
+            [
+              -76.9965403164319,
+              38.82492426887943
+            ],
+            [
+              -76.99583953143396,
+              38.82547070000327
+            ],
+            [
+              -76.99502287575083,
+              38.826109999337795
+            ],
+            [
+              -76.99410001776246,
+              38.82683108449252
+            ],
+            [
+              -76.99321079373966,
+              38.82752538475096
+            ],
+            [
+              -76.99275790755442,
+              38.82787779319504
+            ],
+            [
+              -76.99202055381008,
+              38.82845167469154
+            ],
+            [
+              -76.99127719869671,
+              38.829032217296465
+            ],
+            [
+              -76.99068524472762,
+              38.829495679741406
+            ],
+            [
+              -76.99035023396226,
+              38.82975516394396
+            ],
+            [
+              -76.98904233809496,
+              38.83077877059562
+            ],
+            [
+              -76.988218189474,
+              38.83142054345479
+            ],
+            [
+              -76.98733401243763,
+              38.832112210821
+            ],
+            [
+              -76.98646870943278,
+              38.83278955014883
+            ],
+            [
+              -76.98564555145762,
+              38.83342923281075
+            ],
+            [
+              -76.98492432578621,
+              38.83398964835712
+            ],
+            [
+              -76.98367825100841,
+              38.834964196176
+            ],
+            [
+              -76.98236048629096,
+              38.835998986318906
+            ],
+            [
+              -76.98025203179203,
+              38.837645845017306
+            ],
+            [
+              -76.97750808494868,
+              38.83978692840206
+            ],
+            [
+              -76.97695229415845,
+              38.84021958604701
+            ],
+            [
+              -76.97565818716093,
+              38.841229441029114
+            ],
+            [
+              -76.97466085203942,
+              38.84200701839124
+            ],
+            [
+              -76.97318577915686,
+              38.84315760830829
+            ],
+            [
+              -76.97256921186818,
+              38.8436383359922
+            ],
+            [
+              -76.97193062754063,
+              38.84413716206984
+            ],
+            [
+              -76.9710864668752,
+              38.84479376185059
+            ],
+            [
+              -76.97043852814902,
+              38.845299874200414
+            ],
+            [
+              -76.96991468605349,
+              38.8457077328342
+            ],
+            [
+              -76.96870588495487,
+              38.84665005860512
+            ],
+            [
+              -76.96698447007932,
+              38.84799058115781
+            ],
+            [
+              -76.9656000737508,
+              38.849071436609016
+            ],
+            [
+              -76.96509069876038,
+              38.849469306181
+            ],
+            [
+              -76.96350099061513,
+              38.85071018278127
+            ],
+            [
+              -76.96235119725691,
+              38.85160593098976
+            ],
+            [
+              -76.96196722591964,
+              38.85193339920284
+            ]
           ]
         ]
       }

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Vision Zero DC — Commitment Tracker</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23111111'/%3E%3Ccircle cx='50' cy='50' r='25' fill='%239f1d20'/%3E%3Cline x1='50' y1='10' x2='50' y2='90' stroke='%23ffffff' stroke-width='6'/%3E%3Cline x1='10' y1='50' x2='90' y2='50' stroke='%23ffffff' stroke-width='6'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css?v=transition-v2">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html" class="nav-brand">Vision Zero DC</a>
+      <div class="nav-links">
+        <a href="index.html">Overview</a>
+        <a href="map.html">Crash Map</a>
+        <a href="hotspots.html">Hotspots</a>
+        <a href="anc.html">For ANCs</a>
+        <a href="laws.html">Laws</a>
+        <a href="commitments.html" aria-current="page">Commitments</a>
+      </div>
+    </nav>
+
+    <header class="masthead"><h1>Commitments, evidence and delivery</h1><p class="source-line">An independent five-record pilot for the incoming administration. Unknown delivery is not a failure finding. Campaign positions, transition promises and enacted law are distinct.</p></header>
+    <main id="main" tabindex="-1">
+      <section class="laws-summary"><strong id="commitment-count" role="status">Loading commitments…</strong><p id="commitment-note" class="panel-note"></p></section>
+      <section class="laws-tools commitment-tools" aria-label="Filter commitments">
+        <label for="commitment-class">Promise source</label><select id="commitment-class"><option value="all">All sources</option><option value="transition">Transition</option><option value="campaign">Campaign</option></select>
+        <label for="commitment-search">Search title or location</label><input id="commitment-search" type="search" placeholder="Find a commitment">
+      </section>
+      <section id="commitment-grid" class="law-grid" aria-label="Commitment records">Loading source-backed records…</section>
+      <section id="brief-panel" class="anc-block" hidden><h2>Evidence brief</h2><p>This is a question for review, not a finding of compliance or failure. Nothing is sent automatically.</p><textarea id="commitment-brief" class="anc-draft" rows="14" aria-label="Editable evidence brief"></textarea><pre id="brief-print" aria-hidden="true"></pre><button id="copy-brief" type="button">Copy brief</button> <button id="print-brief" type="button">Print</button><span id="brief-status" role="status"></span></section>
+      <section class="anc-block" id="transition-baseline"><h2>Preserved transition baseline</h2><p id="baseline-note">Loading immutable release…</p><p id="baseline-figures"></p><ul id="baseline-files"></ul><p class="panel-note">Use this dated archive to distinguish later data revisions from changes in events. It does not attribute outcomes to an administration. <a href="data/baselines/2026-12-22-pre-transition/manifest.json">Release manifest</a></p></section>
+    </main>
+    <footer class="site-footer"><p>Primary promise sources are linked on every record. <a href="laws.html">Enacted-law tracker</a> · <a href="index.html">Current crash snapshot</a></p></footer>
+    <script src="src/commitments-logic.js?v=transition-v2"></script><script src="commitments.js?v=transition-v2"></script>
+  </body>
+</html>

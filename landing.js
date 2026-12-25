@@ -469,7 +469,7 @@ function renderCorridorTeaser(geojson) {
     .map((f) => {
       const p = f.properties;
       const sev = p.severity || {};
-      const fix = (p.recommended_interventions || [])[0];
+      const fixes = p.recommended_interventions || [];
       const priority = esc(p.priority || "");
       const prClass = /urgent/i.test(priority) ? "urgent" : "high";
       const parts = [];
@@ -487,7 +487,7 @@ function renderCorridorTeaser(geojson) {
         `<h3 class="corridor-name">${esc(p.corridor_name)}</h3>` +
         (p.location_scope ? `<p class="corridor-scope">${esc(p.location_scope)}</p>` : "") +
         `<p class="corridor-sev">${sevLine}</p>` +
-        (fix ? `<p class="corridor-fix">Top fix: ${esc(fix.name)}</p>` : "") +
+        (fixes.length ? `<p class="corridor-fix">Unreviewed candidates: ${fixes.map(f => esc(f.name)).join(", ")}</p>` : `<p class="panel-note">No pattern-supported candidate; site review needed.</p>`) +
         `</a>`
       );
     })

@@ -6,8 +6,8 @@ Static public-interest tool for reading DC crash data and related safety context
 
 - **`index.html` — Safety Overview (landing).** Accountability scorecard, deaths-vs-injuries trend, who-is-being-hurt mode share, the "where harm concentrates" headline, and evidence-backed policy recommendations + a countermeasure library. Reads the baked snapshot and curated JSON; no map libraries.
 - **`map.html` — Crash Map.** The interactive Leaflet map with date/severity/mode filters, a KSI-only toggle, moving-violations overlay, hot spots, ward crash rates, and per-crash case files. Shareable via URL state.
-- **`hotspots.html` — High-Injury Corridors.** Leaflet map + profile cards for the highest-injury corridors (`data/hotspots.geojson`), plus an all-77-corridor sortable table from `data/hin-corridors.json`: severity, mode breakdown, recommended interventions, equity notes, confidence, and scan-friendly KSI/death/crash columns. Per-corridor counts are real — `pipeline/hotspots.py` joins crash records to the DDOT High Injury Network (crashes within 25 m of the centerline, 2022-present).
-- **`anc.html` — ANC Safety Brief.** Community-led prioritization tool: pick a ward to see its crash burden, the corridors that run through it, and ward-scoped + citywide recommendations, then generate an editable, source-grounded resolution draft (copy / open-in-email / print). Static; deep-linkable via `#ward-N`.
+- **`hotspots.html` — High-Injury Corridors.** Leaflet map + profile cards for the highest-injury corridors (`data/hotspots.geojson`), plus an logical-corridor sortable table from `data/hin-corridors.json`: severity, mode breakdown, recommended interventions, equity notes, confidence, and scan-friendly KSI/death/crash columns. Per-corridor counts are real — `pipeline/hotspots.py` joins crash records to the DDOT High Injury Network (crashes within 25 m of the centerline, 2022-present).
+- **`anc.html` — ANC Safety Brief.** Community-led prioritization tool: pick a ward to see its crash burden, the corridors with joined crashes in that ward, and ward-scoped + citywide recommendations, then generate an editable, source-grounded resolution draft (copy / open-in-email / print). Static; deep-linkable via `#ward-N`.
 - **`laws.html` — Safe Streets Law Tracker.** Source-linked inventory of enacted DC street-safety laws and codified funds, with delivery pointers for tracking what was promised versus what is visible in the data. Also carries a ten-year law-lineage panel, a "Pending & Proposed" bills surface (`data/bills.json`, LIMS-sourced and kept separate from enacted law — statuses badge-gated as unverified until LIMS-confirmed), and a "Who can act — and when to show up" coalition / pitch-target surface (`data/pitch-targets.json`) that maps each finding type to the body that can act on it, the channel, and the DC calendar moment, with the bike-lane-opposition landscape flagged.
 
 A top nav links the pages. Recommendation cards on the landing page deep-link into the map with the relevant filters applied.
@@ -135,3 +135,28 @@ This is a screening heuristic for finding places to inspect. It is not an offici
 - Moving violation records are ticket records, not crashes. Use them for enforcement context, not crash counts.
 - Vision Zero dashboard metrics may be verified/curated differently than raw crash records. Keep those distinctions visible in analysis.
 - Ward labels come from the crash layer. Always preserve them in location tables, but avoid implying that raw ward totals alone prove relative risk.
+
+Transition accountability (2026-12-25): commitments.html is the five-record pilot
+(backed by data/commitments.json and src/commitments-logic.js). Source classes,
+funding, delivery, outcomes and unknowns are separate; no delivery finding follows
+from a promise alone. Search/filter records, share #id links and prepare an editable
+evidence brief. Original source history, review owner/dates and next editorial
+review are visible. Enacted requirements remain in laws.html.
+
+The preserved December 22 baseline is at
+data/baselines/2026-12-22-pre-transition/manifest.json with original files and SHA-256
+hashes. Citywide latest event coverage is unknown in that historical capture; the
+archive is provisional, not complete annual data. Rebuilds never overwrite it.
+To create a distinct future release: python3 pipeline/baseline.py RELEASE-NAME.
+Baseline tests verify original bytes and overwrite refusal.
+
+HIN schema v2 groups source features by CORRIDORID, retains source_feature_ids and
+all multipart geometry (MultiLineString), calculates path length rather than summing
+repeated source LENGTH_MI, and carries ward_metrics for local crash/severity totals.
+Ward labels mean recorded crash presence, not geometric membership. Path lengths
+are approximate; overlapping nonidentical source paths may overcount physical
+centerline length. ANC figures use local metrics and never sum whole-corridor
+figures across wards. Older schemas are labeled whole-corridor when allocation is
+unavailable. Candidates are unranked and unreviewed; zero KSI yields none. ANC drafts
+default to a briefing request. A known author-selected candidate plus explicit
+review acknowledgement is required before requesting a feasibility assessment.
