@@ -20,10 +20,10 @@
       "funding_status": "unknown",
       "delivery_stage": "not_assessed",
       "outcome_status": "not_assessed",
-      "evidence_strength": "primary promise only",
+      "evidence_strength": "primary pledge and agency project context; delivery unassessed",
       "last_reviewed": "2026-12-25",
       "next_review": "2027-01-08",
-      "next_question": "What project limits, funding and procurement milestones define the restart?",
+      "next_question": "What dated DDOT action will restart the Florida Avenue project, what task will it authorize, and does the published U Street dependency still apply?",
       "uncertainty": "Agency assignment, funding, project scope and delivery evidence require verification. No completion or failure finding is made.",
       "sources": [
         {
@@ -32,7 +32,32 @@
           "published_at": "2026-12-18",
           "captured_at": "2026-12-25",
           "reviewed_at": "2026-12-25",
-          "excerpt": "Florida Avenue"
+          "excerpt": "Florida Avenue",
+          "availability_note": "Unavailable to the automated link check on 2026-12-25; pledge text is retained from the earlier source review. Availability does not establish delivery or failure."
+        },
+        {
+          "url": "https://buspriority.ddot.dc.gov/pages/floridaavenwne",
+          "title": "DDOT Florida Avenue NW/NE Bus Priority",
+          "published_at": null,
+          "captured_at": "2026-12-25",
+          "reviewed_at": "2026-12-25",
+          "excerpt": "Phase: Paused"
+        },
+        {
+          "url": "https://buspriority.ddot.dc.gov/pages/ustnw",
+          "title": "DDOT U Street NW Bus Priority",
+          "published_at": null,
+          "captured_at": "2026-12-25",
+          "reviewed_at": "2026-12-25",
+          "excerpt": "construction anticipated in 2027"
+        },
+        {
+          "url": "https://ddot.dc.gov/release/public-meeting-notice-florida-avenue-bus-priority-project",
+          "title": "DDOT Florida Avenue public meeting notice",
+          "published_at": "2023-10-24",
+          "captured_at": "2026-12-25",
+          "reviewed_at": "2026-12-25",
+          "excerpt": "first design concepts"
         }
       ],
       "history": [
@@ -42,7 +67,79 @@
           "event": "Original promise recorded; delivery not assessed",
           "source_url": "https://janeesefordctransition.com/2026/12/mayor-elect-janeese-lewis-george-unveils-the-peoples-report-and-her-first-100-day-priorities/"
         }
-      ]
+      ],
+      "evidence_timeline": {
+        "scope_note": "Provisional match: DDOT’s project covers 9th Street NW to 1st Street NE. The transition pledge does not specify segment boundaries. Confirm the match before attributing delivery.",
+        "dependency": "DDOT says Florida Avenue work is paused pending completion of U Street work. U Street construction is anticipated in 2027; this is a dependency forecast, not a Florida Avenue deadline.",
+        "dependency_source_url": "https://buspriority.ddot.dc.gov/pages/ustnw",
+        "coverage_note": "Bounded review of the linked public records observed December 25, 2026. Missing evidence is not a finding of failure. Undated agency updates retain an unknown event date.",
+        "entries": [
+          {
+            "stage": "Proposal",
+            "status": "documented",
+            "date": "2023-10-24",
+            "observed_at": "2026-12-25",
+            "summary": "DDOT announced presentation of initial concepts for the 9th Street NW–1st Street NE corridor. This establishes planning activity.",
+            "source_url": "https://ddot.dc.gov/release/public-meeting-notice-florida-avenue-bus-priority-project"
+          },
+          {
+            "stage": "Transition pledge",
+            "status": "documented",
+            "date": "2026-12-18",
+            "observed_at": "2026-12-25",
+            "summary": "The incoming administration pledged to restart stalled bus-priority projects including Florida Avenue. No item-specific construction deadline is stated.",
+            "source_url": "https://janeesefordctransition.com/2026/12/mayor-elect-janeese-lewis-george-unveils-the-peoples-report-and-her-first-100-day-priorities/"
+          },
+          {
+            "stage": "Inherited project",
+            "status": "documented",
+            "date": null,
+            "observed_at": "2026-12-25",
+            "summary": "DDOT labels the project paused, says no concept was selected, and requires additional traffic analysis. Florida Avenue design and construction dates are TBD.",
+            "source_url": "https://buspriority.ddot.dc.gov/pages/floridaavenwne"
+          },
+          {
+            "stage": "Administrative restart action",
+            "status": "not_established",
+            "date": null,
+            "observed_at": "2026-12-25",
+            "summary": "No dated action authorizing resumed work was established by this review. The pledge alone does not establish that work restarted.",
+            "source_url": null
+          },
+          {
+            "stage": "Design approval",
+            "status": "not_established",
+            "date": null,
+            "observed_at": "2026-12-25",
+            "summary": "No approved final design was established for the provisionally matched project.",
+            "source_url": null
+          },
+          {
+            "stage": "Reported installation",
+            "status": "not_established",
+            "date": null,
+            "observed_at": "2026-12-25",
+            "summary": "No agency completion report for this scope was established by this review.",
+            "source_url": null
+          },
+          {
+            "stage": "Verified installation",
+            "status": "not_established",
+            "date": null,
+            "observed_at": "2026-12-25",
+            "summary": "No dated inspection or as-built verification covering this scope was assessed.",
+            "source_url": null
+          },
+          {
+            "stage": "Outcomes",
+            "status": "not_established",
+            "date": null,
+            "observed_at": "2026-12-25",
+            "summary": "Service, accessibility and safety outcomes have not been assessed. Citywide crash changes do not establish a project effect.",
+            "source_url": null
+          }
+        ]
+      }
     },
     {
       "id": "dangerous-driver-accountability",

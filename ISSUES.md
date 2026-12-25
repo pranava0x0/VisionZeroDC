@@ -216,3 +216,16 @@ See [REFRESH_AUDIT.md](REFRESH_AUDIT.md) for evidence, verification, and deliver
 - Cache capture provenance remains a separate known issue for normal cached builds;
   this baseline preserves original declared captures and does not redate them.
   No source-link claim or full-year/causal interpretation is asserted by the pilot.
+
+## Local Florida Avenue evidence timeline — 2026-12-25
+
+- Bounded extension on `local/florida-evidence-timeline`, based on merged main
+  `c7e2e41`; no commit, push, PR or publication. Prior merged work is preserved.
+- Separates the transition pledge, provisionally matched inherited paused project,
+  administrative restart, design approval, reported/verified installation and
+  outcomes. Unknown event dates remain null; observation dates are explicit.
+- Three DDOT source URLs returned 200. The transition-release automated check
+  failed; a visible availability note preserves the earlier reviewed observation.
+- Clean pass: 93 JS tests, syntax and whitespace checks; local disclosure/brief/
+  print mirror and source availability verified at 768/375/1280 with no overflow,
+  console errors or failed local asset requests. Delivery remains unassessed.
