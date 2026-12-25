@@ -8,15 +8,15 @@ The site has five pages — a Safety Overview (insights + recommendations), an i
 
 - [Safety Overview](https://pranava0x0.github.io/VisionZeroDC/index.html): accountability scorecard (deaths & serious injuries vs. a settled baseline, honest about the missed 2024 target and preliminary recent years), multi-year deaths-vs-injuries trend, who-is-hurt by travel mode, the "where harm concentrates" headline, and evidence-backed policy recommendations.
 - [Crash Map](https://pranava0x0.github.io/VisionZeroDC/map.html): interactive Leaflet map of geocoded police-reported crashes with date / severity / mode / KSI-only filters, hot spots, ward crash rates with denominators, a moving-violations overlay, and per-crash case files. Filters and map view are URL-shareable.
-- [Hotspots](https://pranava0x0.github.io/VisionZeroDC/hotspots.html): the highest-injury corridors as an interactive Leaflet map plus profile cards and an all-77-corridor sortable table (KSI, deaths, serious injuries, crashes, wards, mileage). Per-corridor counts are real — computed by joining Open Data DC crash records to the DDOT High Injury Network (crashes within 25 m of the corridor centerline, 2022-present); KSI = people killed or seriously (major) injured.
-- [For ANCs](https://pranava0x0.github.io/VisionZeroDC/anc.html): community-led prioritization tool. Pick a ward to see its crash burden, the high-injury corridors that run through it, and ward-scoped + citywide evidence-backed recommendations, then generate an editable, source-grounded resolution draft to bring to an Advisory Neighborhood Commission (copy or open in email; nothing is sent automatically). Deep-linkable via `#ward-N`.
+- [Hotspots](https://pranava0x0.github.io/VisionZeroDC/hotspots.html): the highest-injury corridors as an interactive Leaflet map plus profile cards and an logical-corridor sortable table (KSI, deaths, serious injuries, crashes, wards, mileage). Per-corridor counts are real — computed by joining Open Data DC crash records to the DDOT High Injury Network (crashes within 25 m of the corridor centerline, 2022-present); KSI = people killed or seriously (major) injured.
+- [For ANCs](https://pranava0x0.github.io/VisionZeroDC/anc.html): community-led prioritization tool. Pick a ward to see its crash burden, the high-injury corridors with joined crashes in that ward, and ward-scoped + citywide evidence-backed recommendations, then generate an editable, source-grounded resolution draft to bring to an Advisory Neighborhood Commission (copy or open in email; nothing is sent automatically). Deep-linkable via `#ward-N`.
 - [Laws](https://pranava0x0.github.io/VisionZeroDC/laws.html): source-linked tracker for enacted DC safe-streets laws and codified funds. It states what the law text requires and points to delivery audits; it does not claim agency compliance without separate primary records. Also carries a ten-year law-lineage panel, a "Pending & Proposed" bills surface (LIMS-sourced, statuses badge-gated as unverified until confirmed), and a coalition / pitch-target surface (who can act on which finding, the channel, and the DC calendar moment) with the bike-lane-opposition landscape flagged.
 
 ## Data (baked, machine-readable JSON)
 
 - [crash-summary.json](https://pranava0x0.github.io/VisionZeroDC/data/crash-summary.json): per-ward and per-year crash totals, KSI, severity-weighted triage score, exposure rates (per 100k residents and per sq mi), an accountability `scorecard`, and per-mode KSI — with full provenance and caveats. The canonical numeric source for the site.
 - [ward-denominators.json](https://pranava0x0.github.io/VisionZeroDC/data/ward-denominators.json): ward population used as a rate denominator — ≈2022 ward-level estimates on the 2022 ward boundaries, anchored to the 2020 U.S. Census total (689,545); per-ward values are a secondary compilation pending reconfirmation against DC Office of Planning tables.
-- [hin-corridors.json](https://pranava0x0.github.io/VisionZeroDC/data/hin-corridors.json): all 77 DDOT High Injury Network corridors with real crash/injury/KSI/fatality counts and per-mode KSI, from a crashes↔HIN spatial join (2022-present, 25 m buffer). Backs the Hotspots map (top corridors) and the per-ward corridor lists.
+- [hin-corridors.json](https://pranava0x0.github.io/VisionZeroDC/data/hin-corridors.json): logical DDOT High Injury Network corridors (shared CORRIDORIDs grouped; source feature IDs retained) with real crash/injury/KSI/fatality counts and per-mode KSI, from a crashes↔HIN spatial join (2022-present, 25 m buffer). Backs the Hotspots map (top corridors) and the per-ward corridor lists.
 - [countermeasures.json](https://pranava0x0.github.io/VisionZeroDC/data/countermeasures.json): proven traffic-safety interventions with cited crash-reduction effect sizes (flagged unverified until checked against the primary source).
 - [recommendations.json](https://pranava0x0.github.io/VisionZeroDC/data/recommendations.json): evidence-card recommendations (problem, location, evidence + sources, mechanism, equity check, confidence, uncertainty).
 - [legislation.json](https://pranava0x0.github.io/VisionZeroDC/data/legislation.json): verified D.C. Law Library inventory for enacted street-safety laws, requirements, caveats, and delivery-audit pointers.
@@ -48,3 +48,28 @@ The site has five pages — a Safety Overview (insights + recommendations), an i
 - [pipeline/hotspots.py](https://pranava0x0.github.io/VisionZeroDC/pipeline/hotspots.py): regenerates hin-corridors.json and hotspots.geojson by joining crashes to the DDOT High Injury Network. A weekly GitHub Action reruns both pipelines and opens a data-refresh PR.
 
 Legislative correction (2026-12-22): B26-0057 is enacted as D.C. Law 26-155, effective 2026-08-14 and applicable 2027-10-01; it belongs in legislation.json, not pending bills. The lineage now starts with verified D.C. Law 21-155 (2016); the unsupported 2014-act entry was removed. Council Period 26 spans January 2, 2025 through January 2, 2027. Campaign/contact captures remain dated July where unverified.
+
+Transition accountability (2026-12-25): commitments.html is the five-record pilot
+(backed by data/commitments.json and src/commitments-logic.js). Source classes,
+funding, delivery, outcomes and unknowns are separate; no delivery finding follows
+from a promise alone. Search/filter records, share #id links and prepare an editable
+evidence brief. Original source history, review owner/dates and next editorial
+review are visible. Enacted requirements remain in laws.html.
+
+The preserved December 22 baseline is at
+data/baselines/2026-12-22-pre-transition/manifest.json with original files and SHA-256
+hashes. Citywide latest event coverage is unknown in that historical capture; the
+archive is provisional, not complete annual data. Rebuilds never overwrite it.
+To create a distinct future release: python3 pipeline/baseline.py RELEASE-NAME.
+Baseline tests verify original bytes and overwrite refusal.
+
+HIN schema v2 groups source features by CORRIDORID, retains source_feature_ids and
+all multipart geometry (MultiLineString), calculates path length rather than summing
+repeated source LENGTH_MI, and carries ward_metrics for local crash/severity totals.
+Ward labels mean recorded crash presence, not geometric membership. Path lengths
+are approximate; overlapping nonidentical source paths may overcount physical
+centerline length. ANC figures use local metrics and never sum whole-corridor
+figures across wards. Older schemas are labeled whole-corridor when allocation is
+unavailable. Candidates are unranked and unreviewed; zero KSI yields none. ANC drafts
+default to a briefing request. A known author-selected candidate plus explicit
+review acknowledgement is required before requesting a feasibility assessment.

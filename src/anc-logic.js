@@ -42,8 +42,8 @@
       .sort((a, b) => (a.rank || 99) - (b.rank || 99));
   }
 
-  // The ANC inventory: ALL HIN corridors that run through Ward n (from the full
-  // data/hin-corridors.json), ranked by this ward's KSI burden — not just the few
+  // The ANC inventory: ALL HIN corridors with joined crashes in Ward n (from the full
+  // data/hin-corridors.json), ranked by ward-local KSI when ward_metrics is available — not just the few
   // that crack the citywide top 8. Returns objects shaped like the GeoJSON
   // properties the renderer/draft consume, with interventions resolved from the
   // doc's shared intervention_catalog and a ward-local rank assigned.
@@ -53,26 +53,29 @@
     const catalog = (hinDoc && hinDoc.intervention_catalog) || {};
     const period = (hinDoc && hinDoc.period) || "";
     const wardLabel = "Ward " + n;
+    const metrics = (c) => c.ward_metrics ? c.ward_metrics[wardLabel] : c;
     const mapped = corridors
-      .filter((c) => Array.isArray(c.wards) && c.wards.indexOf(wardLabel) !== -1 && (c.crashes || 0) > 0)
+      .filter((c) => metrics(c) && (metrics(c).crashes || 0) > 0 && (c.ward_metrics || (c.wards || []).includes(wardLabel)))
       .sort(
         (a, b) =>
-          (b.ksi || 0) - (a.ksi || 0) ||
-          (b.crashes || 0) - (a.crashes || 0) ||
+          (metrics(b).ksi || 0) - (metrics(a).ksi || 0) ||
+          (metrics(b).crashes || 0) - (metrics(a).crashes || 0) ||
           String(a.corridor_name || "").localeCompare(String(b.corridor_name || ""))
       )
       .map((c, i) => ({
+        corridor_id: c.corridor_id,
+        metric_scope: c.ward_metrics ? `Joined crashes in ${wardLabel} only` : "Whole-corridor counts; ward allocation unavailable",
         corridor_name: c.corridor_name || c.route_name,
         location_scope: c.location_scope || "",
         ward: (c.wards || []).join(", "),
         rank: i + 1, // ward-local rank (this ward's #1, #2, …), not the citywide rank
         priority: i < 2 || c.tier === 1 ? "URGENT" : "HIGH",
         severity: {
-          injuries: c.injuries,
-          major_injuries: c.major_injuries,
-          fatalities: c.fatalities,
-          ksi: c.ksi,
-          crashes: c.crashes,
+          injuries: metrics(c).injuries,
+          major_injuries: metrics(c).major_injuries,
+          fatalities: metrics(c).fatalities,
+          ksi: metrics(c).ksi,
+          crashes: metrics(c).crashes,
           period: period,
         },
         recommended_interventions: (c.recommended_interventions || []).map((r) => ({
@@ -104,7 +107,7 @@
   // Build the editable resolution draft as plain text. `stats` may be null (no
   // ward snapshot); corridors/groups come from the selectors above. Every figure
   // is tagged with its preliminary/ward-grain provenance.
-  function buildDraft(n, stats, corridors, groups) {
+  function buildDraft(n, stats, corridors, groups, selection) {
     corridors = corridors || [];
     groups = groups || { ward: [], citywide: [] };
     const lines = [];
@@ -122,7 +125,7 @@
     }
 
     if (corridors.length) {
-      lines.push(`WHEREAS, the following high-injury corridor(s) run through Ward ${n}:`);
+      lines.push(`WHEREAS, the following corridors have joined crash records associated with Ward ${n}:`);
       corridors.forEach((p) => {
         const sev = p.severity || {};
         const bits = [];
@@ -140,7 +143,7 @@
         const detail = bits.join("; ") + (sev.period ? `, ${sev.period}` : "");
         lines.push(
           `  - ${p.corridor_name}${p.location_scope ? ` (${p.location_scope})` : ""}: ${detail} ` +
-            `[crashes within 25 m of the DDOT High Injury Network];`
+            `[${p.metric_scope || "Whole-corridor counts; ward allocation unavailable"}; crashes within 25 m of the DDOT High Injury Network];`
         );
       });
       lines.push("");
@@ -159,10 +162,11 @@
     let i = 1;
     if (corridors.length) {
       const top = corridors[0];
-      const fix = (top.recommended_interventions || [])[0];
+      const fix = selection && selection.review_confirmed === true &&
+        (top.recommended_interventions || []).find((candidate) => candidate.id === selection.intervention_id);
       lines.push(
-        `  ${i++}. Urges DDOT to prioritize ${top.corridor_name} for safety redesign` +
-          (fix ? `, beginning with ${fix.name.toLowerCase()};` : ";")
+        `  ${i++}. Requests a DDOT briefing on ${top.corridor_name}, including site conditions, existing treatments and feasible engineering options` +
+          (fix ? `; asks DDOT to assess ${fix.name.toLowerCase()} as an author-selected candidate, subject to site and equity review;` : ";")
       );
     }
     if (recs.length) {

@@ -10,6 +10,8 @@
 
 const els = {
   select: document.querySelector("#anc-ward"),
+  action: document.querySelector("#anc-action"),
+  reviewed: document.querySelector("#anc-action-reviewed"),
   brief: document.querySelector("#anc-brief"),
   stats: document.querySelector("#anc-stats"),
   statsNote: document.querySelector("#anc-stats-note"),
@@ -88,19 +90,19 @@ function renderStats(row, n) {
     `). ` +
     (rateBits.length ? rateBits.join("; ") + ". " : "") +
     `The most recent ~2 years are preliminary and rise as records are coded; per-capita rates use a ` +
-    `ward-population estimate (see the data notes), so treat ward-to-ward comparison as approximate.`;
+    `ward-population estimate (see the data notes); resident-based rates do not measure traveler exposure.`;
   return { ksi, fatalities: row.fatalities || 0, crashes: row.crashes || 0, label: row._label };
 }
 
 function corridorCardHtml(p) {
   const sev = p.severity || {};
-  const fixes = (p.recommended_interventions || []).slice(0, 2);
+  const fixes = p.recommended_interventions || [];
   const ksi = Number.isFinite(sev.ksi) ? sev.ksi : (sev.fatalities || 0) + (sev.major_injuries || 0);
   // Lead with KSI (the ranking basis), then deaths + total injured for context.
   const parts = [`${fmtNum(ksi)} killed/seriously injured`];
   if (Number.isFinite(sev.fatalities)) parts.push(`${fmtNum(sev.fatalities)} deaths`);
   if (Number.isFinite(sev.injuries)) parts.push(`${fmtNum(sev.injuries)} injuries`);
-  const sevLine = parts.join(" · ") + (sev.period ? ` (${esc(sev.period)})` : "");
+  const sevLine = parts.join(" · ") + (sev.period ? ` (${esc(sev.period)})` : "") + ` · ${esc(p.metric_scope || "Whole-corridor counts")}`;
   const priority = esc(p.priority || "");
   const prClass = /urgent/i.test(priority) ? "urgent" : "high";
   return (
@@ -109,13 +111,14 @@ function corridorCardHtml(p) {
     `<span class="corridor-rank">#${esc(p.rank)}</span>` +
     (priority ? `<span class="corridor-priority ${prClass}">${priority}</span>` : "") +
     `</div>` +
+    `<p class="panel-note">Unreviewed candidates; whole-corridor screening context. Site feasibility is unknown.</p>` +
     `<h3 class="corridor-name">${esc(p.corridor_name)}</h3>` +
     (p.location_scope ? `<p class="corridor-scope">${esc(p.location_scope)}</p>` : "") +
     `<p class="corridor-sev">${sevLine}</p>` +
     (fixes.length
-      ? `<ul class="anc-fix-list">` +
+      ? `<details><summary>Unreviewed treatment candidates</summary><ul class="anc-fix-list">` +
         fixes.map((f) => `<li>${esc(f.name)}${f.effect ? ` <span class="anc-effect">(${esc(f.effect)})</span>` : ""}</li>`).join("") +
-        `</ul>`
+        `</ul></details>`
       : "") +
     `</article>`
   );
@@ -124,7 +127,7 @@ function corridorCardHtml(p) {
 function renderCorridors(corridors, n) {
   if (!corridors.length) {
     els.corridors.innerHTML =
-      `<p class="anc-empty">No High Injury Network corridors with recorded crashes run through Ward ${esc(n)} in this dataset. ` +
+      `<p class="anc-empty">No joined High Injury Network crash records were assigned to Ward ${esc(n)} in this dataset. ` +
       `That doesn't mean the ward is free of risk — explore block-level patterns on the ` +
       `<a href="map.html">crash map</a>.</p>`;
     return;
@@ -239,8 +242,17 @@ function wireDraftActions(n) {
     renderCorridors(corridors, n);
     renderRecs(groups, n);
     // The draft names only the top few corridors so the resolution stays readable.
-    els.draft.value = buildDraft(n, stats, corridors.slice(0, CORRIDORS_IN_DRAFT), groups);
-    wireDraftActions(n);
+    els.action.innerHTML = '<option value="">Request a briefing only</option>' +
+      (corridors[0]?.recommended_interventions || []).map((f) => `<option value="${esc(f.id)}">${esc(f.name)}</option>`).join("");
+    els.reviewed.checked = false;
+    const regenerate = () => {
+      els.draft.value = buildDraft(n, stats, corridors.slice(0, CORRIDORS_IN_DRAFT), groups,
+        { intervention_id: els.action.value, review_confirmed: els.reviewed.checked });
+      wireDraftActions(n);
+    };
+    els.action.onchange = () => { els.reviewed.checked = false; regenerate(); };
+    els.reviewed.onchange = regenerate;
+    regenerate();
     els.brief.hidden = false;
   }
 
