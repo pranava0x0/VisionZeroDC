@@ -46,3 +46,5 @@ The site has five pages — a Safety Overview (insights + recommendations), an i
 - [llms-full.txt](https://pranava0x0.github.io/VisionZeroDC/llms-full.txt): fuller context — data dictionary, methodology, and caveats in one file.
 - [pipeline/snapshot.py](https://pranava0x0.github.io/VisionZeroDC/pipeline/snapshot.py): regenerates crash-summary.json from the live ArcGIS endpoints.
 - [pipeline/hotspots.py](https://pranava0x0.github.io/VisionZeroDC/pipeline/hotspots.py): regenerates hin-corridors.json and hotspots.geojson by joining crashes to the DDOT High Injury Network. A weekly GitHub Action reruns both pipelines and opens a data-refresh PR.
+
+Legislative correction (2026-12-22): B26-0057 is enacted as D.C. Law 26-155, effective 2026-08-14 and applicable 2027-10-01; it belongs in legislation.json, not pending bills. The lineage now starts with verified D.C. Law 21-155 (2016); the unsupported 2014-act entry was removed. Council Period 26 spans January 2, 2025 through January 2, 2027. Campaign/contact captures remain dated July where unverified.

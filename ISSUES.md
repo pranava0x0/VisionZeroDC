@@ -1,6 +1,28 @@
 # Issues Log
 
-_Last updated: 2026-06-08_
+_Last updated: 2026-12-22_
+
+## Refresh audit — 2026-12-22
+
+See [REFRESH_AUDIT.md](REFRESH_AUDIT.md) for evidence, verification, and delivery order.
+
+- **REFRESH-001 — Fixed in this branch / deployment pending:** historical published crash/corridor snapshots were at
+  July 6 (169 days old). December 21 scheduled rebuild and validation succeeded,
+  but PR creation failed because repository settings prohibit Actions-created PRs.
+  Refreshed data survives on `data-refresh/2026-12-21`. Restore delivery and review
+  the existing outputs before deploying; YAML write permissions already exist.
+- **POLICY-001 — Corrected in this branch / deployment pending:** B26-0057 remains `introduced` in `bills.json`,
+  despite the official Law Library now listing D.C. Law 26-155. PR #16 had already
+  flagged its passed status. Correct the pending/enacted inventories and related
+  campaign copy. Council Period 26 dates are also wrong in bills/pitch metadata.
+- **POLICY-002 — Open / high:** cameras lead recommendations on 70/77 published
+  corridors (69/77 on the December recovery branch). Review the ranking against
+  the project's non-default-enforcement rule before changing weights; ANC drafts
+  use the first recommendation as a concrete request.
+- **FRESHNESS-001 — Open / high:** cached builds can assign a new capture date to
+  old source responses; freshness warnings do not consistently follow baked data
+  through dependent pages/drafts. Separate fetched-at/build-at and add coverage
+  and age checks. Existing passing tests do not establish data freshness.
 
 ---
 
@@ -135,3 +157,27 @@ _Last updated: 2026-06-08_
 - **Viewports tested**: desktop `1440x900`, desktop `1280x800`, tablet `768x1024`, mobile `390x844`, mobile `360x740`.
 - **Flows tested**: initial load, date filter, severity filter, mode filter, moving violations toggle, violations month change, hotspot row click, crash point click attempt, keyboard tab order, mobile detail scrolling, rapid filter changes, repeated tablet filter loops.
 - **Passed areas**: responsive layout had no page-level horizontal overflow in tested viewports; visible controls met 44px touch-target checks; hotspot ranking loaded with ward context; moving violations overlay and month selector worked; rapid filter changes settled without a permanent loading state.
+
+## Refresh repair verification — 2026-12-22
+
+- Enabled Actions-created PRs; default token permissions remain read-only. Live
+  manual run [51169635378](https://github.com/pranava0x0/VisionZeroDC/actions/runs/51169635378)
+  succeeded and opened PR #18. Imported its three generated outputs without editing
+  their capture dates. 2026 totals: 17,289 crashes, 32 killed, 301 seriously injured.
+- Added full-suite refresh validation, explicit Node version and PR failure
+  recovery summary. Four isolated shell-step tests cover no changes, existing PR,
+  successful creation and failed creation with branch recovery.
+- Corrected B26-0057 to enacted D.C. Law 26-155, effective August 14, 2026 with
+  October 1, 2027 applicability; verified D.C. Law 21-155 for the 2016 lineage,
+  removed the unsupported 2014-act entry, and corrected CP26 dates. Campaign and
+  contact captures retain their older dates where not reverified.
+- Data review: ward/city/mode totals reconcile; corridor fetched/geocoded/joined
+  counts reconcile; sampled record IDs are unique, audit dates are in range, and
+  top-feature metrics agree with the full inventory. Official HIN query confirmed
+  repeated CORRIDORID values across distinct source segments; preserve all 77
+  source rows. Full raw-record duplicate/date review is not claimed.
+- Browser sweep: all five pages at 768, 375 and 1280 px had no page overflow;
+  refreshed snapshot date and insurance filter verified; no captured console
+  errors/warnings. Changed law view rechecked after final legislative edits.
+- Camera-ranking, cached-build timestamp provenance and other audit follow-ups
+  remain open; they are outside this refresh repair.

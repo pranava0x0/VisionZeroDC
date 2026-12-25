@@ -32,6 +32,11 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
       - name: Rebuild snapshots from live sources
         run: |
           python3 pipeline/snapshot.py --refresh
@@ -39,9 +44,10 @@ jobs:
 
       - name: Validate rebuilt data
         run: |
-          node --test tests/hotspots-data.test.mjs
+          node --test
           python3 tests/test_snapshot.py
           python3 tests/test_hotspots_pipeline.py
+          python3 tests/test_refresh_workflow.py
 
       - name: Open PR if data changed
         env:
@@ -69,8 +75,18 @@ jobs:
           # Safe now that we've confirmed no open PR rides on this branch; a stale
           # branch from a previously closed/merged refresh may be replaced.
           git push -u origin "$branch" --force-with-lease
-          gh pr create \
+          if ! gh pr create \
             --title "Data: scheduled refresh ${today}" \
             --body "Automated weekly rebuild of the baked crash/hotspot JSON from live Open Data DC sources via \`pipeline/snapshot.py\` and \`pipeline/hotspots.py\`. Review the data diff for source schema drift or implausible counts before merging — the test gate runs on this PR." \
             --base main \
-            --head "$branch"
+            --head "$branch"; then
+            echo "::error::Refresh data was pushed to $branch, but PR creation failed. Check Settings > Actions > General > Workflow permissions > Allow GitHub Actions to create and approve pull requests."
+            {
+              echo "## Refresh PR creation failed"
+              echo "Validated data is preserved on branch: $branch"
+              echo "Open a PR from that branch after checking repository Actions workflow permissions."
+              echo "Settings: https://github.com/${GITHUB_REPOSITORY}/settings/actions"
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          echo "Refresh PR created from $branch. Approve its workflow runs if GitHub requests approval; review the data diff before merging." >> "$GITHUB_STEP_SUMMARY"

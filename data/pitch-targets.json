@@ -6,12 +6,13 @@
     "methodology": "Web-verified 2026-07-09 during PLAN.md Workstream D2. Every entry links its primary source URL. Officeholders, roles, and meeting cadences were confirmed as of that date; re-check names and URLs before pitching. This is a pitch-routing tool, not an endorsement or an exhaustive directory.",
     "captured_at": "2026-07-09",
     "last_verified": "2026-07-09",
-    "council_period": "Council Period 26 (Jan 2 – Dec 31, 2026)",
+    "council_period": "Council Period 26 (January 2, 2025 – January 2, 2027)",
     "caveats": [
       "Officeholders and committee assignments change; re-verify the chair and committee scope each Council period.",
       "Meeting cadences are the published recurring schedule; individual meetings get cancelled or moved — check the body's own calendar before showing up.",
       "'can_act_on' maps a target to this project's finding types; it does not claim the target has taken a position on any specific finding.",
-      "The opposition landscape is included so pitches anticipate documented counter-arguments with data, not to disparage residents raising real concerns (congestion, ADA access, business impact)."
+      "The opposition landscape is included so pitches anticipate documented counter-arguments with data, not to disparage residents raising real concerns (congestion, ADA access, business impact).",
+      "Legislative correction reviewed 2026-12-22: B26-0057 is enacted as D.C. Law 26-155 and applies October 1, 2027. Officeholders and meeting schedules retain their July verification date; recheck for Council Period 27."
     ]
   },
   "finding_types": [
@@ -88,7 +89,7 @@
       "id": "dc-families-for-safe-streets",
       "name": "DC Families for Safe Streets",
       "type": "advocacy",
-      "role": "Flagship alignment. Three current campaigns map 1:1 onto this project: B26-0057 insurance modernization, Intelligent Speed Assistance, and 'Fund & Implement Safe Streets Legislation' (their listed laws are almost exactly data/legislation.json). Our law tracker + delivery-audit pointers are ready-made evidence infrastructure for their existing campaign — lead the first pitch here.",
+      "role": "July 2026 campaign inventory included insurance modernization, Intelligent Speed Assistance, and Fund & Implement Safe Streets Legislation. Insurance modernization is now enacted as D.C. Law 26-155, applicable October 1, 2027. Recheck current campaign asks before pitching.",
       "can_act_on": ["law-delivery", "pending-bills", "warnings", "enforcement-mismatch", "camera-evaluation", "school-safety", "memo-delivery"],
       "channels": ["evidence infrastructure", "coalition", "testimony"],
       "calendar_hooks": ["performance-oversight", "budget-oversight"],
@@ -108,9 +109,9 @@
     },
     {
       "id": "b26-0057-insurance-coalition",
-      "name": "Insurance-reform coalition around B26-0057",
+      "name": "Insurance-reform coalition associated with enacted B26-0057",
       "type": "advocacy",
-      "role": "Pre-assembled audience per WABA advocacy pages: WABA, DC Families for Safe Streets, DC PAC, MADD, DC Multimodal Accessibility Council, Institute for Safer Trucking, Truck Safety Coalition, BAC. A ready audience for any crash-severity / KSI findings.",
+      "role": "Pre-assembled audience per WABA advocacy pages: WABA, DC Families for Safe Streets, DC PAC, MADD, DC Multimodal Accessibility Council, Institute for Safer Trucking, Truck Safety Coalition, BAC. A ready audience for any crash-severity / KSI findings. B26-0057 is now D.C. Law 26-155; route insurance questions to applicability and implementation rather than introduction-stage advocacy.",
       "can_act_on": ["pending-bills", "warnings", "school-safety"],
       "channels": ["coalition", "testimony"],
       "calendar_hooks": ["performance-oversight", "budget-oversight"],
@@ -167,6 +168,7 @@
     { "label": "BAC on open-dc.gov", "url": "https://www.open-dc.gov/public-bodies/bicycle-advisory-council-bac" },
     { "label": "PAC on open-dc.gov", "url": "https://www.open-dc.gov/meeting/dc-pedestrian-advisory-council" },
     { "label": "DC FSS advocacy", "url": "https://dcfamiliesforsafestreets.org/advocacy/" },
-    { "label": "DC Safe Streets Coalition (opposition)", "url": "https://dcsafestreetscoalition.org/" }
+    { "label": "DC Safe Streets Coalition (opposition)", "url": "https://dcsafestreetscoalition.org/" },
+    {"label": "Insurance modernization — enacted law; verified December 22, 2026", "url": "https://code.dccouncil.gov/us/dc/council/laws/26-155"}
   ]
 }
