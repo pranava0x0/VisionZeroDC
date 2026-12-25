@@ -556,3 +556,13 @@ Cheapest high-impact first, reusing what's shipped: **A2 → A1 → B2 → B1/B4
 - DDOT speed-camera study (TRB) — <https://ddot.dc.gov/sites/default/files/dc/sites/ddot/publication/attachments/Vision%20Zero%20Photo%20Enforcement%20-%20TRB%20Submission%20-%20Final.pdf>; DC missed 2024 target — <https://technical.ly/civic-news/vision-zero-dc-traffic-deaths/>
 
 Verify every effect size and percentage against its primary source before publishing it in the UI (per the editorial promise); the figures above are research notes, not yet checked into the product.
+
+## Florida Avenue follow-up verification (parked)
+
+Confirm that the transition pledge refers to DDOT’s 9th Street NW–1st Street NE
+project before assigning delivery credit. Seek a dated administrative restart
+record and clarification of the U Street dependency through future public-source
+review. Assess final design, agency-reported installation, dated inspection/as-built
+verification and service/accessibility/safety outcomes separately when evidence
+becomes available. Recheck the unavailable transition-release link. Missing records
+remain unknown; this backlog does not authorize outreach or records requests.

@@ -15,10 +15,14 @@
       <p>Evidence: ${esc(c.evidence_strength)}. Reviewed ${esc(c.last_reviewed)}.</p>
 
       <p><strong>Next question:</strong> ${esc(c.next_question)}</p><p class="panel-note">${esc(c.uncertainty)}</p>
+      ${c.evidence_timeline ? `<details><summary>Florida Avenue evidence timeline</summary>
+      <p>${esc(c.evidence_timeline.scope_note)}</p><p>${esc(c.evidence_timeline.dependency)} <a href="${esc(c.evidence_timeline.dependency_source_url)}" target="_blank" rel="noopener noreferrer">DDOT dependency record</a></p>
+      <p class="panel-note">${esc(c.evidence_timeline.coverage_note)}</p>
+      <ol>${c.evidence_timeline.entries.map(e => `<li><strong>${esc(e.stage)}: ${esc(label(e.status))}</strong><p>Event date: ${esc(e.date || 'unknown')}; observed ${esc(e.observed_at)}. ${esc(e.summary)} ${e.source_url ? `<a href="${esc(e.source_url)}" target="_blank" rel="noopener noreferrer">Supporting record</a>` : ''}</p></li>`).join('')}</ol></details>` : ''}
       <details><summary>Agency context and source history</summary>      <dl><dt>Accountable institution</dt><dd>${esc(c.owner)}</dd><dt>Delivery agency</dt><dd>${esc(c.delivery_agency || 'Not verified')}</dd>
       <dt>Announced timeframe</dt><dd>${esc(c.announced_timeframe)}</dd><dt>Government deadline</dt><dd>${esc(c.deadline || 'Not verified')}</dd>
       <dt>Inherited project status</dt><dd>${esc(label(c.inherited_status))}</dd><dt>Next editorial review</dt><dd>${esc(c.next_review)} (our review date)</dd></dl><ul>${c.history.map(e => `<li>${esc(e.date || 'Publication date unknown')} — ${esc(e.event)}; reviewed ${esc(e.reviewed_at)}</li>`).join('')}</ul>
-      ${c.sources.map(s => `<p><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a> · source excerpt: “${esc(s.excerpt)}” · published ${esc(s.published_at || 'date not established')}; captured ${esc(s.captured_at)}; reviewed ${esc(s.reviewed_at)}</p>`).join('')}</details>
+      ${c.sources.map(s => `<p><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a> · source excerpt: “${esc(s.excerpt)}” · published ${esc(s.published_at || 'date not established')}; captured ${esc(s.captured_at)}; reviewed ${esc(s.reviewed_at)}${s.availability_note ? ` · ${esc(s.availability_note)}` : ''}</p>`).join('')}</details>
       <button type="button" data-brief="${esc(c.id)}">Prepare evidence brief</button>
     </article>`).join('') : '<p>No commitments match these filters.</p>';
   }
