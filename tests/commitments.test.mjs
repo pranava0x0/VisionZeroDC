@@ -61,3 +61,41 @@ test('invented deadlines, agency assignments and future reviews fail validation'
     assert.ok(C.validate(bad).length);
   }
 });
+
+test('Florida evidence preserves provisional scope, unknown dates and delivery distinctions',()=>{
+  const c=doc.commitments.find(c=>c.id==='florida-bus-priority');
+  const t=c.evidence_timeline;
+  assert.match(t.scope_note,/Provisional match/);
+  assert.match(t.dependency,/not a Florida Avenue deadline/);
+  assert.equal(t.entries.find(e=>e.stage==='Inherited project').date,null);
+  for(const stage of ['Administrative restart action','Design approval','Reported installation','Verified installation','Outcomes']) {
+    const e=t.entries.find(e=>e.stage===stage);
+    assert.equal(e.status,'not_established');
+    assert.equal(e.date,null);
+  }
+  const brief=C.brief(c);
+  assert.match(brief,/Inherited project: documented; event date unknown/);
+  assert.match(brief,/Verified installation: not established/);
+  assert.equal(c.delivery_stage,'not_assessed');
+});
+test('timeline refuses unsourced evidence and manufactured event dates',()=>{
+  for(const mutate of [
+    t=>{t.entries[0].source_url='https://example.com/unreviewed';},
+    t=>{t.entries[2].date='2099-01-01';},
+    t=>{t.entries[3].date='2026-12-25';},
+    t=>{t.entries[0].observed_at='2099-01-01';},
+    t=>{t.dependency_source_url='https://example.com/unreviewed';}
+    ,t=>{t.entries=[null];}
+  ]) {
+    const bad=structuredClone(doc); mutate(bad.commitments[0].evidence_timeline);
+    assert.ok(C.validate(bad).some(e=>/timeline/.test(e)));
+  }
+});
+
+test('timeline rejects executable source URLs',()=>{
+  const bad=structuredClone(doc);
+  const c=bad.commitments[0];
+  c.sources[1].url='javascript:alert(1)';
+  c.evidence_timeline.entries[2].source_url=c.sources[1].url;
+  assert.ok(C.validate(bad).some(e=>/missing source evidence/.test(e)));
+});

@@ -160,3 +160,12 @@ figures across wards. Older schemas are labeled whole-corridor when allocation i
 unavailable. Candidates are unranked and unreviewed; zero KSI yields none. ANC drafts
 default to a briefing request. A known author-selected candidate plus explicit
 review acknowledgement is required before requesting a feasibility assessment.
+
+The Florida Avenue pilot optionally adds `evidence_timeline` to a commitment:
+provisional scope, U Street dependency and a bounded-review note precede stage
+entries. Each entry separates event date (nullable) from observation date. A
+`documented` entry must link to a reviewed source; `not_established` entries carry
+no manufactured event date or supporting record. Timeline evidence does not
+advance funding, delivery or outcome status. The disclosure and portable brief
+both preserve these distinctions. Source availability notes retain earlier
+observations when a later automated link check fails.
