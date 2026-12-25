@@ -181,3 +181,38 @@ See [REFRESH_AUDIT.md](REFRESH_AUDIT.md) for evidence, verification, and deliver
   errors/warnings. Changed law view rechecked after final legislative edits.
 - Camera-ranking, cached-build timestamp provenance and other audit follow-ups
   remain open; they are outside this refresh repair.
+
+## Transition accountability implementation — 2026-12-25
+
+- **POLICY-002 fixed in transition branch:** unranked pattern-supported candidates
+  replace the weighted treatment ranking; candidates explicitly remain unreviewed
+  with low treatment confidence. No KSI produces no candidates. ANC draft defaults
+  to a briefing and requires a valid user choice plus review acknowledgement for
+  a feasibility question. Ward changes clear both controls.
+- **GEO-001 fixed:** group 77 source features into 59 CORRIDORID groups, preserve
+  source IDs/all paths, avoid phantom links between disconnected paths, and emit
+  MultiLineString geometry. Use geometry path length, retaining original lengths
+  for audit; overlaps between nonidentical paths may still overcount physical
+  length. Ward figures now conserve corridor totals and mean joined crashes in
+  that ward, not whole-corridor burden or geographic ward intersection.
+- **BASELINE-001 shipped in branch:** original December 22 files preserved under
+  data/baselines/2026-12-22-pre-transition with hash manifest and overwrite-refusing
+  creation command. Coverage and incomplete-year caveats visible on the pilot.
+- **PILOT-001 shipped in branch:** five primary-source commitments, with campaign
+  and transition classes, source history, explicit unknown funding/delivery/agency,
+  editorial review dates, filtering and a portable evidence brief. No compliance,
+  failure or effect claim is inferred from the promise. Review owner is the project
+  maintainer; this remains a curated pilot, not an automated government-status feed.
+- Current raw pull: 95,494 rows; count endpoint agrees; no duplicate/missing IDs,
+  future report dates or bounding-box outliers detected. The grouped join assigns
+  32,595 crashes. The corrected method and later capture must not be interpreted as
+  an intervention effect relative to the archived baseline.
+- Verification: clean pass of 91 JS tests and 30 Python pipeline/baseline/workflow
+  tests (121 total); all six pages checked at tablet
+  768, mobile 375 and desktop 1280 with no horizontal overflow or captured console
+  errors. Tracker filters/empty state/brief, ANC review/reset and multipart map
+  selection were exercised. Context disclosures reduce mobile scrolling; existing
+  laws-page length remains a separate UX follow-up.
+- Cache capture provenance remains a separate known issue for normal cached builds;
+  this baseline preserves original declared captures and does not redate them.
+  No source-link claim or full-year/causal interpretation is asserted by the pilot.

@@ -136,21 +136,24 @@ test("mode_breakdown, when present, never exceeds total KSI", () => {
   }
 });
 
-test("geometry is a LineString with >= 2 [lng, lat] points", () => {
+test("geometry preserves separate MultiLineString paths with valid coordinates", () => {
   for (const f of features) {
     const g = f.geometry;
-    assert.equal(g.type, "LineString", `${f.id}: geometry.type`);
-    assert.ok(Array.isArray(g.coordinates) && g.coordinates.length >= 2, `${f.id}: needs >= 2 points`);
-    for (const c of g.coordinates) {
+    assert.equal(g.type, "MultiLineString", `${f.id}: geometry.type`);
+    assert.ok(Array.isArray(g.coordinates) && g.coordinates.length >= 1, `${f.id}: needs >= 2 points`);
+    for (const path of g.coordinates) {
+      assert.ok(path.length >= 2);
+      for (const c of path) {
       assert.ok(Array.isArray(c) && c.length === 2, `${f.id}: coordinate must be [lng, lat]`);
       assert.ok(Number.isFinite(c[0]) && Number.isFinite(c[1]), `${f.id}: non-numeric coordinate`);
+      }
     }
   }
 });
 
 test("every coordinate sits inside the DC bounding box (regresses PR5-001)", () => {
   for (const f of features) {
-    for (const [lng, lat] of f.geometry.coordinates) {
+    for (const [lng, lat] of f.geometry.coordinates.flat()) {
       assert.ok(
         lng >= DC.lngMin && lng <= DC.lngMax,
         `${f.id}: longitude ${lng} outside DC [${DC.lngMin}, ${DC.lngMax}] — wrong order or quadrant?`,
@@ -178,9 +181,11 @@ test("KSI is non-increasing as rank increases (ranking tracks severity)", () => 
 });
 
 test("full HIN corridor table source has sortable numeric fields for every corridor", () => {
-  assert.equal(hin.schema_version, 1);
+  assert.equal(hin.schema_version, 2);
   assert.ok(Array.isArray(hin.corridors));
-  assert.equal(hin.corridors.length, 77, "expected the full DDOT High Injury Network inventory");
+  assert.equal(hin.corridors.length, hin.totals.hin_corridors);
+  assert.equal(hin.totals.hin_source_features, 77);
+  assert.equal(new Set(hin.corridors.map(c => c.corridor_id)).size, hin.corridors.length);
   for (const c of hin.corridors) {
     assert.equal(typeof c.corridor_name, "string", `${c.corridor_id}: corridor_name`);
     assert.ok(Array.isArray(c.wards), `${c.corridor_id}: wards`);

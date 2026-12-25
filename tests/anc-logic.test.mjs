@@ -175,7 +175,8 @@ test("buildDraft includes ward stats, corridors, asks, and the source caveat", (
   assert.match(draft, /438 total injured/);
   assert.match(draft, /East-of-river package/);
   // top corridor's first fix drives the first resolved action, lowercased
-  assert.match(draft, /prioritize New York Avenue NE for safety redesign, beginning with road diet/);
+  assert.match(draft, /Requests a DDOT briefing on New York Avenue NE/);
+  assert.doesNotMatch(draft, /beginning with|author-selected/);
   // editorial caveats must always be present: HIN-join basis for corridors,
   // ward-grain caveat for ward totals
   assert.match(draft, /crashes within 25 m of the HIN centerline/);
@@ -204,4 +205,25 @@ test("buildDraft caps the cited countermeasures at four", () => {
   const draft = A.buildDraft(5, stats7, [], many);
   const whereasRecs = draft.split("\n").filter((l) => /^ {2}- Rec \d/.test(l));
   assert.equal(whereasRecs.length, 4);
+});
+
+
+test("a treatment requires a known explicit choice and review confirmation", () => {
+  const corridors = A.corridorsForWardFromHin(hinDoc, 7);
+  for (const choice of [undefined, {intervention_id:'road_diet'}, {intervention_id:'invalid', review_confirmed:true}]) {
+    assert.doesNotMatch(A.buildDraft(7, null, corridors, null, choice), /author-selected/);
+  }
+  assert.match(A.buildDraft(7, null, corridors, null, {intervention_id:'road_diet', review_confirmed:true}), /assess road diet.*author-selected candidate/);
+});
+
+test("ward-local figures, including small-share wards, govern ANC ranking", () => {
+  const local = structuredClone(hinDoc);
+  local.corridors[0].ward_metrics = {'Ward 7':{crashes:2,ksi:2,fatalities:0,major_injuries:2,injuries:2}};
+  local.corridors[1].ward_metrics = {'Ward 8':{crashes:100,ksi:34}};
+  local.corridors[2].ward_metrics = {'Ward 7':{crashes:1,ksi:3,fatalities:1,major_injuries:2,injuries:2}};
+  const rows = A.corridorsForWardFromHin(local,7);
+  assert.equal(rows[0].corridor_name,'Zero Rd NE');
+  assert.equal(rows[0].severity.ksi,3);
+  assert.match(rows[0].metric_scope,/Ward 7 only/);
+  assert.ok(!rows.some(c=>c.corridor_name==='Big Ave SE'));
 });

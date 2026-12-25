@@ -4,6 +4,28 @@
 
 ---
 
+## Implementing transition accountability (2026-12-25)
+
+Authorized by the user: recommendation safeguards, logical-corridor/multipart
+geography, ward-local metrics, immutable baseline and five-record commitment
+pilot. HIN schema v2 and commitments schema v1 use existing static/stdlib patterns.
+Review stages and source classes are separate from funding/outcome evidence;
+unknowns remain null or explicit states. Tests cover shared IDs, disconnected
+paths, count conservation, zero-data candidates, reviewed ANC choices, unsupported
+progress claims and immutable baseline files. See README.md for the data contract.
+
+## Proposed reprioritization — incoming administration (2026-12-25)
+
+See [TRANSITION_REVIEW_2027.md](TRANSITION_REVIEW_2027.md) for the dated assessment,
+primary transition sources, code/data findings, options and acceptance gates.
+Proposed sequence: close trust gaps → preserve a transition baseline → pilot 5–10
+commitment/delivery records → review five locations → generate evidence-grounded
+ANC/oversight packets. This would move limited delivery tracking ahead of the
+July plan's broad 311/camera/enforcement analyses. It is a proposal, not shipped
+work or approval of a new policy/schema. PR #19 remains open; production still
+needs that reviewed release.
+
+
 ## ✅ COMPLETED: PLAN.md phase — deployment doc, policy/coalition surfaces, perf baseline (2026-07-09)
 
 **Context:** First implementation pass on [PLAN.md](PLAN.md). Shipped the milestones that are fully specified and fabrication-free; the live-data Workstream-A pipelines are scoped below as deferred because they require real Open Data DC seed queries and spatial joins on sensitive crash data (the project's #1 rule forbids synthesizing those numbers).

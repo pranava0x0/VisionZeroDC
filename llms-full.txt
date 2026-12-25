@@ -18,8 +18,8 @@ Editorial promise (see CLAUDE.md): every numeric claim links to a primary source
 
 - index.html — Safety Overview (logic: landing.js). Renders, from crash-summary.json: an accountability scorecard (A2), a deaths-vs-injuries trend (A3), KSI by travel mode (A4), and a "where harm concentrates" headline (A1); plus recommendation cards (from recommendations.json) and a countermeasure library (from countermeasures.json).
 - map.html — Crash Map (logic: app.js). Live Leaflet map querying DC ArcGIS directly, with date/severity/mode/KSI filters, hot spots, ward crash-rate table, moving-violations overlay, and per-crash case files. Filters + map view serialize to the URL query string (date, sev, mode, viol, vmonth, ksi, c=lat,lng, z=zoom).
-- hotspots.html — High-Injury Corridors (logic: hotspots.js). Leaflet map + profile cards for the highest-injury corridors from data/hotspots.geojson (severity, mode breakdown, recommended interventions, equity notes, confidence), plus an all-77-corridor sortable table from data/hin-corridors.json for scan/accessibility fallback. Per-corridor counts are real — pipeline/hotspots.py joins crash records to the DDOT High Injury Network (crashes within 25 m of the centerline, 2022-present).
-- anc.html — ANC Safety Brief (logic: anc.js). Community-led prioritization: a ward selector drives a per-ward crash snapshot (from crash-summary.json), ALL High Injury Network corridors that run through the ward ranked by that ward's KSI (from data/hin-corridors.json, shown top-5 with a "show all" disclosure), and ward-scoped + citywide recommendations (from recommendations.json), then generates an editable, source-grounded resolution draft with copy / open-in-email (mailto, un-sent) / print actions. Static, no backend. Deep-linkable via #ward-N.
+- hotspots.html — High-Injury Corridors (logic: hotspots.js). Leaflet map + profile cards for the highest-injury corridors from data/hotspots.geojson (severity, mode breakdown, recommended interventions, equity notes, confidence), plus an logical-corridor sortable table from data/hin-corridors.json for scan/accessibility fallback. Per-corridor counts are real — pipeline/hotspots.py joins crash records to the DDOT High Injury Network (crashes within 25 m of the centerline, 2022-present).
+- anc.html — ANC Safety Brief (logic: anc.js). Community-led prioritization: a ward selector drives a per-ward crash snapshot (from crash-summary.json), High Injury Network corridors with joined crash records in the ward, ranked by ward-local KSI (from data/hin-corridors.json, shown top-5 with a "show all" disclosure), and ward-scoped + citywide recommendations (from recommendations.json), then generates an editable, source-grounded resolution draft with copy / open-in-email (mailto, un-sent) / print actions. Static, no backend. Deep-linkable via #ward-N.
 - laws.html — Safe Streets Law Tracker (logic: laws.js, pure logic: src/laws-logic.js, src/bills-logic.js, src/pitch-targets-logic.js). Renders data/legislation.json: enacted DC safe-streets laws and codified funds, what each law text requires, D.C. Law Library source links, and delivery-audit pointers. It does not claim agency compliance without separate primary records. Also renders (from data/bills.json) a ten-year law-lineage panel and a "Pending & Proposed" bills surface — LIMS-sourced, kept separate from enacted law, every status badge-gated as unverified until LIMS-confirmed — and (from data/pitch-targets.json) a coalition / pitch-target surface: who can act on which finding type, the channel, the DC calendar moment, a first-pitch sequence, and the bike-lane-opposition landscape flagged so pitches anticipate its documented objections. Policy surfaces load non-fatally: a failure there never blanks the law grid.
 - src/crash-logic.js — shared pure logic (severity math, triage score, URL encode/decode), unit-tested in Node.
 
@@ -68,3 +68,28 @@ Top level: `schema_version`, `captured_at` (ISO), `generator`, `sources` (with q
 - D.C. Law Library: https://code.dccouncil.gov/
 
 Legislative correction (2026-12-22): B26-0057 is enacted as D.C. Law 26-155, effective 2026-08-14 and applicable 2027-10-01; it belongs in legislation.json, not pending bills. The lineage now starts with verified D.C. Law 21-155 (2016); the unsupported 2014-act entry was removed. Council Period 26 spans January 2, 2025 through January 2, 2027. Campaign/contact captures remain dated July where unverified.
+
+Transition accountability (2026-12-25): commitments.html is the five-record pilot
+(backed by data/commitments.json and src/commitments-logic.js). Source classes,
+funding, delivery, outcomes and unknowns are separate; no delivery finding follows
+from a promise alone. Search/filter records, share #id links and prepare an editable
+evidence brief. Original source history, review owner/dates and next editorial
+review are visible. Enacted requirements remain in laws.html.
+
+The preserved December 22 baseline is at
+data/baselines/2026-12-22-pre-transition/manifest.json with original files and SHA-256
+hashes. Citywide latest event coverage is unknown in that historical capture; the
+archive is provisional, not complete annual data. Rebuilds never overwrite it.
+To create a distinct future release: python3 pipeline/baseline.py RELEASE-NAME.
+Baseline tests verify original bytes and overwrite refusal.
+
+HIN schema v2 groups source features by CORRIDORID, retains source_feature_ids and
+all multipart geometry (MultiLineString), calculates path length rather than summing
+repeated source LENGTH_MI, and carries ward_metrics for local crash/severity totals.
+Ward labels mean recorded crash presence, not geometric membership. Path lengths
+are approximate; overlapping nonidentical source paths may overcount physical
+centerline length. ANC figures use local metrics and never sum whole-corridor
+figures across wards. Older schemas are labeled whole-corridor when allocation is
+unavailable. Candidates are unranked and unreviewed; zero KSI yields none. ANC drafts
+default to a briefing request. A known author-selected candidate plus explicit
+review acknowledgement is required before requesting a feasibility assessment.

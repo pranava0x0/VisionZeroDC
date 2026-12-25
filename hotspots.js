@@ -95,7 +95,8 @@ function renderCorridors() {
   hotspotsData.features.forEach((feature, idx) => {
     const { coordinates } = feature.geometry;
     const { rank, corridor_name } = feature.properties;
-    const latlngs = coordinates.map(([lng, lat]) => [lat, lng]);
+    const parts = feature.geometry.type === "MultiLineString" ? coordinates : [coordinates];
+    const latlngs = parts.map(path => path.map(([lng, lat]) => [lat, lng]));
 
     // Create polyline for corridor
     const polyline = L.polyline(latlngs, {
@@ -110,7 +111,8 @@ function renderCorridors() {
 
     // Numbered rank badge at the corridor midpoint so each line is
     // identifiable at a glance, without clicking to find out which is which.
-    const mid = latlngs[Math.floor(latlngs.length / 2)];
+    const mainPath = [...latlngs].sort((a, b) => b.length - a.length)[0];
+    const mid = mainPath[Math.floor(mainPath.length / 2)];
     const marker = L.marker(mid, {
       icon: makeRankIcon(rank),
       keyboard: false,
@@ -132,7 +134,7 @@ function renderCorridors() {
   // Record the stable overview extent that frames all corridors. The actual
   // fitBounds happens in fitAll(), deferred until layout settles.
   const all = hotspotsData.features.flatMap(f =>
-    f.geometry.coordinates.map(([lng, lat]) => [lat, lng])
+    (f.geometry.type === "MultiLineString" ? f.geometry.coordinates.flat() : f.geometry.coordinates).map(([lng, lat]) => [lat, lng])
   );
   if (all.length > 0) allBounds = L.latLngBounds(all);
 }
@@ -202,8 +204,8 @@ function renderSummary() {
     <div class="summary-stat"><span class="num">${feats.length}</span><span class="lbl">Priority corridors</span></div>
     <div class="summary-stat"><span class="num fatal">${sum('ksi').toLocaleString()}</span><span class="lbl">People killed or seriously injured</span></div>
     <div class="summary-stat"><span class="num fatal">${sum('fatalities').toLocaleString()}</span><span class="lbl">Deaths</span></div>
-    <div class="summary-stat"><span class="num">${sum('crashes').toLocaleString()}</span><span class="lbl">Crashes (2022–2026)</span></div>
-    <div class="summary-stat"><span class="num">${wards.size}</span><span class="lbl">Wards touched</span></div>
+    <div class="summary-stat"><span class="num">${sum('crashes').toLocaleString()}</span><span class="lbl">Crashes (2022–present)</span></div>
+    <div class="summary-stat"><span class="num">${wards.size}</span><span class="lbl">Wards with joined crashes</span></div>
     <div class="summary-spacer"></div>
     <button type="button" id="fit-all-btn" class="fit-all-btn">⤢ Fit all corridors</button>
   `;
@@ -228,7 +230,7 @@ function createCorridorCard(props, idx) {
   card.dataset.index = idx;
 
   // Extract fixes (just names for minimal profile)
-  const fixes = (props.recommended_interventions || []).slice(0, 2);
+  const fixes = props.recommended_interventions || [];
 
   // Vulnerable-road-user glance: how many of the KSI were people walking or
   // biking. Surfaces "who is being hurt here" without opening the full analysis.
@@ -273,6 +275,7 @@ function createCorridorCard(props, idx) {
     </div>
     <div class="hotspot-ksi-breakdown">${sev.fatalities} killed · ${sev.major_injuries} seriously injured</div>
     ${modeLine}
+    <p class="panel-note">Unranked, unreviewed candidates. Site feasibility and existing treatments are unknown.</p>
     <div class="hotspot-fixes">
       ${fixes.map(fix => `
         <div class="fix-item">
@@ -424,7 +427,7 @@ function selectCorridor(idx, opts = {}) {
   // Gentle focus: pan (never zoom) and only when the corridor is off-screen.
   if (focus) {
     const bounds = L.latLngBounds(
-      hotspotsData.features[idx].geometry.coordinates.map(([lng, lat]) => [lat, lng])
+      (hotspotsData.features[idx].geometry.type === "MultiLineString" ? hotspotsData.features[idx].geometry.coordinates.flat() : hotspotsData.features[idx].geometry.coordinates).map(([lng, lat]) => [lat, lng])
     );
     if (!map.getBounds().contains(bounds)) {
       map.panTo(bounds.getCenter(), { animate: true });

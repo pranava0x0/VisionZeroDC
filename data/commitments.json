@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-12-25",
+  "baseline_manifest": "data/baselines/2026-12-22-pre-transition/manifest.json",
+  "review_owner": "Vision Zero DC project maintainer",
+  "review_cadence": "Weekly during the pilot; event-driven updates when evidence is found. Review date is not a government deadline.",
+  "caveat": "Five source-checked promises, not a complete policy inventory. Delivery has not been independently assessed. Unknown does not mean failed. Campaign positions are separate from transition commitments.",
+  "commitments": [
+    {
+      "id": "florida-bus-priority",
+      "title": "Restart Florida Avenue bus-priority work",
+      "location": "Florida Avenue (segment not specified)",
+      "source_class": "transition",
+      "promise": "Resume delayed bus-priority work on Florida Avenue.",
+      "owner": "Incoming mayor’s administration",
+      "delivery_agency": null,
+      "inherited_status": "not_assessed",
+      "announced_timeframe": "First 100 days; no item-specific calendar deadline stated",
+      "deadline": null,
+      "funding_status": "unknown",
+      "delivery_stage": "not_assessed",
+      "outcome_status": "not_assessed",
+      "evidence_strength": "primary promise only",
+      "last_reviewed": "2026-12-25",
+      "next_review": "2027-01-08",
+      "next_question": "What project limits, funding and procurement milestones define the restart?",
+      "uncertainty": "Agency assignment, funding, project scope and delivery evidence require verification. No completion or failure finding is made.",
+      "sources": [
+        {
+          "url": "https://janeesefordctransition.com/2026/12/mayor-elect-janeese-lewis-george-unveils-the-peoples-report-and-her-first-100-day-priorities/",
+          "title": "First 100-day priorities",
+          "published_at": "2026-12-18",
+          "captured_at": "2026-12-25",
+          "reviewed_at": "2026-12-25",
+          "excerpt": "Florida Avenue"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-18",
+          "reviewed_at": "2026-12-25",
+          "event": "Original promise recorded; delivery not assessed",
+          "source_url": "https://janeesefordctransition.com/2026/12/mayor-elect-janeese-lewis-george-unveils-the-peoples-report-and-her-first-100-day-priorities/"
+        }
+      ]
+    },
+    {
+      "id": "dangerous-driver-accountability",
+      "title": "Dangerous-driver accountability",
+      "location": "District-wide",
+      "source_class": "transition",
+      "promise": "Strengthen accountability for dangerous driving, including drivers who live outside DC.",
+      "owner": "Incoming mayor’s administration",
+      "delivery_agency": null,
+      "inherited_status": "not_assessed",
+      "announced_timeframe": "First 100 days; no item-specific calendar deadline stated",
+      "deadline": null,
+      "funding_status": "unknown",
+      "delivery_stage": "not_assessed",
+      "outcome_status": "not_assessed",
+      "evidence_strength": "primary promise only",
+      "last_reviewed": "2026-12-25",
+      "next_review": "2027-01-08",
+      "next_question": "Which agencies and measurable administrative milestones will deliver this commitment?",
+      "uncertainty": "Agency assignment, funding, project scope and delivery evidence require verification. No completion or failure finding is made.",
+      "sources": [
+        {
+          "url": "https://janeesefordctransition.com/2026/12/mayor-elect-janeese-lewis-george-unveils-the-peoples-report-and-her-first-100-day-priorities/",
+          "title": "First 100-day priorities",
+          "published_at": "2026-12-18",
+          "captured_at": "2026-12-25",
+          "reviewed_at": "2026-12-25",
+          "excerpt": "dangerous drivers"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-18",
+          "reviewed_at": "2026-12-25",
+          "event": "Original promise recorded; delivery not assessed",
+          "source_url": "https://janeesefordctransition.com/2026/12/mayor-elect-janeese-lewis-george-unveils-the-peoples-report-and-her-first-100-day-priorities/"
+        }
+      ]
+    },
+    {
+      "id": "311-task-force",
+      "title": "Create a 311 improvement task force",
+      "location": "District-wide",
+      "source_class": "transition",
+      "promise": "Establish a cross-agency group to improve the 311 system.",
+      "owner": "Incoming mayor’s administration",
+      "delivery_agency": null,
+      "inherited_status": "not_assessed",
+      "announced_timeframe": "First 100 days; no item-specific calendar deadline stated",
+      "deadline": null,
+      "funding_status": "unknown",
+      "delivery_stage": "not_assessed",
+      "outcome_status": "not_assessed",
+      "evidence_strength": "primary promise only",
+      "last_reviewed": "2026-12-25",
+      "next_review": "2027-01-08",
+      "next_question": "Has a task force been established, and how will unresolved closures be checked?",
+      "uncertainty": "Agency assignment, funding, project scope and delivery evidence require verification. No completion or failure finding is made.",
+      "sources": [
+        {
+          "url": "https://janeesefordctransition.com/2026/12/mayor-elect-janeese-lewis-george-unveils-the-peoples-report-and-her-first-100-day-priorities/",
+          "title": "First 100-day priorities",
+          "published_at": "2026-12-18",
+          "captured_at": "2026-12-25",
+          "reviewed_at": "2026-12-25",
+          "excerpt": "fix 311"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-18",
+          "reviewed_at": "2026-12-25",
+          "event": "Original promise recorded; delivery not assessed",
+          "source_url": "https://janeesefordctransition.com/2026/12/mayor-elect-janeese-lewis-george-unveils-the-peoples-report-and-her-first-100-day-priorities/"
+        }
+      ]
+    },
+    {
+      "id": "intersection-redesign",
+      "title": "Redesign dangerous intersections",
+      "location": "Locations not specified",
+      "source_class": "campaign",
+      "promise": "Change intersection designs to address speed and limited visibility.",
+      "owner": "Incoming mayor’s administration",
+      "delivery_agency": null,
+      "inherited_status": "not_assessed",
+      "announced_timeframe": "No dated delivery commitment verified",
+      "deadline": null,
+      "funding_status": "unknown",
+      "delivery_stage": "not_assessed",
+      "outcome_status": "not_assessed",
+      "evidence_strength": "primary promise only",
+      "last_reviewed": "2026-12-25",
+      "next_review": "2027-01-08",
+      "next_question": "Which intersections will be assessed, and what design, accessibility and funding evidence will be published?",
+      "uncertainty": "Agency assignment, funding, project scope and delivery evidence require verification. No completion or failure finding is made.",
+      "sources": [
+        {
+          "url": "https://janeesefordc.com/platform/reliable-transportation-for-all/",
+          "title": "Reliable Transportation for All",
+          "published_at": null,
+          "captured_at": "2026-12-25",
+          "reviewed_at": "2026-12-25",
+          "excerpt": "redesign dangerous intersections"
+        }
+      ],
+      "history": [
+        {
+          "date": null,
+          "reviewed_at": "2026-12-25",
+          "event": "Original promise recorded; delivery not assessed",
+          "source_url": "https://janeesefordc.com/platform/reliable-transportation-for-all/"
+        }
+      ]
+    },
+    {
+      "id": "shepherd-branch-trail",
+      "title": "Prioritize Shepherd Branch Trail completion",
+      "location": "Wards 7 and 8; project limits not verified",
+      "source_class": "campaign",
+      "promise": "Make completing the Shepherd Branch Trail a priority.",
+      "owner": "Incoming mayor’s administration",
+      "delivery_agency": null,
+      "inherited_status": "not_assessed",
+      "announced_timeframe": "No dated delivery commitment verified",
+      "deadline": null,
+      "funding_status": "unknown",
+      "delivery_stage": "not_assessed",
+      "outcome_status": "not_assessed",
+      "evidence_strength": "primary promise only",
+      "last_reviewed": "2026-12-25",
+      "next_review": "2027-01-08",
+      "next_question": "What is the verified scope, inherited project stage, funding position and next milestone?",
+      "uncertainty": "Agency assignment, funding, project scope and delivery evidence require verification. No completion or failure finding is made.",
+      "sources": [
+        {
+          "url": "https://janeesefordc.com/platform/reliable-transportation-for-all/",
+          "title": "Reliable Transportation for All",
+          "published_at": null,
+          "captured_at": "2026-12-25",
+          "reviewed_at": "2026-12-25",
+          "excerpt": "Shepherd Branch Trail"
+        }
+      ],
+      "history": [
+        {
+          "date": null,
+          "reviewed_at": "2026-12-25",
+          "event": "Original promise recorded; delivery not assessed",
+          "source_url": "https://janeesefordc.com/platform/reliable-transportation-for-all/"
+        }
+      ]
+    }
+  ]
+}

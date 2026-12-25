@@ -7,7 +7,7 @@ BACKLOG.md "Intersection-grain hotspots from the live snapshot" and the
 DATA-AUDIT-001 residual ("compute real per-corridor counts via HIN spatial join").
 
 Method (transparent and reproducible):
-- Pull the 77 DDOT High Injury Network (HIN) corridor centerlines.
+- Group DDOT HIN source features by CORRIDORID, retaining every geometry path.
 - Pull every crash 2022-present (paginated, cached on disk).
 - The crash MapServer ignores server-side polyline buffering, so the spatial join
   is done client-side: each crash is assigned to the nearest HIN corridor whose
@@ -18,7 +18,7 @@ Method (transparent and reproducible):
   split KSI by travel mode, and read the ward(s) straight off the joined crashes.
 
 Outputs:
-- data/hin-corridors.json : all 77 corridors with full metrics + provenance.
+- data/hin-corridors.json : all logical corridors with full metrics + provenance.
 - data/hotspots.geojson   : the top TOP_N corridors by KSI, in the schema the
                             map (hotspots.js) and landing teaser (landing.js) read.
 
@@ -165,39 +165,60 @@ def _titlecase(name: str) -> str:
 
 
 def fetch_corridors(*, refresh: bool) -> list[dict[str, Any]]:
-    """Fetch the 77 HIN corridor centerlines with attributes and 4326 geometry."""
+    """Fetch HIN source centerlines with attributes and 4326 geometry."""
     data = snapshot.fetch_json(
         HIN_LAYER,
         {
             "where": "1=1",
-            "outFields": "ROUTENAME,FROMSTREET,TOSTREET,LENGTH_MI,TIER_1,TIER_2,TIER_3,CORRIDORID",
+            "outFields": "OBJECTID,ROUTENAME,FROMSTREET,TOSTREET,LENGTH_MI,TIER_1,TIER_2,TIER_3,CORRIDORID",
             "returnGeometry": "true",
             "outSR": "4326",
         },
         refresh=refresh,
         label="HIN corridors",
     )
-    corridors: list[dict[str, Any]] = []
-    for feat in data.get("features", []):
-        attrs = feat["attributes"]
-        paths = feat.get("geometry", {}).get("paths", [])
+    if data.get("exceededTransferLimit"):
+        raise ValueError("HIN response truncated")
+    return normalize_corridors(data.get("features", []))
+
+
+def normalize_corridors(features: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Group source segments by CORRIDORID; preserve disjoint paths and source IDs.
+
+    Source LENGTH_MI may repeat whole-corridor values. Compute geometry length
+    from unique paths instead; this is centerline length, not lane mileage.
+    """
+    grouped: dict[str, dict[str, Any]] = {}
+    for feature in features:
+        attrs = feature["attributes"]
+        cid = str(attrs["CORRIDORID"])
+        paths = feature.get("geometry", {}).get("paths", [])
         if not paths:
-            continue
-        # hotspots.js draws a single LineString; pick the longest path part.
-        path = max(paths, key=len)
-        tier = 1 if attrs.get("TIER_1") else 2 if attrs.get("TIER_2") else 3
-        corridors.append(
-            {
-                "corridor_id": attrs.get("CORRIDORID"),
-                "route_name": (attrs.get("ROUTENAME") or "").strip(),
-                "from_street": (attrs.get("FROMSTREET") or "").strip(),
-                "to_street": (attrs.get("TOSTREET") or "").strip(),
-                "length_mi": round(float(attrs.get("LENGTH_MI") or 0), 3),
-                "tier": tier,
-                "path": [[round(lon, 5), round(lat, 5)] for lon, lat in path],
-            }
-        )
-    return corridors
+            raise ValueError(f"HIN feature {attrs.get('OBJECTID')} has no geometry")
+        row = grouped.setdefault(cid, {
+            "corridor_id": cid, "route_name": (attrs.get("ROUTENAME") or "").strip(),
+            "from_street": (attrs.get("FROMSTREET") or "").strip(),
+            "to_street": (attrs.get("TOSTREET") or "").strip(),
+            "tier": 1 if attrs.get("TIER_1") else 2 if attrs.get("TIER_2") else 3,
+            "paths": [], "source_feature_ids": [], "source_lengths_mi": [],
+        })
+        if row['route_name'] != (attrs.get('ROUTENAME') or '').strip():
+            raise ValueError(f"Conflicting route names for {cid}")
+        row["source_feature_ids"].append(attrs["OBJECTID"])
+        row["source_lengths_mi"].append(attrs.get("LENGTH_MI"))
+        for path in paths:
+            if len(path) < 2:
+                raise ValueError(f"Degenerate HIN path for {cid}")
+            # Reverse duplicates are the same centerline; do not double its length.
+            if path not in row["paths"] and path[::-1] not in row["paths"]:
+                row["paths"].append(path)
+    for row in grouped.values():
+        row["path"] = max(row["paths"], key=len)  # display compatibility only
+        row["length_mi"] = round(sum(
+            math.dist(to_xy(*a), to_xy(*b))
+            for path in row["paths"] for a, b in zip(path, path[1:])
+        ) / 1609.344, 3)
+    return sorted(grouped.values(), key=lambda c: c["corridor_id"])
 
 
 # --- Fetch crashes (paginated) ----------------------------------------------
@@ -211,6 +232,11 @@ def fetch_crashes(*, refresh: bool) -> tuple[list[dict[str, Any]], int]:
     crashes: list[dict[str, Any]] = []
     fetched = 0
     offset = 0
+    seen: set[str] = set()
+    expected = snapshot.fetch_json(snapshot.CRASH_LAYER,
+        {"where": snapshot._where_for(SINCE), "returnCountOnly": "true"},
+        refresh=refresh, label="crash coverage count")["count"]
+    latest_allowed = dt.datetime.now(dt.timezone.utc).timestamp() * 1000
     while True:
         data = snapshot.fetch_json(
             snapshot.CRASH_LAYER,
@@ -229,14 +255,25 @@ def fetch_crashes(*, refresh: bool) -> tuple[list[dict[str, Any]], int]:
         feats = data.get("features", [])
         fetched += len(feats)
         for feat in feats:
+            attrs = feat["attributes"]
+            record_id = str(attrs.get("CRIMEID") or "")
+            if not record_id or record_id in seen:
+                raise ValueError("Missing/duplicate crash ID; refusing a partial or duplicated join")
+            seen.add(record_id)
+            if not attrs.get("REPORTDATE") or attrs["REPORTDATE"] > latest_allowed:
+                raise ValueError(f"Missing/future crash report date: {record_id}")
             geom = feat.get("geometry") or {}
             x, y = geom.get("x"), geom.get("y")
             if x is None or y is None:
                 continue  # ungeocoded crash: cannot join to a corridor
+            if not (-77.13 <= x <= -76.90 and 38.78 <= y <= 39.00):
+                raise ValueError(f"Crash outside expected DC bounding box: {record_id}")
             crashes.append({"lon": x, "lat": y, "attrs": feat["attributes"]})
         if not data.get("exceededTransferLimit") or not feats:
             break
         offset += PAGE_SIZE
+    if fetched != expected:
+        raise ValueError(f"Incomplete crash pull: fetched {fetched}, expected {expected}")
     return crashes, fetched
 
 
@@ -251,6 +288,7 @@ def _empty_agg() -> dict[str, Any]:
         "minor_injuries": 0,
         "mode_ksi": {label: 0 for label, *_ in MODE_FIELDS},
         "ward_crashes": {},
+        "ward_metrics": {},
         # audit trail: keep enough to trace counts back to source crash records
         "dist_sum": 0.0,
         "dist_max": 0.0,
@@ -309,8 +347,9 @@ def join_crashes_to_corridors(
     segments: list[tuple[int, float, float, float, float]] = []
     grid: dict[tuple[int, int], list[int]] = {}
     for ci, corr in enumerate(corridors):
-        pts = [to_xy(lon, lat) for lon, lat in corr["path"]]
-        for (ax, ay), (bx, by) in zip(pts, pts[1:]):
+        pairs = [(a, b) for path in corr.get("paths", [corr["path"]]) for a, b in zip(path, path[1:])]
+        for a, b in pairs:
+            (ax, ay), (bx, by) = to_xy(*a), to_xy(*b)
             seg_idx = len(segments)
             segments.append((ci, ax, ay, bx, by))
             # register the segment in every cell its (buffer-padded) bbox overlaps
@@ -351,6 +390,9 @@ def join_crashes_to_corridors(
             agg["mode_ksi"][label] += k
         ward = snapshot._normalize_ward(attrs.get("WARD"))
         agg["ward_crashes"][ward] = agg["ward_crashes"].get(ward, 0) + 1
+        local = agg["ward_metrics"].setdefault(ward, {"crashes": 0, "fatalities": 0, "major_injuries": 0, "minor_injuries": 0, "injuries": 0, "ksi": 0})
+        for key, value in {"crashes": 1, "fatalities": sev["fatal"], "major_injuries": sev["major"], "minor_injuries": sev["minor"], "injuries": sev["major"] + sev["minor"], "ksi": sev["fatal"] + sev["major"]}.items():
+            local[key] += value
         # audit trail
         agg["dist_sum"] += best_dist
         agg["dist_max"] = max(agg["dist_max"], best_dist)
@@ -380,6 +422,7 @@ def join_crashes_to_corridors(
                 "ksi": ksi,
                 "mode_ksi": agg["mode_ksi"],
                 "wards": _ward_list(agg["ward_crashes"]),
+                "ward_metrics": agg["ward_metrics"],
                 "audit": {
                     "date_range": [agg["date_min"], agg["date_max"]],
                     "mean_join_distance_m": mean_dist,
@@ -391,7 +434,7 @@ def join_crashes_to_corridors(
     return out, joined
 
 
-def _ward_list(ward_crashes: dict[str, int], *, min_share: float = 0.1) -> list[str]:
+def _ward_list(ward_crashes: dict[str, int], *, min_share: float = 0.0) -> list[str]:
     """Wards covering at least min_share of a corridor's crashes, real wards only."""
     total = sum(ward_crashes.values())
     if not total:
@@ -399,7 +442,7 @@ def _ward_list(ward_crashes: dict[str, int], *, min_share: float = 0.1) -> list[
     wards = [
         w
         for w, n in ward_crashes.items()
-        if w.startswith("Ward ") and n / total >= min_share
+        if w.startswith("Ward ") and n > 0 and n / total >= min_share
     ]
     return sorted(wards, key=lambda w: int(w.split()[1]))
 
@@ -434,41 +477,26 @@ def _intervention_catalog() -> dict[str, dict[str, str]]:
 
 
 def recommend_interventions(corr: dict[str, Any], catalog: dict[str, dict[str, str]]) -> list[dict[str, str]]:
-    """Rank interventions by THIS corridor's mode mix and severity, each tagged with
-    the trigger evidence that surfaced it. A screening suggestion, not a DDOT plan.
+    """Return unranked candidates with observed triggers and explicit review gaps.
 
-    Scoring is driven by the corridor's own KSI composition so different corridors
-    surface different fixes: a pedestrian-heavy corridor leads with crossing
-    treatments, a fatality-heavy one leads with speed management, etc."""
-    ksi = max(corr["ksi"], 1)
-    mode = corr["mode_ksi"]
-    ped = mode.get("pedestrian", 0)
-    bike = mode.get("cyclist", 0)
-    veh = mode.get("driver", 0) + mode.get("passenger", 0)
-    deaths = corr["fatalities"]
-    ped_share, bike_share, veh_share = ped / ksi, bike / ksi, veh / ksi
-    death_rate = deaths / ksi
-
-    def pct(x: float) -> str:
-        return f"{round(x * 100)}%"
-
-    # (id, score, trigger). Higher score = more relevant to this corridor.
-    candidates = [
-        ("leading_pedestrian_interval", ped_share, f"pedestrians are {pct(ped_share)} of KSI here"),
-        ("curb_extension", ped_share * 0.95, f"{ped} pedestrian KSI on this corridor"),
-        ("daylighting", ped_share * 0.9, f"pedestrians are {pct(ped_share)} of KSI here"),
-        ("protected_bike_lane", bike_share, f"cyclists are {pct(bike_share)} of KSI here"),
-        ("protected_intersection", veh_share * 0.6 + ped_share * 0.4, "turning conflicts: drivers/passengers are " + pct(veh_share) + " of KSI"),
-        ("automated_speed_camera", 0.5 + death_rate, f"{deaths} traffic death(s) on this corridor"),
-        ("road_diet", 0.45 + death_rate * 0.8, f"{corr['ksi']} KSI concentrated on one arterial"),
-        ("speed_limit_20", 0.4, "speed is the key driver of crash severity"),
-    ]
-    # Sort by score desc, stable tie-break by id for determinism.
-    candidates.sort(key=lambda c: (-c[1], c[0]))
-    return [
-        {"id": cid, **catalog[cid], "trigger": trigger}
-        for cid, _score, trigger in candidates[:4]
-    ]
+    Mode-specific KSI supports assessment of relevant engineering options. Deaths
+    support a speed-evidence review, not a finding that cameras are appropriate.
+    """
+    if corr.get("ksi", 0) <= 0:
+        return []
+    mode = corr.get("mode_ksi", {})
+    candidates: dict[str, str] = {}
+    if mode.get("pedestrian", 0) > 0:
+        for key in ("leading_pedestrian_interval", "curb_extension", "daylighting"):
+            candidates[key] = f"{mode['pedestrian']} pedestrian KSI; assess crossing conditions"
+    if mode.get("cyclist", 0) > 0:
+        candidates["protected_bike_lane"] = f"{mode['cyclist']} cyclist KSI; assess network gaps"
+    if corr.get("fatalities", 0) > 0:
+        candidates["automated_speed_camera"] = f"{corr['fatalities']} deaths; assess speed evidence, existing cameras and enforcement burden"
+    return [{"id": key, **catalog[key], "trigger": trigger,
+             "review_status": "unreviewed", "confidence": "low",
+             "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."}
+            for key, trigger in sorted(candidates.items())]
 
 
 # --- Assembly ---------------------------------------------------------------
@@ -518,6 +546,7 @@ def build(*, refresh: bool) -> tuple[dict[str, Any], dict[str, Any]]:
         "crashes_joined_to_corridor": joined_count,
         "crashes_excluded_off_network": geocoded - joined_count,
         "hin_corridors": len(corridors),
+        "hin_source_features": sum(len(c.get("source_feature_ids", [])) for c in corridors),
         "record_id_field": "CRIMEID",
     }
     # Rank by KSI desc, tie-break by total injuries then crashes (deterministic).
@@ -542,11 +571,11 @@ def build(*, refresh: bool) -> tuple[dict[str, Any], dict[str, Any]]:
         f"centerline passes within {BUFFER_M:.0f} m (point-to-segment, local "
         "equirectangular projection). KSI = people killed + seriously (major) "
         "injured. Injuries = all reported injured people (major + minor). Ward(s) "
-        "are read from the joined crash records. Each corridor carries an `audit` "
+        "are wards with joined crashes, not geometric coverage; ward_metrics contains only local counts. All source paths are retained and shared CORRIDORIDs are grouped. Length is computed from unique geometry, not summed source LENGTH_MI. Each corridor carries an `audit` "
         "block (date range, join-distance stats, and a sample of CRIMEID record IDs) "
         "and `totals` reports fetched/geocoded/joined/excluded counts so the figures "
         "are traceable back to source records. Recommended interventions are a "
-        "screening suggestion ranked by the corridor's own mode mix and severity "
+        "unranked, unreviewed candidate supported by observed mode-specific KSI "
         "(each carries its trigger), not a DDOT plan; effect sizes come from "
         "data/countermeasures.json (research-grade until verified)."
     )
@@ -561,7 +590,7 @@ def build(*, refresh: bool) -> tuple[dict[str, Any], dict[str, Any]]:
     # and the top-N GeoJSON (the map) present the same display fields + fixes.
     catalog = _intervention_catalog()
     corridors_doc = {
-        "schema_version": 1,
+        "schema_version": 2,
         "captured_at": captured_at,
         "generator": "pipeline/hotspots.py",
         "period": PERIOD_LABEL,
@@ -571,7 +600,7 @@ def build(*, refresh: bool) -> tuple[dict[str, Any], dict[str, Any]]:
         "caveats": caveats,
         "totals": totals,
         # Shared once; per-corridor interventions reference these ids + add a trigger,
-        # so the long effect strings aren't duplicated across all 77 corridors.
+        # so the long effect strings aren't duplicated across all logical corridors.
         "intervention_catalog": catalog,
         "corridors": [
             {
@@ -582,6 +611,9 @@ def build(*, refresh: bool) -> tuple[dict[str, Any], dict[str, Any]]:
                 "from_street": _clean_street(c["from_street"]),
                 "to_street": _clean_street(c["to_street"]),
                 "length_mi": c["length_mi"],
+                "source_feature_ids": c["source_feature_ids"],
+                "source_lengths_mi": c["source_lengths_mi"],
+                "ward_metrics": c["ward_metrics"],
                 "tier": c["tier"],
                 "wards": c["wards"],
                 "crashes": c["crashes"],
@@ -592,7 +624,7 @@ def build(*, refresh: bool) -> tuple[dict[str, Any], dict[str, Any]]:
                 "ksi": c["ksi"],
                 "mode_ksi": c["mode_ksi"],
                 "recommended_interventions": [
-                    {"id": i["id"], "trigger": i["trigger"]}
+                    {"id": i["id"], "trigger": i["trigger"], "review_status": i["review_status"], "confidence": i["confidence"], "uncertainty": i["uncertainty"]}
                     for i in recommend_interventions(c, catalog)
                 ],
                 "audit": c["audit"],
@@ -633,14 +665,14 @@ def build(*, refresh: bool) -> tuple[dict[str, Any], dict[str, Any]]:
                     "confidence_note": (
                         f"{c['crashes']} crashes joined within {BUFFER_M:.0f} m; "
                         f"{c['ksi']} KSI ({c['fatalities']} killed). "
-                        "Counts from Open Data DC; corridor extent per DDOT HIN."
+                        "Count-volume confidence only, not treatment confidence. Counts from Open Data DC; corridor extent per DDOT HIN."
                     ),
                     "priority": priority,
                     "data_source": "Crashes in DC x DDOT High Injury Network (Open Data DC)",
                     "last_updated": captured_at[:10],
                     "audit": c["audit"],
                 },
-                "geometry": {"type": "LineString", "coordinates": _simplify(c["path"])},
+                "geometry": {"type": "MultiLineString", "coordinates": [_simplify(path) for path in c["paths"]]},
             }
         )
 
