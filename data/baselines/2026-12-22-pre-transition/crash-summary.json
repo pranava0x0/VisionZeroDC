@@ -1,0 +1,976 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-12-22T21:05:27Z",
+  "generator": "pipeline/snapshot.py",
+  "sources": {
+    "crashes": {
+      "title": "Crashes in DC",
+      "agency": "DDOT / MPD via Open Data DC",
+      "query_url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Public_Safety_WebMercator/MapServer/24/query",
+      "page_url": "https://opendata.dc.gov/datasets/DCGIS::crashes-in-dc"
+    },
+    "wards": {
+      "title": "Ward - 2022 boundaries",
+      "agency": "Open Data DC / DCGIS",
+      "query_url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Administrative_Other_Boundaries_WebMercator/MapServer/53/query"
+    },
+    "population": {
+      "source_title": "DC ward population estimates (2022 ward boundaries), anchored to the 2020 U.S. Census",
+      "source_agency": "DC Office of Planning / DC Health Matters (per-ward estimates); U.S. Census Bureau (2020 decennial total)",
+      "source_url": "https://planning.dc.gov/page/census-and-demographic-data",
+      "vintage": "2022 estimate; 2020 Census anchor",
+      "captured_at": "2026-06-08",
+      "note": "Ward-level population estimates on the current (2022) ward boundaries, used as exposure denominators consistent with the 2022-boundary crash ward assignment. Per-ward values are compiled from DC Office of Planning / DC Health Matters demographic data via a secondary compilation and should be reconfirmed against the DC OP per-ward tables; the 2020 U.S. Census recorded DC's total population at 689,545 and the 2021 ward redistricting balanced each ward toward ~86,193 residents (+/-5%).",
+      "by_ward": {
+        "Ward 1": 88846,
+        "Ward 2": 89518,
+        "Ward 3": 81883,
+        "Ward 4": 83996,
+        "Ward 5": 86794,
+        "Ward 6": 99652,
+        "Ward 7": 77456,
+        "Ward 8": 77756
+      }
+    }
+  },
+  "method": {
+    "triage_score": "crashes + 40*fatalities + 12*major_injuries + 2*minor_injuries + 2*pedestrians_involved + 2*bicycles_involved + 1*speeding_involved",
+    "triage_note": "Screening heuristic for finding places to inspect, not an official DDOT ranking. Do not use raw ward totals for relative-risk claims without exposure denominators.",
+    "land_area": "Square miles computed from official ward polygons by pipeline/snapshot.py using a local equirectangular projection at DC latitude; written into data/crash-summary.json at build time."
+  },
+  "caveats": [
+    "DC ward boundaries are redrawn each decade toward roughly equal population, so crashes-per-resident varies less across wards than crashes-per-area or crashes-per-road-mile. Treat per-capita ward comparison as weak and prefer per-area until road-mileage / VMT / trip denominators are added (see BACKLOG.md).",
+    "Per-ward population values are ~2022 ward-level estimates on the 2022 ward boundaries (consistent with the boundaries used to assign crashes to wards), compiled from DC Office of Planning / DC Health Matters figures via a secondary compilation; reconfirm each value against the DC OP per-ward tables before relying on these rates for final public analysis. The authoritative anchor is the 2020 U.S. Census, which recorded DC's total population at 689,545, and the 2021 ward redistricting balanced each ward toward ~86,193 residents (+/-5%).",
+    "Population is a 2022 estimate, not a same-year match to every crash window. Rates spanning multiple years use a fixed denominator and are approximate.",
+    "Land area is land only where the source distinguishes it; computed polygon area may include some non-land surface. It is an exposure proxy, not an official cadastral measure."
+  ],
+  "scorecard": {
+    "baseline_window": [
+      2015,
+      2019
+    ],
+    "baseline_years_used": [
+      2015,
+      2016,
+      2017,
+      2018,
+      2019
+    ],
+    "baseline_avg_fatalities": 39.0,
+    "baseline_avg_ksi": 817.8,
+    "recent_window": [
+      2020,
+      2024
+    ],
+    "recent_years_used": [
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "recent_avg_fatalities": 43.4,
+    "recent_avg_ksi": 424.0,
+    "peak_recent_year": 2024,
+    "peak_recent_fatalities": 50,
+    "latest_full_year": 2025,
+    "latest_full_year_fatalities": 22,
+    "latest_full_year_ksi": 326,
+    "fatalities_change_vs_baseline_pct": -43.6,
+    "ytd_year": 2026,
+    "ytd_fatalities": 32,
+    "ytd_ksi": 333,
+    "preliminary_years": [
+      2025,
+      2026
+    ],
+    "target_year": 2024,
+    "data_quality": "Counts come from the open, police-reported Crashes in DC dataset and may differ from DDOT's curated Vision Zero figures. The most recent 2 years (2025, 2026) are preliminary and typically rise as records are coded. 2015 major-injury counts in the open data look anomalously high, so the comparison uses the settled 2020-2024 window. KSI = people killed or seriously (major) injured. DC set a goal of zero deaths and serious injuries by 2024 and did not meet it."
+  },
+  "citywide_by_year": [
+    {
+      "year": 2015,
+      "crashes": 22355,
+      "fatalities": 64,
+      "major_injuries": 2040,
+      "minor_injuries": 5811,
+      "ksi": 2104
+    },
+    {
+      "year": 2016,
+      "crashes": 26573,
+      "fatalities": 36,
+      "major_injuries": 507,
+      "minor_injuries": 7774,
+      "ksi": 543
+    },
+    {
+      "year": 2017,
+      "crashes": 26464,
+      "fatalities": 35,
+      "major_injuries": 467,
+      "minor_injuries": 8130,
+      "ksi": 502
+    },
+    {
+      "year": 2018,
+      "crashes": 26558,
+      "fatalities": 33,
+      "major_injuries": 433,
+      "minor_injuries": 8154,
+      "ksi": 466
+    },
+    {
+      "year": 2019,
+      "crashes": 26788,
+      "fatalities": 27,
+      "major_injuries": 447,
+      "minor_injuries": 8026,
+      "ksi": 474
+    },
+    {
+      "year": 2020,
+      "crashes": 18314,
+      "fatalities": 41,
+      "major_injuries": 380,
+      "minor_injuries": 5760,
+      "ksi": 421
+    },
+    {
+      "year": 2021,
+      "crashes": 21271,
+      "fatalities": 39,
+      "major_injuries": 441,
+      "minor_injuries": 6164,
+      "ksi": 480
+    },
+    {
+      "year": 2022,
+      "crashes": 18906,
+      "fatalities": 38,
+      "major_injuries": 369,
+      "minor_injuries": 6087,
+      "ksi": 407
+    },
+    {
+      "year": 2023,
+      "crashes": 20783,
+      "fatalities": 49,
+      "major_injuries": 366,
+      "minor_injuries": 6559,
+      "ksi": 415
+    },
+    {
+      "year": 2024,
+      "crashes": 20258,
+      "fatalities": 50,
+      "major_injuries": 347,
+      "minor_injuries": 6270,
+      "ksi": 397
+    },
+    {
+      "year": 2025,
+      "crashes": 18180,
+      "fatalities": 22,
+      "major_injuries": 304,
+      "minor_injuries": 5561,
+      "ksi": 326
+    },
+    {
+      "year": 2026,
+      "crashes": 17289,
+      "fatalities": 32,
+      "major_injuries": 301,
+      "minor_injuries": 5622,
+      "ksi": 333
+    }
+  ],
+  "windows": {
+    "2024": {
+      "label": "2024-present",
+      "since": "2024-01-01",
+      "citywide": {
+        "crashes": 55727,
+        "fatalities": 104,
+        "major_injuries": 952,
+        "minor_injuries": 17453,
+        "pedestrians_involved": 2810,
+        "bicycles_involved": 2404,
+        "speeding_involved": 1591
+      },
+      "ksi_by_mode": [
+        {
+          "mode": "driver",
+          "vulnerable": false,
+          "fatalities": 41,
+          "major_injuries": 399,
+          "ksi": 440
+        },
+        {
+          "mode": "pedestrian",
+          "vulnerable": true,
+          "fatalities": 43,
+          "major_injuries": 250,
+          "ksi": 293
+        },
+        {
+          "mode": "bicyclist",
+          "vulnerable": true,
+          "fatalities": 4,
+          "major_injuries": 138,
+          "ksi": 142
+        },
+        {
+          "mode": "passenger",
+          "vulnerable": false,
+          "fatalities": 13,
+          "major_injuries": 106,
+          "ksi": 119
+        },
+        {
+          "mode": "other",
+          "vulnerable": false,
+          "fatalities": 3,
+          "major_injuries": 59,
+          "ksi": 62
+        }
+      ],
+      "wards": [
+        {
+          "ward": "Ward 2",
+          "crashes": 10237,
+          "fatalities": 10,
+          "major_injuries": 151,
+          "minor_injuries": 3013,
+          "pedestrians_involved": 559,
+          "bicycles_involved": 687,
+          "speeding_involved": 225,
+          "triage_score": 21192,
+          "population": 89518,
+          "land_area_sq_mi": 7.084,
+          "crashes_per_100k": 11435.69,
+          "crashes_per_sq_mi": 1445.09,
+          "ksi_per_100k": 179.85,
+          "ksi_per_sq_mi": 22.73
+        },
+        {
+          "ward": "Ward 5",
+          "crashes": 9006,
+          "fatalities": 7,
+          "major_injuries": 153,
+          "minor_injuries": 2881,
+          "pedestrians_involved": 372,
+          "bicycles_involved": 323,
+          "speeding_involved": 208,
+          "triage_score": 18482,
+          "population": 86794,
+          "land_area_sq_mi": 10.389,
+          "crashes_per_100k": 10376.29,
+          "crashes_per_sq_mi": 866.88,
+          "ksi_per_100k": 184.34,
+          "ksi_per_sq_mi": 15.4
+        },
+        {
+          "ward": "Ward 7",
+          "crashes": 8053,
+          "fatalities": 22,
+          "major_injuries": 146,
+          "minor_injuries": 2913,
+          "pedestrians_involved": 326,
+          "bicycles_involved": 126,
+          "speeding_involved": 316,
+          "triage_score": 17731,
+          "population": 77456,
+          "land_area_sq_mi": 9.26,
+          "crashes_per_100k": 10396.87,
+          "crashes_per_sq_mi": 869.65,
+          "ksi_per_100k": 216.9,
+          "ksi_per_sq_mi": 18.14
+        },
+        {
+          "ward": "Ward 6",
+          "crashes": 8239,
+          "fatalities": 15,
+          "major_injuries": 132,
+          "minor_injuries": 2521,
+          "pedestrians_involved": 417,
+          "bicycles_involved": 497,
+          "speeding_involved": 250,
+          "triage_score": 17543,
+          "population": 99652,
+          "land_area_sq_mi": 6.798,
+          "crashes_per_100k": 8267.77,
+          "crashes_per_sq_mi": 1211.97,
+          "ksi_per_100k": 147.51,
+          "ksi_per_sq_mi": 21.62
+        },
+        {
+          "ward": "Ward 8",
+          "crashes": 7601,
+          "fatalities": 27,
+          "major_injuries": 153,
+          "minor_injuries": 2414,
+          "pedestrians_involved": 363,
+          "bicycles_involved": 109,
+          "speeding_involved": 326,
+          "triage_score": 16615,
+          "population": 77756,
+          "land_area_sq_mi": 12.485,
+          "crashes_per_100k": 9775.45,
+          "crashes_per_sq_mi": 608.81,
+          "ksi_per_100k": 231.49,
+          "ksi_per_sq_mi": 14.42
+        },
+        {
+          "ward": "Ward 1",
+          "crashes": 4874,
+          "fatalities": 10,
+          "major_injuries": 94,
+          "minor_injuries": 1331,
+          "pedestrians_involved": 358,
+          "bicycles_involved": 350,
+          "speeding_involved": 95,
+          "triage_score": 10575,
+          "population": 88846,
+          "land_area_sq_mi": 2.536,
+          "crashes_per_100k": 5485.9,
+          "crashes_per_sq_mi": 1921.92,
+          "ksi_per_100k": 117.06,
+          "ksi_per_sq_mi": 41.01
+        },
+        {
+          "ward": "Ward 4",
+          "crashes": 4766,
+          "fatalities": 10,
+          "major_injuries": 86,
+          "minor_injuries": 1501,
+          "pedestrians_involved": 238,
+          "bicycles_involved": 209,
+          "speeding_involved": 114,
+          "triage_score": 10208,
+          "population": 83996,
+          "land_area_sq_mi": 8.996,
+          "crashes_per_100k": 5674.08,
+          "crashes_per_sq_mi": 529.79,
+          "ksi_per_100k": 114.29,
+          "ksi_per_sq_mi": 10.67
+        },
+        {
+          "ward": "Ward 3",
+          "crashes": 2947,
+          "fatalities": 3,
+          "major_injuries": 37,
+          "minor_injuries": 879,
+          "pedestrians_involved": 177,
+          "bicycles_involved": 103,
+          "speeding_involved": 56,
+          "triage_score": 5885,
+          "population": 81883,
+          "land_area_sq_mi": 10.928,
+          "crashes_per_100k": 3599.04,
+          "crashes_per_sq_mi": 269.67,
+          "ksi_per_100k": 48.85,
+          "ksi_per_sq_mi": 3.66
+        },
+        {
+          "ward": "Unknown ward",
+          "crashes": 4,
+          "fatalities": 0,
+          "major_injuries": 0,
+          "minor_injuries": 0,
+          "pedestrians_involved": 0,
+          "bicycles_involved": 0,
+          "speeding_involved": 1,
+          "triage_score": 5,
+          "population": null,
+          "land_area_sq_mi": null,
+          "crashes_per_100k": null,
+          "crashes_per_sq_mi": null,
+          "ksi_per_100k": null,
+          "ksi_per_sq_mi": null
+        }
+      ]
+    },
+    "2025": {
+      "label": "2025-present",
+      "since": "2025-01-01",
+      "citywide": {
+        "crashes": 35469,
+        "fatalities": 54,
+        "major_injuries": 605,
+        "minor_injuries": 11183,
+        "pedestrians_involved": 1845,
+        "bicycles_involved": 1777,
+        "speeding_involved": 971
+      },
+      "ksi_by_mode": [
+        {
+          "mode": "driver",
+          "vulnerable": false,
+          "fatalities": 20,
+          "major_injuries": 235,
+          "ksi": 255
+        },
+        {
+          "mode": "pedestrian",
+          "vulnerable": true,
+          "fatalities": 27,
+          "major_injuries": 165,
+          "ksi": 192
+        },
+        {
+          "mode": "bicyclist",
+          "vulnerable": true,
+          "fatalities": 2,
+          "major_injuries": 109,
+          "ksi": 111
+        },
+        {
+          "mode": "passenger",
+          "vulnerable": false,
+          "fatalities": 4,
+          "major_injuries": 58,
+          "ksi": 62
+        },
+        {
+          "mode": "other",
+          "vulnerable": false,
+          "fatalities": 1,
+          "major_injuries": 38,
+          "ksi": 39
+        }
+      ],
+      "wards": [
+        {
+          "ward": "Ward 2",
+          "crashes": 6614,
+          "fatalities": 4,
+          "major_injuries": 104,
+          "minor_injuries": 1931,
+          "pedestrians_involved": 352,
+          "bicycles_involved": 501,
+          "speeding_involved": 136,
+          "triage_score": 13726,
+          "population": 89518,
+          "land_area_sq_mi": 7.084,
+          "crashes_per_100k": 7388.46,
+          "crashes_per_sq_mi": 933.65,
+          "ksi_per_100k": 120.65,
+          "ksi_per_sq_mi": 15.25
+        },
+        {
+          "ward": "Ward 5",
+          "crashes": 5705,
+          "fatalities": 5,
+          "major_injuries": 101,
+          "minor_injuries": 1894,
+          "pedestrians_involved": 263,
+          "bicycles_involved": 240,
+          "speeding_involved": 126,
+          "triage_score": 12037,
+          "population": 86794,
+          "land_area_sq_mi": 10.389,
+          "crashes_per_100k": 6573.04,
+          "crashes_per_sq_mi": 549.14,
+          "ksi_per_100k": 122.13,
+          "ksi_per_sq_mi": 10.2
+        },
+        {
+          "ward": "Ward 6",
+          "crashes": 5134,
+          "fatalities": 8,
+          "major_injuries": 76,
+          "minor_injuries": 1598,
+          "pedestrians_involved": 279,
+          "bicycles_involved": 371,
+          "speeding_involved": 142,
+          "triage_score": 11004,
+          "population": 99652,
+          "land_area_sq_mi": 6.798,
+          "crashes_per_100k": 5151.93,
+          "crashes_per_sq_mi": 755.22,
+          "ksi_per_100k": 84.29,
+          "ksi_per_sq_mi": 12.36
+        },
+        {
+          "ward": "Ward 7",
+          "crashes": 5061,
+          "fatalities": 9,
+          "major_injuries": 92,
+          "minor_injuries": 1793,
+          "pedestrians_involved": 213,
+          "bicycles_involved": 93,
+          "speeding_involved": 184,
+          "triage_score": 10907,
+          "population": 77456,
+          "land_area_sq_mi": 9.26,
+          "crashes_per_100k": 6534.03,
+          "crashes_per_sq_mi": 546.54,
+          "ksi_per_100k": 130.4,
+          "ksi_per_sq_mi": 10.91
+        },
+        {
+          "ward": "Ward 8",
+          "crashes": 4962,
+          "fatalities": 17,
+          "major_injuries": 94,
+          "minor_injuries": 1579,
+          "pedestrians_involved": 237,
+          "bicycles_involved": 95,
+          "speeding_involved": 214,
+          "triage_score": 10806,
+          "population": 77756,
+          "land_area_sq_mi": 12.485,
+          "crashes_per_100k": 6381.5,
+          "crashes_per_sq_mi": 397.44,
+          "ksi_per_100k": 142.75,
+          "ksi_per_sq_mi": 8.89
+        },
+        {
+          "ward": "Ward 4",
+          "crashes": 3050,
+          "fatalities": 6,
+          "major_injuries": 60,
+          "minor_injuries": 968,
+          "pedestrians_involved": 163,
+          "bicycles_involved": 160,
+          "speeding_involved": 71,
+          "triage_score": 6663,
+          "population": 83996,
+          "land_area_sq_mi": 8.996,
+          "crashes_per_100k": 3631.13,
+          "crashes_per_sq_mi": 339.04,
+          "ksi_per_100k": 78.58,
+          "ksi_per_sq_mi": 7.34
+        },
+        {
+          "ward": "Ward 1",
+          "crashes": 3077,
+          "fatalities": 3,
+          "major_injuries": 56,
+          "minor_injuries": 862,
+          "pedestrians_involved": 224,
+          "bicycles_involved": 253,
+          "speeding_involved": 58,
+          "triage_score": 6605,
+          "population": 88846,
+          "land_area_sq_mi": 2.536,
+          "crashes_per_100k": 3463.3,
+          "crashes_per_sq_mi": 1213.33,
+          "ksi_per_100k": 66.41,
+          "ksi_per_sq_mi": 23.26
+        },
+        {
+          "ward": "Ward 3",
+          "crashes": 1866,
+          "fatalities": 2,
+          "major_injuries": 22,
+          "minor_injuries": 558,
+          "pedestrians_involved": 114,
+          "bicycles_involved": 64,
+          "speeding_involved": 40,
+          "triage_score": 3722,
+          "population": 81883,
+          "land_area_sq_mi": 10.928,
+          "crashes_per_100k": 2278.86,
+          "crashes_per_sq_mi": 170.75,
+          "ksi_per_100k": 29.31,
+          "ksi_per_sq_mi": 2.2
+        }
+      ]
+    },
+    "2026": {
+      "label": "2026-present",
+      "since": "2026-01-01",
+      "citywide": {
+        "crashes": 17289,
+        "fatalities": 32,
+        "major_injuries": 301,
+        "minor_injuries": 5622,
+        "pedestrians_involved": 948,
+        "bicycles_involved": 978,
+        "speeding_involved": 456
+      },
+      "ksi_by_mode": [
+        {
+          "mode": "driver",
+          "vulnerable": false,
+          "fatalities": 14,
+          "major_injuries": 111,
+          "ksi": 125
+        },
+        {
+          "mode": "pedestrian",
+          "vulnerable": true,
+          "fatalities": 13,
+          "major_injuries": 85,
+          "ksi": 98
+        },
+        {
+          "mode": "bicyclist",
+          "vulnerable": true,
+          "fatalities": 2,
+          "major_injuries": 52,
+          "ksi": 54
+        },
+        {
+          "mode": "passenger",
+          "vulnerable": false,
+          "fatalities": 2,
+          "major_injuries": 30,
+          "ksi": 32
+        },
+        {
+          "mode": "other",
+          "vulnerable": false,
+          "fatalities": 1,
+          "major_injuries": 23,
+          "ksi": 24
+        }
+      ],
+      "wards": [
+        {
+          "ward": "Ward 2",
+          "crashes": 3240,
+          "fatalities": 3,
+          "major_injuries": 45,
+          "minor_injuries": 997,
+          "pedestrians_involved": 170,
+          "bicycles_involved": 274,
+          "speeding_involved": 74,
+          "triage_score": 6856,
+          "population": 89518,
+          "land_area_sq_mi": 7.084,
+          "crashes_per_100k": 3619.38,
+          "crashes_per_sq_mi": 457.37,
+          "ksi_per_100k": 53.62,
+          "ksi_per_sq_mi": 6.78
+        },
+        {
+          "ward": "Ward 5",
+          "crashes": 2829,
+          "fatalities": 3,
+          "major_injuries": 50,
+          "minor_injuries": 959,
+          "pedestrians_involved": 145,
+          "bicycles_involved": 134,
+          "speeding_involved": 61,
+          "triage_score": 6086,
+          "population": 86794,
+          "land_area_sq_mi": 10.389,
+          "crashes_per_100k": 3259.44,
+          "crashes_per_sq_mi": 272.31,
+          "ksi_per_100k": 61.06,
+          "ksi_per_sq_mi": 5.1
+        },
+        {
+          "ward": "Ward 8",
+          "crashes": 2435,
+          "fatalities": 11,
+          "major_injuries": 54,
+          "minor_injuries": 795,
+          "pedestrians_involved": 119,
+          "bicycles_involved": 59,
+          "speeding_involved": 88,
+          "triage_score": 5557,
+          "population": 77756,
+          "land_area_sq_mi": 12.485,
+          "crashes_per_100k": 3131.59,
+          "crashes_per_sq_mi": 195.03,
+          "ksi_per_100k": 83.59,
+          "ksi_per_sq_mi": 5.21
+        },
+        {
+          "ward": "Ward 6",
+          "crashes": 2501,
+          "fatalities": 4,
+          "major_injuries": 37,
+          "minor_injuries": 781,
+          "pedestrians_involved": 154,
+          "bicycles_involved": 203,
+          "speeding_involved": 65,
+          "triage_score": 5446,
+          "population": 99652,
+          "land_area_sq_mi": 6.798,
+          "crashes_per_100k": 2509.73,
+          "crashes_per_sq_mi": 367.9,
+          "ksi_per_100k": 41.14,
+          "ksi_per_sq_mi": 6.03
+        },
+        {
+          "ward": "Ward 7",
+          "crashes": 2367,
+          "fatalities": 4,
+          "major_injuries": 43,
+          "minor_injuries": 863,
+          "pedestrians_involved": 102,
+          "bicycles_involved": 56,
+          "speeding_involved": 85,
+          "triage_score": 5170,
+          "population": 77456,
+          "land_area_sq_mi": 9.26,
+          "crashes_per_100k": 3055.93,
+          "crashes_per_sq_mi": 255.62,
+          "ksi_per_100k": 60.68,
+          "ksi_per_sq_mi": 5.08
+        },
+        {
+          "ward": "Ward 4",
+          "crashes": 1518,
+          "fatalities": 5,
+          "major_injuries": 35,
+          "minor_injuries": 483,
+          "pedestrians_involved": 81,
+          "bicycles_involved": 84,
+          "speeding_involved": 39,
+          "triage_score": 3473,
+          "population": 83996,
+          "land_area_sq_mi": 8.996,
+          "crashes_per_100k": 1807.23,
+          "crashes_per_sq_mi": 168.74,
+          "ksi_per_100k": 47.62,
+          "ksi_per_sq_mi": 4.45
+        },
+        {
+          "ward": "Ward 1",
+          "crashes": 1497,
+          "fatalities": 0,
+          "major_injuries": 25,
+          "minor_injuries": 456,
+          "pedestrians_involved": 111,
+          "bicycles_involved": 135,
+          "speeding_involved": 27,
+          "triage_score": 3228,
+          "population": 88846,
+          "land_area_sq_mi": 2.536,
+          "crashes_per_100k": 1684.94,
+          "crashes_per_sq_mi": 590.3,
+          "ksi_per_100k": 28.14,
+          "ksi_per_sq_mi": 9.86
+        },
+        {
+          "ward": "Ward 3",
+          "crashes": 902,
+          "fatalities": 2,
+          "major_injuries": 12,
+          "minor_injuries": 288,
+          "pedestrians_involved": 66,
+          "bicycles_involved": 33,
+          "speeding_involved": 17,
+          "triage_score": 1917,
+          "population": 81883,
+          "land_area_sq_mi": 10.928,
+          "crashes_per_100k": 1101.57,
+          "crashes_per_sq_mi": 82.54,
+          "ksi_per_100k": 17.1,
+          "ksi_per_sq_mi": 1.28
+        }
+      ]
+    },
+    "all": {
+      "label": "all available records",
+      "since": null,
+      "citywide": {
+        "crashes": 359219,
+        "fatalities": 720,
+        "major_injuries": 28743,
+        "minor_injuries": 107524,
+        "pedestrians_involved": 18959,
+        "bicycles_involved": 8081,
+        "speeding_involved": 7891
+      },
+      "ksi_by_mode": [
+        {
+          "mode": "driver",
+          "vulnerable": false,
+          "fatalities": 393,
+          "major_injuries": 18227,
+          "ksi": 18620
+        },
+        {
+          "mode": "passenger",
+          "vulnerable": false,
+          "fatalities": 102,
+          "major_injuries": 5971,
+          "ksi": 6073
+        },
+        {
+          "mode": "pedestrian",
+          "vulnerable": true,
+          "fatalities": 197,
+          "major_injuries": 3826,
+          "ksi": 4023
+        },
+        {
+          "mode": "bicyclist",
+          "vulnerable": true,
+          "fatalities": 22,
+          "major_injuries": 607,
+          "ksi": 629
+        },
+        {
+          "mode": "other",
+          "vulnerable": false,
+          "fatalities": 6,
+          "major_injuries": 112,
+          "ksi": 118
+        }
+      ],
+      "wards": [
+        {
+          "ward": "Ward 2",
+          "crashes": 73342,
+          "fatalities": 99,
+          "major_injuries": 5320,
+          "minor_injuries": 17635,
+          "pedestrians_involved": 4222,
+          "bicycles_involved": 2613,
+          "speeding_involved": 923,
+          "triage_score": 191005,
+          "population": 89518,
+          "land_area_sq_mi": 7.084,
+          "crashes_per_100k": 81929.89,
+          "crashes_per_sq_mi": 10353.19,
+          "ksi_per_100k": 6053.53,
+          "ksi_per_sq_mi": 764.96
+        },
+        {
+          "ward": "Ward 5",
+          "crashes": 56073,
+          "fatalities": 118,
+          "major_injuries": 4650,
+          "minor_injuries": 18302,
+          "pedestrians_involved": 2553,
+          "bicycles_involved": 983,
+          "speeding_involved": 1301,
+          "triage_score": 161570,
+          "population": 86794,
+          "land_area_sq_mi": 10.389,
+          "crashes_per_100k": 64604.7,
+          "crashes_per_sq_mi": 5397.34,
+          "ksi_per_100k": 5493.47,
+          "ksi_per_sq_mi": 458.95
+        },
+        {
+          "ward": "Ward 7",
+          "crashes": 49394,
+          "fatalities": 150,
+          "major_injuries": 4118,
+          "minor_injuries": 17475,
+          "pedestrians_involved": 2021,
+          "bicycles_involved": 369,
+          "speeding_involved": 1770,
+          "triage_score": 146310,
+          "population": 77456,
+          "land_area_sq_mi": 9.26,
+          "crashes_per_100k": 63770.4,
+          "crashes_per_sq_mi": 5334.13,
+          "ksi_per_100k": 5510.23,
+          "ksi_per_sq_mi": 460.91
+        },
+        {
+          "ward": "Ward 6",
+          "crashes": 51927,
+          "fatalities": 92,
+          "major_injuries": 3955,
+          "minor_injuries": 15280,
+          "pedestrians_involved": 2726,
+          "bicycles_involved": 1468,
+          "speeding_involved": 1050,
+          "triage_score": 143065,
+          "population": 99652,
+          "land_area_sq_mi": 6.798,
+          "crashes_per_100k": 52108.34,
+          "crashes_per_sq_mi": 7638.57,
+          "ksi_per_100k": 4061.13,
+          "ksi_per_sq_mi": 595.32
+        },
+        {
+          "ward": "Ward 8",
+          "crashes": 44186,
+          "fatalities": 121,
+          "major_injuries": 3304,
+          "minor_injuries": 14752,
+          "pedestrians_involved": 2304,
+          "bicycles_involved": 267,
+          "speeding_involved": 1443,
+          "triage_score": 124763,
+          "population": 77756,
+          "land_area_sq_mi": 12.485,
+          "crashes_per_100k": 56826.48,
+          "crashes_per_sq_mi": 3539.13,
+          "ksi_per_100k": 4404.8,
+          "ksi_per_sq_mi": 274.33
+        },
+        {
+          "ward": "Ward 4",
+          "crashes": 30795,
+          "fatalities": 64,
+          "major_injuries": 2762,
+          "minor_injuries": 10129,
+          "pedestrians_involved": 1625,
+          "bicycles_involved": 616,
+          "speeding_involved": 696,
+          "triage_score": 91935,
+          "population": 83996,
+          "land_area_sq_mi": 8.996,
+          "crashes_per_100k": 36662.46,
+          "crashes_per_sq_mi": 3423.19,
+          "ksi_per_100k": 3364.45,
+          "ksi_per_sq_mi": 314.14
+        },
+        {
+          "ward": "Ward 1",
+          "crashes": 31495,
+          "fatalities": 49,
+          "major_injuries": 2622,
+          "minor_injuries": 7869,
+          "pedestrians_involved": 2259,
+          "bicycles_involved": 1392,
+          "speeding_involved": 427,
+          "triage_score": 88386,
+          "population": 88846,
+          "land_area_sq_mi": 2.536,
+          "crashes_per_100k": 35448.98,
+          "crashes_per_sq_mi": 12419.16,
+          "ksi_per_100k": 3006.33,
+          "ksi_per_sq_mi": 1053.23
+        },
+        {
+          "ward": "Ward 3",
+          "crashes": 20574,
+          "fatalities": 24,
+          "major_injuries": 1674,
+          "minor_injuries": 5623,
+          "pedestrians_involved": 1167,
+          "bicycles_involved": 366,
+          "speeding_involved": 248,
+          "triage_score": 56182,
+          "population": 81883,
+          "land_area_sq_mi": 10.928,
+          "crashes_per_100k": 25126.09,
+          "crashes_per_sq_mi": 1882.69,
+          "ksi_per_100k": 2073.69,
+          "ksi_per_sq_mi": 155.38
+        },
+        {
+          "ward": "Unknown ward",
+          "crashes": 1433,
+          "fatalities": 3,
+          "major_injuries": 338,
+          "minor_injuries": 459,
+          "pedestrians_involved": 82,
+          "bicycles_involved": 7,
+          "speeding_involved": 33,
+          "triage_score": 6738,
+          "population": null,
+          "land_area_sq_mi": null,
+          "crashes_per_100k": null,
+          "crashes_per_sq_mi": null,
+          "ksi_per_100k": null,
+          "ksi_per_sq_mi": null
+        }
+      ]
+    }
+  }
+}

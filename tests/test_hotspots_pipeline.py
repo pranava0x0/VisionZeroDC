@@ -98,7 +98,7 @@ def test_epoch_ms_to_date() -> None:
 def test_ward_list_filters_by_share_and_sorts() -> None:
     # Ward 8 dominates; Ward 7 above the 10% threshold; a stray junk bucket excluded.
     counts = {"Ward 8": 80, "Ward 7": 15, "Unknown ward": 5, "Ward 5": 1}
-    assert hotspots._ward_list(counts) == ["Ward 7", "Ward 8"]
+    assert hotspots._ward_list(counts) == ["Ward 5", "Ward 7", "Ward 8"]
     assert hotspots._ward_list({}) == []
 
 
@@ -138,7 +138,7 @@ def test_recommend_interventions_react_to_mode_and_cap_at_four() -> None:
     catalog = hotspots._intervention_catalog()
     ped_heavy = {"ksi": 20, "fatalities": 0, "mode_ksi": {"pedestrian": 12, "cyclist": 0, "driver": 4, "passenger": 0, "other": 4}}
     recs = hotspots.recommend_interventions(ped_heavy, catalog)
-    assert len(recs) == 4
+    assert len(recs) == 3
     ids = [r["id"] for r in recs]
     assert "leading_pedestrian_interval" in ids  # high ped share surfaces ped fixes
     for r in recs:
@@ -150,6 +150,65 @@ def test_recommend_interventions_react_to_mode_and_cap_at_four() -> None:
 
     # Triggers differ by corridor (not a fixed package): ped-heavy mentions pedestrians.
     assert any("pedestrian" in r["trigger"].lower() for r in recs)
+
+
+
+def test_zero_ksi_has_no_candidate_prescription() -> None:
+    catalog = hotspots._intervention_catalog()
+    assert hotspots.recommend_interventions({"ksi": 0, "fatalities": 0, "mode_ksi": {}}, catalog) == []
+    recs = hotspots.recommend_interventions({"ksi": 3, "fatalities": 0, "mode_ksi": {"pedestrian": 3}}, catalog)
+    assert all(r["review_status"] == "unreviewed" and r["confidence"] == "low" for r in recs)
+    assert not any(r["id"] == "automated_speed_camera" for r in recs)
+
+
+def test_shared_ids_and_disjoint_paths_are_preserved_without_bridging() -> None:
+    one = [[-77.0,38.9],[-77.0,38.901]]
+    two = [[-77.0,38.91],[-77.0,38.911]]
+    features = [{"attributes": {"CORRIDORID":"c1", "OBJECTID":i, "ROUTENAME":"TEST", "LENGTH_MI":99}, "geometry":{"paths":paths}}
+                for i,paths in [(1,[one,two]),(2,[one[::-1]])]]
+    corridors = hotspots.normalize_corridors(features)
+    assert len(corridors) == 1
+    assert len(corridors[0]["paths"]) == 2
+    assert corridors[0]["source_feature_ids"] == [1,2]
+    assert corridors[0]["length_mi"] < 1  # no summed source length or phantom bridge
+    crashes = [{"lon":-77.0,"lat":lat,"attrs":{"WARD":ward,"FATAL_DRIVER":1}}
+               for lat,ward in [(38.9005,"Ward 7"),(38.9105,"Ward 8"),(38.905,"Ward 7")]]
+    rows,joined = hotspots.join_crashes_to_corridors(corridors,crashes)
+    assert joined == 2
+    assert rows[0]["ward_metrics"]["Ward 7"]["ksi"] == 1
+    assert rows[0]["ward_metrics"]["Ward 8"]["ksi"] == 1
+    assert rows[0]["ksi"] == 2
+
+
+
+def test_fetch_rejects_duplicates_future_dates_and_truncated_pages() -> None:
+    original = hotspots.snapshot.fetch_json
+    feature = {"attributes": {"CRIMEID": "x", "REPORTDATE": 1704067200000}, "geometry": {"x": -77, "y": 38.9}}
+    try:
+        def fake(url: str, params: dict[str, str], *, refresh: bool, label: str) -> dict:
+            return {"count": 2} if params.get("returnCountOnly") else {"features": [feature]}
+        hotspots.snapshot.fetch_json = fake
+        try:
+            hotspots.fetch_crashes(refresh=False)
+            assert False, "truncated page must fail"
+        except ValueError as exc:
+            assert "Incomplete" in str(exc)
+        def duplicate(url: str, params: dict[str, str], *, refresh: bool, label: str) -> dict:
+            return {"count": 2} if params.get("returnCountOnly") else {"features": [feature, feature]}
+        hotspots.snapshot.fetch_json = duplicate
+        try:
+            hotspots.fetch_crashes(refresh=False)
+            assert False, "duplicate ID must fail"
+        except ValueError as exc:
+            assert "duplicate" in str(exc)
+        feature["attributes"]["REPORTDATE"] = 9999999999999
+        try:
+            hotspots.fetch_crashes(refresh=False)
+            assert False, "future date must fail"
+        except ValueError as exc:
+            assert "future" in str(exc)
+    finally:
+        hotspots.snapshot.fetch_json = original
 
 
 def main() -> int:

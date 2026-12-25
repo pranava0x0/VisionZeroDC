@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "release_id": "2026-12-22-pre-transition",
+  "archived_at": "2026-12-25T06:18:26.027707+00:00",
+  "administration_start": "2027-01-02",
+  "status": "provisional pre-inauguration snapshot",
+  "caveat": "Incomplete 2026 police-reported data; not final annual totals or evidence of an administration effect. Historical geography/method is preserved unchanged. Missing coverage dates remain unknown.",
+  "files": [
+    {
+      "path": "crash-summary.json",
+      "sha256": "167d425fbe9418f10890c3e210bcd7b88429692e70a368d6442e4e47999bad74",
+      "bytes": 29525
+    },
+    {
+      "path": "hin-corridors.json",
+      "sha256": "83bc9c9f754cc039a1c175f47e1030887ca691f117ab58e77ef82eb566eff8c1",
+      "bytes": 133627
+    },
+    {
+      "path": "hotspots.geojson",
+      "sha256": "665d523cb3773e519b9ebe47036f056d2f6175c0b65e056763174f917ff4bcc1",
+      "bytes": 54263
+    }
+  ],
+  "source_captures": {
+    "crash-summary.json": "2026-12-22T21:05:27Z",
+    "hin-corridors.json": "2026-12-22T21:05:38Z",
+    "hotspots.geojson": "2026-12-22T21:05:38Z"
+  },
+  "citywide_event_covered_through": null,
+  "hin_joined_event_covered_through": "2026-12-20",
+  "citywide_2026": {
+    "crashes": 17289,
+    "fatalities": 32,
+    "major_injuries": 301,
+    "minor_injuries": 5622,
+    "pedestrians_involved": 948,
+    "bicycles_involved": 978,
+    "speeding_involved": 456
+  },
+  "source_urls": [
+    "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Public_Safety_WebMercator/MapServer/24/query",
+    "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/MoveDC/MapServer/17/query"
+  ]
+}

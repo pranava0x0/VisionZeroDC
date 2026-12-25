@@ -2996,3 +2996,25 @@ p.rec-key {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* Explicit action review remains usable on touch and in printed briefs. */
+.anc-review { display: flex; align-items: center; gap: 12px; min-height: 44px; margin: 12px 0; }
+.anc-review input { width: 24px; height: 24px; flex: 0 0 auto; }
+#anc-action { max-width: 100%; margin: 12px 0; }
+
+.commitment-tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.commitment-tools input { min-height: 44px; max-width: 100%; padding: 8px; }
+#baseline-files code { overflow-wrap: anywhere; }
+#commitment-grid dt { font-weight: 700; margin-top: 10px; }
+#commitment-grid dd { margin-left: 0; }
+#commitment-grid blockquote { margin: 12px 0; padding-left: 12px; border-left: 3px solid var(--brand); }
+@media print { .commitment-tools, #copy-brief, #print-brief { display: none; } }
+
+#brief-print { display: none; }
+@media print {
+  body:has(#brief-panel:not([hidden])) #commitment-grid,
+  body:has(#brief-panel:not([hidden])) #transition-baseline,
+  body:has(#brief-panel:not([hidden])) .laws-summary { display: none; }
+  #brief-panel:not([hidden]) #commitment-brief { display: none; }
+  #brief-panel:not([hidden]) #brief-print { display: block; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
+}
