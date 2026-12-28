@@ -6,15 +6,15 @@
     "source_title": "Crashes in DC x High Injury Network",
     "source_url": "https://opendata.dc.gov/datasets/DCGIS::crashes-in-dc",
     "hin_source_url": "https://opendata.dc.gov/datasets/high-injury-network",
-    "captured_at": "2026-12-25T06:26:40Z",
+    "captured_at": "2026-12-28T19:58:43Z",
     "method": "Each crash since 2022-01-01 is assigned to the nearest HIN corridor whose centerline passes within 25 m (point-to-segment, local equirectangular projection). KSI = people killed + seriously (major) injured. Injuries = all reported injured people (major + minor). Ward(s) are wards with joined crashes, not geometric coverage; ward_metrics contains only local counts. All source paths are retained and shared CORRIDORIDs are grouped. Length is computed from unique geometry, not summed source LENGTH_MI. Each corridor carries an `audit` block (date range, join-distance stats, and a sample of CRIMEID record IDs) and `totals` reports fetched/geocoded/joined/excluded counts so the figures are traceable back to source records. Recommended interventions are a unranked, unreviewed candidate supported by observed mode-specific KSI (each carries its trigger), not a DDOT plan; effect sizes come from data/countermeasures.json (research-grade until verified).",
     "caveats": "Counts are crashes within 25 m of the DDOT High Injury Network centerline, 2022-present, from the open, police-reported Crashes in DC dataset; they may differ from DDOT's curated figures. Ungeocoded crashes and crashes off the HIN are excluded. A crash near two corridors is assigned to the nearest.",
     "totals": {
-      "crashes_fetched": 95494,
-      "crashes_geocoded": 95494,
+      "crashes_fetched": 95631,
+      "crashes_geocoded": 95631,
       "crashes_ungeocoded": 0,
-      "crashes_joined_to_corridor": 32595,
-      "crashes_excluded_off_network": 62899,
+      "crashes_joined_to_corridor": 32655,
+      "crashes_excluded_off_network": 62976,
       "hin_corridors": 59,
       "hin_source_features": 77,
       "record_id_field": "CRIMEID"
@@ -30,11 +30,11 @@
         "location_scope": "7th St NW/Florida Ave NW To Chesapeake St NW",
         "ward": "Ward 1, Ward 4",
         "severity": {
-          "injuries": 1018,
+          "injuries": 1021,
           "major_injuries": 56,
           "fatalities": 6,
           "ksi": 62,
-          "crashes": 2628,
+          "crashes": 2633,
           "period": "2022-present"
         },
         "mode_breakdown": {
@@ -92,31 +92,31 @@
         ],
         "equity_notes": "Serves Ward 1, Ward 4. HIN Tier 1. Equity context is ward-level; pair with DC Equity Emphasis Areas before prioritizing.",
         "confidence": "high",
-        "confidence_note": "2628 crashes joined within 25 m; 62 KSI (6 killed). Count-volume confidence only, not treatment confidence. Counts from Open Data DC; corridor extent per DDOT HIN.",
+        "confidence_note": "2633 crashes joined within 25 m; 62 KSI (6 killed). Count-volume confidence only, not treatment confidence. Counts from Open Data DC; corridor extent per DDOT HIN.",
         "priority": "URGENT",
         "data_source": "Crashes in DC x DDOT High Injury Network (Open Data DC)",
-        "last_updated": "2026-12-25",
+        "last_updated": "2026-12-28",
         "audit": {
           "date_range": [
             "2022-01-01",
-            "2026-12-22"
+            "2026-12-25"
           ],
           "mean_join_distance_m": 1.4,
           "max_join_distance_m": 24.9,
           "sample_record_ids": [
             "30749246009",
+            "30775016073",
             "30755499231",
             "30756016872",
-            "30775016073",
             "30758333597",
             "30759864468",
-            "31042062349",
+            "30872220113",
             "31037455656",
             "31038709438",
+            "31042062349",
             "30826646624",
-            "30872220113",
-            "31115095797",
             "31108932216",
+            "31115095797",
             "31065446843",
             "31189289816"
           ]
@@ -410,7 +410,7 @@
         "confidence_note": "1346 crashes joined within 25 m; 45 KSI (7 killed). Count-volume confidence only, not treatment confidence. Counts from Open Data DC; corridor extent per DDOT HIN.",
         "priority": "URGENT",
         "data_source": "Crashes in DC x DDOT High Injury Network (Open Data DC)",
-        "last_updated": "2026-12-25",
+        "last_updated": "2026-12-28",
         "audit": {
           "date_range": [
             "2022-01-01",
@@ -421,19 +421,19 @@
           "sample_record_ids": [
             "30750475810",
             "31310322218",
-            "31345193083",
             "31313084616",
+            "31345193083",
+            "31347610613",
             "31382163783",
             "31386329040",
-            "31347610613",
             "31414837235",
-            "31401847929",
             "31408431068",
+            "31401847929",
+            "31472447697",
             "31464191571",
             "31467845878",
-            "31472447697",
-            "31511529589",
-            "31554108156"
+            "31554108156",
+            "31517582392"
           ]
         }
       },
@@ -664,11 +664,11 @@
         "location_scope": "5th St SE To Bowen Rd SE/Burns St SE/Stanley St SE",
         "ward": "Ward 7, Ward 8",
         "severity": {
-          "injuries": 621,
+          "injuries": 623,
           "major_injuries": 35,
           "fatalities": 2,
           "ksi": 37,
-          "crashes": 1557,
+          "crashes": 1559,
           "period": "2022-present"
         },
         "mode_breakdown": {
@@ -717,33 +717,33 @@
         ],
         "equity_notes": "Serves Ward 7, Ward 8. HIN Tier 1. Equity context is ward-level; pair with DC Equity Emphasis Areas before prioritizing.",
         "confidence": "high",
-        "confidence_note": "1557 crashes joined within 25 m; 37 KSI (2 killed). Count-volume confidence only, not treatment confidence. Counts from Open Data DC; corridor extent per DDOT HIN.",
+        "confidence_note": "1559 crashes joined within 25 m; 37 KSI (2 killed). Count-volume confidence only, not treatment confidence. Counts from Open Data DC; corridor extent per DDOT HIN.",
         "priority": "URGENT",
         "data_source": "Crashes in DC x DDOT High Injury Network (Open Data DC)",
-        "last_updated": "2026-12-25",
+        "last_updated": "2026-12-28",
         "audit": {
           "date_range": [
             "2022-01-03",
-            "2026-12-20"
+            "2026-12-23"
           ],
           "mean_join_distance_m": 1.8,
           "max_join_distance_m": 24.5,
           "sample_record_ids": [
             "30773642436",
+            "30782221977",
             "30766286790",
             "30768971456",
             "30769225336",
-            "30782221977",
-            "31115353839",
             "31093260696",
             "31108566928",
+            "31115353839",
             "31112000122",
             "31064359817",
             "31214459043",
             "31205182144",
+            "31307567066",
             "31279939608",
-            "31292517848",
-            "31307567066"
+            "31292517848"
           ]
         }
       },
@@ -970,7 +970,7 @@
           "major_injuries": 35,
           "fatalities": 1,
           "ksi": 36,
-          "crashes": 1436,
+          "crashes": 1437,
           "period": "2022-present"
         },
         "mode_breakdown": {
@@ -1028,14 +1028,14 @@
         ],
         "equity_notes": "Serves Ward 1, Ward 2, Ward 4. HIN Tier 2. Equity context is ward-level; pair with DC Equity Emphasis Areas before prioritizing.",
         "confidence": "high",
-        "confidence_note": "1436 crashes joined within 25 m; 36 KSI (1 killed). Count-volume confidence only, not treatment confidence. Counts from Open Data DC; corridor extent per DDOT HIN.",
+        "confidence_note": "1437 crashes joined within 25 m; 36 KSI (1 killed). Count-volume confidence only, not treatment confidence. Counts from Open Data DC; corridor extent per DDOT HIN.",
         "priority": "HIGH",
         "data_source": "Crashes in DC x DDOT High Injury Network (Open Data DC)",
-        "last_updated": "2026-12-25",
+        "last_updated": "2026-12-28",
         "audit": {
           "date_range": [
             "2022-01-01",
-            "2026-12-20"
+            "2026-12-25"
           ],
           "mean_join_distance_m": 1.5,
           "max_join_distance_m": 24.9,
@@ -1045,16 +1045,16 @@
             "31040242988",
             "31041743484",
             "31116001517",
-            "31088311934",
+            "31129228330",
             "31112628176",
+            "31088311934",
             "31201298160",
             "31202282327",
-            "31129228330",
             "31302372485",
             "31303370545",
             "31303372704",
-            "31316168319",
-            "31345529867"
+            "31338855445",
+            "31338950093"
           ]
         }
       },
@@ -1263,11 +1263,11 @@
         "location_scope": "15th St NE/Bladensburg Rd NE/H St NE/Maryland Ave NE To Benning Rd SE/East Capitol St Bn",
         "ward": "Ward 5, Ward 6, Ward 7",
         "severity": {
-          "injuries": 556,
+          "injuries": 559,
           "major_injuries": 30,
           "fatalities": 5,
           "ksi": 35,
-          "crashes": 1406,
+          "crashes": 1408,
           "period": "2022-present"
         },
         "mode_breakdown": {
@@ -1325,33 +1325,33 @@
         ],
         "equity_notes": "Serves Ward 5, Ward 6, Ward 7. HIN Tier 1. Equity context is ward-level; pair with DC Equity Emphasis Areas before prioritizing.",
         "confidence": "high",
-        "confidence_note": "1406 crashes joined within 25 m; 35 KSI (5 killed). Count-volume confidence only, not treatment confidence. Counts from Open Data DC; corridor extent per DDOT HIN.",
+        "confidence_note": "1408 crashes joined within 25 m; 35 KSI (5 killed). Count-volume confidence only, not treatment confidence. Counts from Open Data DC; corridor extent per DDOT HIN.",
         "priority": "URGENT",
         "data_source": "Crashes in DC x DDOT High Injury Network (Open Data DC)",
-        "last_updated": "2026-12-25",
+        "last_updated": "2026-12-28",
         "audit": {
           "date_range": [
             "2022-01-02",
-            "2026-12-20"
+            "2026-12-26"
           ],
           "mean_join_distance_m": 0.5,
           "max_join_distance_m": 24.7,
           "sample_record_ids": [
             "30759445989",
-            "31042297251",
             "30867059328",
+            "31042297251",
             "30799211803",
-            "31285073251",
-            "31298154658",
             "31228991143",
+            "31298154658",
             "31241460923",
+            "31285073251",
+            "31314861253",
             "31327654556",
             "31329479311",
-            "31314861253",
             "31352567933",
+            "31405123571",
             "31399462480",
-            "31399665188",
-            "31405123571"
+            "31399665188"
           ]
         }
       },
@@ -1556,11 +1556,11 @@
         "location_scope": "New York Ave NW/N St NE To Eastern Ave NE",
         "ward": "Ward 5, Ward 6, Ward 7",
         "severity": {
-          "injuries": 605,
+          "injuries": 607,
           "major_injuries": 29,
           "fatalities": 3,
           "ksi": 32,
-          "crashes": 1812,
+          "crashes": 1817,
           "period": "2022-present"
         },
         "mode_breakdown": {
@@ -1618,33 +1618,33 @@
         ],
         "equity_notes": "Serves Ward 5, Ward 6, Ward 7. HIN Tier 1. Equity context is ward-level; pair with DC Equity Emphasis Areas before prioritizing.",
         "confidence": "high",
-        "confidence_note": "1812 crashes joined within 25 m; 32 KSI (3 killed). Count-volume confidence only, not treatment confidence. Counts from Open Data DC; corridor extent per DDOT HIN.",
+        "confidence_note": "1817 crashes joined within 25 m; 32 KSI (3 killed). Count-volume confidence only, not treatment confidence. Counts from Open Data DC; corridor extent per DDOT HIN.",
         "priority": "URGENT",
         "data_source": "Crashes in DC x DDOT High Injury Network (Open Data DC)",
-        "last_updated": "2026-12-25",
+        "last_updated": "2026-12-28",
         "audit": {
           "date_range": [
             "2022-01-01",
-            "2026-12-19"
+            "2026-12-24"
           ],
           "mean_join_distance_m": 1.3,
           "max_join_distance_m": 23.6,
           "sample_record_ids": [
             "27003676733",
             "30748608064",
+            "30859916740",
+            "30907674617",
             "31028619165",
             "31042065338",
             "30846030413",
-            "30859916740",
-            "30907674617",
-            "31124465309",
             "31103628319",
+            "31124465309",
             "31064296527",
             "31066038267",
+            "31200868497",
+            "31176655631",
             "31191819918",
-            "31195447683",
-            "31198463163",
-            "31200868497"
+            "31195447683"
           ]
         }
       },
@@ -1837,11 +1837,11 @@
         "location_scope": "Sycamore Dr SE To Unnamed Access Road",
         "ward": "Ward 6, Ward 7, Ward 8",
         "severity": {
-          "injuries": 504,
+          "injuries": 506,
           "major_injuries": 26,
           "fatalities": 2,
           "ksi": 28,
-          "crashes": 1245,
+          "crashes": 1248,
           "period": "2022-present"
         },
         "mode_breakdown": {
@@ -1890,33 +1890,33 @@
         ],
         "equity_notes": "Serves Ward 6, Ward 7, Ward 8. HIN Tier 1. Equity context is ward-level; pair with DC Equity Emphasis Areas before prioritizing.",
         "confidence": "high",
-        "confidence_note": "1245 crashes joined within 25 m; 28 KSI (2 killed). Count-volume confidence only, not treatment confidence. Counts from Open Data DC; corridor extent per DDOT HIN.",
+        "confidence_note": "1248 crashes joined within 25 m; 28 KSI (2 killed). Count-volume confidence only, not treatment confidence. Counts from Open Data DC; corridor extent per DDOT HIN.",
         "priority": "URGENT",
         "data_source": "Crashes in DC x DDOT High Injury Network (Open Data DC)",
-        "last_updated": "2026-12-25",
+        "last_updated": "2026-12-28",
         "audit": {
           "date_range": [
             "2022-01-02",
-            "2026-12-20"
+            "2026-12-25"
           ],
           "mean_join_distance_m": 1.6,
           "max_join_distance_m": 24.5,
           "sample_record_ids": [
-            "30755427868",
-            "30756756555",
             "30769539884",
             "30769639912",
+            "30755427868",
+            "30756756555",
             "30857139491",
+            "31109402798",
             "31115673650",
             "31126676744",
-            "31109402798",
             "31064149483",
-            "31210930669",
             "31199549456",
+            "31210930669",
             "31157468583",
             "31298938836",
-            "31328019368",
-            "31346088961"
+            "31337533304",
+            "31337777914"
           ]
         }
       },
@@ -2117,7 +2117,7 @@
           "major_injuries": 25,
           "fatalities": 3,
           "ksi": 28,
-          "crashes": 679,
+          "crashes": 680,
           "period": "2022-present"
         },
         "mode_breakdown": {
@@ -2175,33 +2175,33 @@
         ],
         "equity_notes": "Serves Ward 7, Ward 8. HIN Tier 1. Equity context is ward-level; pair with DC Equity Emphasis Areas before prioritizing.",
         "confidence": "high",
-        "confidence_note": "679 crashes joined within 25 m; 28 KSI (3 killed). Count-volume confidence only, not treatment confidence. Counts from Open Data DC; corridor extent per DDOT HIN.",
+        "confidence_note": "680 crashes joined within 25 m; 28 KSI (3 killed). Count-volume confidence only, not treatment confidence. Counts from Open Data DC; corridor extent per DDOT HIN.",
         "priority": "URGENT",
         "data_source": "Crashes in DC x DDOT High Injury Network (Open Data DC)",
-        "last_updated": "2026-12-25",
+        "last_updated": "2026-12-28",
         "audit": {
           "date_range": [
             "2022-01-01",
-            "2026-12-21"
+            "2026-12-24"
           ],
           "mean_join_distance_m": 4.5,
           "max_join_distance_m": 23.7,
           "sample_record_ids": [
             "29692558994",
-            "30770553798",
             "30750229814",
+            "30770553798",
             "30753489057",
             "30783832429",
             "31115071620",
             "31119782705",
-            "31194874558",
-            "31216386217",
-            "31208415775",
             "31128070052",
+            "31208415775",
+            "31216386217",
             "31152970384",
+            "31194874558",
             "31306805612",
             "31346087448",
-            "31348627361"
+            "31388868654"
           ]
         }
       },
