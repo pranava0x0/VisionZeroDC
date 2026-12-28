@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "captured_at": "2026-12-25T06:26:40Z",
+  "captured_at": "2026-12-28T19:58:43Z",
   "generator": "pipeline/hotspots.py",
   "period": "2022-present",
   "buffer_m": 25.0,
@@ -21,11 +21,11 @@
   "method": "Each crash since 2022-01-01 is assigned to the nearest HIN corridor whose centerline passes within 25 m (point-to-segment, local equirectangular projection). KSI = people killed + seriously (major) injured. Injuries = all reported injured people (major + minor). Ward(s) are wards with joined crashes, not geometric coverage; ward_metrics contains only local counts. All source paths are retained and shared CORRIDORIDs are grouped. Length is computed from unique geometry, not summed source LENGTH_MI. Each corridor carries an `audit` block (date range, join-distance stats, and a sample of CRIMEID record IDs) and `totals` reports fetched/geocoded/joined/excluded counts so the figures are traceable back to source records. Recommended interventions are a unranked, unreviewed candidate supported by observed mode-specific KSI (each carries its trigger), not a DDOT plan; effect sizes come from data/countermeasures.json (research-grade until verified).",
   "caveats": "Counts are crashes within 25 m of the DDOT High Injury Network centerline, 2022-present, from the open, police-reported Crashes in DC dataset; they may differ from DDOT's curated figures. Ungeocoded crashes and crashes off the HIN are excluded. A crash near two corridors is assigned to the nearest.",
   "totals": {
-    "crashes_fetched": 95494,
-    "crashes_geocoded": 95494,
+    "crashes_fetched": 95631,
+    "crashes_geocoded": 95631,
     "crashes_ungeocoded": 0,
-    "crashes_joined_to_corridor": 32595,
-    "crashes_excluded_off_network": 62899,
+    "crashes_joined_to_corridor": 32655,
+    "crashes_excluded_off_network": 62976,
     "hin_corridors": 59,
     "hin_source_features": 77,
     "record_id_field": "CRIMEID"
@@ -83,7 +83,7 @@
       ],
       "ward_metrics": {
         "Ward 4": {
-          "crashes": 1668,
+          "crashes": 1671,
           "fatalities": 4,
           "major_injuries": 35,
           "minor_injuries": 622,
@@ -91,11 +91,11 @@
           "ksi": 39
         },
         "Ward 1": {
-          "crashes": 959,
+          "crashes": 961,
           "fatalities": 2,
           "major_injuries": 21,
-          "minor_injuries": 339,
-          "injuries": 360,
+          "minor_injuries": 342,
+          "injuries": 363,
           "ksi": 23
         },
         "Unknown ward": {
@@ -112,11 +112,11 @@
         "Ward 1",
         "Ward 4"
       ],
-      "crashes": 2628,
-      "injuries": 1018,
+      "crashes": 2633,
+      "injuries": 1021,
       "fatalities": 6,
       "major_injuries": 56,
-      "minor_injuries": 962,
+      "minor_injuries": 965,
       "ksi": 62,
       "mode_ksi": {
         "pedestrian": 16,
@@ -165,24 +165,24 @@
       "audit": {
         "date_range": [
           "2022-01-01",
-          "2026-12-22"
+          "2026-12-25"
         ],
         "mean_join_distance_m": 1.4,
         "max_join_distance_m": 24.9,
         "sample_record_ids": [
           "30749246009",
+          "30775016073",
           "30755499231",
           "30756016872",
-          "30775016073",
           "30758333597",
           "30759864468",
-          "31042062349",
+          "30872220113",
           "31037455656",
           "31038709438",
+          "31042062349",
           "30826646624",
-          "30872220113",
-          "31115095797",
           "31108932216",
+          "31115095797",
           "31065446843",
           "31189289816"
         ]
@@ -296,19 +296,19 @@
         "sample_record_ids": [
           "30750475810",
           "31310322218",
-          "31345193083",
           "31313084616",
+          "31345193083",
+          "31347610613",
           "31382163783",
           "31386329040",
-          "31347610613",
           "31414837235",
-          "31401847929",
           "31408431068",
+          "31401847929",
+          "31472447697",
           "31464191571",
           "31467845878",
-          "31472447697",
-          "31511529589",
-          "31554108156"
+          "31554108156",
+          "31517582392"
         ]
       }
     },
@@ -330,11 +330,11 @@
       ],
       "ward_metrics": {
         "Ward 8": {
-          "crashes": 1089,
+          "crashes": 1091,
           "fatalities": 1,
           "major_injuries": 23,
-          "minor_injuries": 362,
-          "injuries": 385,
+          "minor_injuries": 364,
+          "injuries": 387,
           "ksi": 24
         },
         "Ward 7": {
@@ -351,11 +351,11 @@
         "Ward 7",
         "Ward 8"
       ],
-      "crashes": 1557,
-      "injuries": 621,
+      "crashes": 1559,
+      "injuries": 623,
       "fatalities": 2,
       "major_injuries": 35,
-      "minor_injuries": 586,
+      "minor_injuries": 588,
       "ksi": 37,
       "mode_ksi": {
         "pedestrian": 9,
@@ -397,26 +397,26 @@
       "audit": {
         "date_range": [
           "2022-01-03",
-          "2026-12-20"
+          "2026-12-23"
         ],
         "mean_join_distance_m": 1.8,
         "max_join_distance_m": 24.5,
         "sample_record_ids": [
           "30773642436",
+          "30782221977",
           "30766286790",
           "30768971456",
           "30769225336",
-          "30782221977",
-          "31115353839",
           "31093260696",
           "31108566928",
+          "31115353839",
           "31112000122",
           "31064359817",
           "31214459043",
           "31205182144",
+          "31307567066",
           "31279939608",
-          "31292517848",
-          "31307567066"
+          "31292517848"
         ]
       }
     },
@@ -444,7 +444,7 @@
           "ksi": 4
         },
         "Ward 1": {
-          "crashes": 838,
+          "crashes": 839,
           "fatalities": 1,
           "major_injuries": 21,
           "minor_injuries": 255,
@@ -474,7 +474,7 @@
         "Ward 2",
         "Ward 4"
       ],
-      "crashes": 1436,
+      "crashes": 1437,
       "injuries": 477,
       "fatalities": 1,
       "major_injuries": 35,
@@ -527,7 +527,7 @@
       "audit": {
         "date_range": [
           "2022-01-01",
-          "2026-12-20"
+          "2026-12-25"
         ],
         "mean_join_distance_m": 1.5,
         "max_join_distance_m": 24.9,
@@ -537,16 +537,16 @@
           "31040242988",
           "31041743484",
           "31116001517",
-          "31088311934",
+          "31129228330",
           "31112628176",
+          "31088311934",
           "31201298160",
           "31202282327",
-          "31129228330",
           "31302372485",
           "31303370545",
           "31303372704",
-          "31316168319",
-          "31345529867"
+          "31338855445",
+          "31338950093"
         ]
       }
     },
@@ -574,7 +574,7 @@
           "ksi": 4
         },
         "Ward 5": {
-          "crashes": 259,
+          "crashes": 260,
           "fatalities": 0,
           "major_injuries": 6,
           "minor_injuries": 99,
@@ -582,11 +582,11 @@
           "ksi": 6
         },
         "Ward 7": {
-          "crashes": 963,
+          "crashes": 964,
           "fatalities": 4,
           "major_injuries": 21,
-          "minor_injuries": 357,
-          "injuries": 378,
+          "minor_injuries": 360,
+          "injuries": 381,
           "ksi": 25
         },
         "Unknown ward": {
@@ -604,11 +604,11 @@
         "Ward 6",
         "Ward 7"
       ],
-      "crashes": 1406,
-      "injuries": 556,
+      "crashes": 1408,
+      "injuries": 559,
       "fatalities": 5,
       "major_injuries": 30,
-      "minor_injuries": 526,
+      "minor_injuries": 529,
       "ksi": 35,
       "mode_ksi": {
         "pedestrian": 12,
@@ -657,26 +657,26 @@
       "audit": {
         "date_range": [
           "2022-01-02",
-          "2026-12-20"
+          "2026-12-26"
         ],
         "mean_join_distance_m": 0.5,
         "max_join_distance_m": 24.7,
         "sample_record_ids": [
           "30759445989",
-          "31042297251",
           "30867059328",
+          "31042297251",
           "30799211803",
-          "31285073251",
-          "31298154658",
           "31228991143",
+          "31298154658",
           "31241460923",
+          "31285073251",
+          "31314861253",
           "31327654556",
           "31329479311",
-          "31314861253",
           "31352567933",
+          "31405123571",
           "31399462480",
-          "31399665188",
-          "31405123571"
+          "31399665188"
         ]
       }
     },
@@ -696,11 +696,11 @@
       ],
       "ward_metrics": {
         "Ward 5": {
-          "crashes": 1734,
+          "crashes": 1739,
           "fatalities": 3,
           "major_injuries": 28,
-          "minor_injuries": 560,
-          "injuries": 588,
+          "minor_injuries": 562,
+          "injuries": 590,
           "ksi": 31
         },
         "Ward 6": {
@@ -726,11 +726,11 @@
         "Ward 6",
         "Ward 7"
       ],
-      "crashes": 1812,
-      "injuries": 605,
+      "crashes": 1817,
+      "injuries": 607,
       "fatalities": 3,
       "major_injuries": 29,
-      "minor_injuries": 576,
+      "minor_injuries": 578,
       "ksi": 32,
       "mode_ksi": {
         "pedestrian": 7,
@@ -779,26 +779,26 @@
       "audit": {
         "date_range": [
           "2022-01-01",
-          "2026-12-19"
+          "2026-12-24"
         ],
         "mean_join_distance_m": 1.3,
         "max_join_distance_m": 23.6,
         "sample_record_ids": [
           "27003676733",
           "30748608064",
+          "30859916740",
+          "30907674617",
           "31028619165",
           "31042065338",
           "30846030413",
-          "30859916740",
-          "30907674617",
-          "31124465309",
           "31103628319",
+          "31124465309",
           "31064296527",
           "31066038267",
+          "31200868497",
+          "31176655631",
           "31191819918",
-          "31195447683",
-          "31198463163",
-          "31200868497"
+          "31195447683"
         ]
       }
     },
@@ -817,12 +817,20 @@
         3.48344881
       ],
       "ward_metrics": {
+        "Ward 6": {
+          "crashes": 234,
+          "fatalities": 0,
+          "major_injuries": 12,
+          "minor_injuries": 59,
+          "injuries": 71,
+          "ksi": 12
+        },
         "Ward 7": {
-          "crashes": 764,
+          "crashes": 767,
           "fatalities": 2,
           "major_injuries": 12,
-          "minor_injuries": 306,
-          "injuries": 318,
+          "minor_injuries": 308,
+          "injuries": 320,
           "ksi": 14
         },
         "Ward 8": {
@@ -832,14 +840,6 @@
           "minor_injuries": 113,
           "injuries": 115,
           "ksi": 2
-        },
-        "Ward 6": {
-          "crashes": 234,
-          "fatalities": 0,
-          "major_injuries": 12,
-          "minor_injuries": 59,
-          "injuries": 71,
-          "ksi": 12
         }
       },
       "tier": 1,
@@ -848,11 +848,11 @@
         "Ward 7",
         "Ward 8"
       ],
-      "crashes": 1245,
-      "injuries": 504,
+      "crashes": 1248,
+      "injuries": 506,
       "fatalities": 2,
       "major_injuries": 26,
-      "minor_injuries": 478,
+      "minor_injuries": 480,
       "ksi": 28,
       "mode_ksi": {
         "pedestrian": 5,
@@ -894,26 +894,26 @@
       "audit": {
         "date_range": [
           "2022-01-02",
-          "2026-12-20"
+          "2026-12-25"
         ],
         "mean_join_distance_m": 1.6,
         "max_join_distance_m": 24.5,
         "sample_record_ids": [
-          "30755427868",
-          "30756756555",
           "30769539884",
           "30769639912",
+          "30755427868",
+          "30756756555",
           "30857139491",
+          "31109402798",
           "31115673650",
           "31126676744",
-          "31109402798",
           "31064149483",
-          "31210930669",
           "31199549456",
+          "31210930669",
           "31157468583",
           "31298938836",
-          "31328019368",
-          "31346088961"
+          "31337533304",
+          "31337777914"
         ]
       }
     },
@@ -933,7 +933,7 @@
       ],
       "ward_metrics": {
         "Ward 8": {
-          "crashes": 675,
+          "crashes": 676,
           "fatalities": 3,
           "major_injuries": 25,
           "minor_injuries": 308,
@@ -962,7 +962,7 @@
         "Ward 7",
         "Ward 8"
       ],
-      "crashes": 679,
+      "crashes": 680,
       "injuries": 334,
       "fatalities": 3,
       "major_injuries": 25,
@@ -1015,26 +1015,26 @@
       "audit": {
         "date_range": [
           "2022-01-01",
-          "2026-12-21"
+          "2026-12-24"
         ],
         "mean_join_distance_m": 4.5,
         "max_join_distance_m": 23.7,
         "sample_record_ids": [
           "29692558994",
-          "30770553798",
           "30750229814",
+          "30770553798",
           "30753489057",
           "30783832429",
           "31115071620",
           "31119782705",
-          "31194874558",
-          "31216386217",
-          "31208415775",
           "31128070052",
+          "31208415775",
+          "31216386217",
           "31152970384",
+          "31194874558",
           "31306805612",
           "31346087448",
-          "31348627361"
+          "31388868654"
         ]
       }
     },
@@ -1056,11 +1056,11 @@
       ],
       "ward_metrics": {
         "Ward 5": {
-          "crashes": 1177,
+          "crashes": 1181,
           "fatalities": 1,
           "major_injuries": 16,
-          "minor_injuries": 412,
-          "injuries": 428,
+          "minor_injuries": 413,
+          "injuries": 429,
           "ksi": 17
         },
         "Ward 6": {
@@ -1086,11 +1086,11 @@
         "Ward 5",
         "Ward 6"
       ],
-      "crashes": 1584,
-      "injuries": 599,
+      "crashes": 1588,
+      "injuries": 600,
       "fatalities": 2,
       "major_injuries": 25,
-      "minor_injuries": 574,
+      "minor_injuries": 575,
       "ksi": 27,
       "mode_ksi": {
         "pedestrian": 12,
@@ -1132,24 +1132,24 @@
       "audit": {
         "date_range": [
           "2022-01-07",
-          "2026-12-22"
+          "2026-12-24"
         ],
         "mean_join_distance_m": 0.7,
         "max_join_distance_m": 24.2,
         "sample_record_ids": [
           "31022278912",
-          "31125327729",
-          "31115718666",
           "31063040438",
+          "31115718666",
+          "31125327729",
           "31207239683",
           "31208794410",
-          "31291772707",
           "31308513828",
+          "31291772707",
           "31294668518",
-          "31326232591",
-          "31341750460",
           "31335249534",
+          "31341750460",
           "31340289596",
+          "31326232591",
           "31355350863",
           "31408225590"
         ]
@@ -1171,7 +1171,7 @@
       ],
       "ward_metrics": {
         "Ward 7": {
-          "crashes": 578,
+          "crashes": 579,
           "fatalities": 8,
           "major_injuries": 19,
           "minor_injuries": 296,
@@ -1183,7 +1183,7 @@
       "wards": [
         "Ward 7"
       ],
-      "crashes": 578,
+      "crashes": 579,
       "injuries": 315,
       "fatalities": 8,
       "major_injuries": 19,
@@ -1229,7 +1229,7 @@
       "audit": {
         "date_range": [
           "2022-01-02",
-          "2026-12-13"
+          "2026-12-24"
         ],
         "mean_join_distance_m": 3.3,
         "max_join_distance_m": 24.7,
@@ -1238,8 +1238,8 @@
           "30825787285",
           "31064177710",
           "31064497479",
-          "31214915438",
           "31200446399",
+          "31214915438",
           "31301902010",
           "31417384970",
           "31460390019",
@@ -1267,14 +1267,6 @@
         2.38897221
       ],
       "ward_metrics": {
-        "Ward 7": {
-          "crashes": 611,
-          "fatalities": 0,
-          "major_injuries": 14,
-          "minor_injuries": 253,
-          "injuries": 267,
-          "ksi": 14
-        },
         "Ward 8": {
           "crashes": 269,
           "fatalities": 1,
@@ -1282,6 +1274,14 @@
           "minor_injuries": 111,
           "injuries": 121,
           "ksi": 11
+        },
+        "Ward 7": {
+          "crashes": 612,
+          "fatalities": 0,
+          "major_injuries": 14,
+          "minor_injuries": 254,
+          "injuries": 268,
+          "ksi": 14
         }
       },
       "tier": 1,
@@ -1289,11 +1289,11 @@
         "Ward 7",
         "Ward 8"
       ],
-      "crashes": 880,
-      "injuries": 388,
+      "crashes": 881,
+      "injuries": 389,
       "fatalities": 1,
       "major_injuries": 24,
-      "minor_injuries": 364,
+      "minor_injuries": 365,
       "ksi": 25,
       "mode_ksi": {
         "pedestrian": 5,
@@ -1342,21 +1342,21 @@
       "audit": {
         "date_range": [
           "2022-01-02",
-          "2026-12-19"
+          "2026-12-22"
         ],
         "mean_join_distance_m": 2.2,
         "max_join_distance_m": 24.9,
         "sample_record_ids": [
-          "30773727184",
           "30761806666",
+          "30773727184",
           "30751750833",
           "30752931693",
-          "31116363754",
           "31104937849",
+          "31116363754",
           "31112713286",
-          "31214827306",
-          "31211435804",
           "31201547707",
+          "31211435804",
+          "31214827306",
           "31203954792",
           "31241237697",
           "31341466828",
@@ -1383,7 +1383,7 @@
       ],
       "ward_metrics": {
         "Ward 5": {
-          "crashes": 1070,
+          "crashes": 1072,
           "fatalities": 6,
           "major_injuries": 16,
           "minor_injuries": 346,
@@ -1395,7 +1395,7 @@
       "wards": [
         "Ward 5"
       ],
-      "crashes": 1070,
+      "crashes": 1072,
       "injuries": 362,
       "fatalities": 6,
       "major_injuries": 16,
@@ -1448,7 +1448,7 @@
       "audit": {
         "date_range": [
           "2022-01-07",
-          "2026-12-20"
+          "2026-12-24"
         ],
         "mean_join_distance_m": 0.3,
         "max_join_distance_m": 23.0,
@@ -1465,8 +1465,8 @@
           "31562635551",
           "31614548532",
           "31640542321",
-          "31653261055",
           "31668708900",
+          "31653261055",
           "31714824837"
         ]
       }
@@ -1491,7 +1491,7 @@
       ],
       "ward_metrics": {
         "Ward 7": {
-          "crashes": 647,
+          "crashes": 650,
           "fatalities": 3,
           "major_injuries": 17,
           "minor_injuries": 334,
@@ -1512,7 +1512,7 @@
         "Ward 6",
         "Ward 7"
       ],
-      "crashes": 671,
+      "crashes": 674,
       "injuries": 366,
       "fatalities": 3,
       "major_injuries": 18,
@@ -1558,25 +1558,25 @@
       "audit": {
         "date_range": [
           "2022-01-01",
-          "2026-12-18"
+          "2026-12-26"
         ],
         "mean_join_distance_m": 3.0,
         "max_join_distance_m": 25.0,
         "sample_record_ids": [
           "30751805956",
-          "31040002296",
           "31038838042",
+          "31040002296",
           "31214911544",
           "31306189160",
           "31336998087",
-          "31351207819",
           "31346534560",
+          "31351207819",
           "31422755721",
           "31553960222",
           "31554448070",
+          "31615940701",
           "31622487518",
           "31624963831",
-          "31615940701",
           "31737648955"
         ]
       }
@@ -1675,13 +1675,13 @@
           "31367877532",
           "31388235535",
           "31355529135",
-          "31415497069",
           "31414618575",
-          "31434529260",
+          "31415497069",
           "31418168024",
+          "31434529260",
           "31517819709",
           "31518055290",
-          "31560876262"
+          "31570292585"
         ]
       }
     },
@@ -1701,11 +1701,11 @@
       ],
       "ward_metrics": {
         "Ward 1": {
-          "crashes": 580,
+          "crashes": 581,
           "fatalities": 5,
           "major_injuries": 10,
-          "minor_injuries": 165,
-          "injuries": 175,
+          "minor_injuries": 166,
+          "injuries": 176,
           "ksi": 15
         },
         "Ward 2": {
@@ -1722,11 +1722,11 @@
         "Ward 1",
         "Ward 2"
       ],
-      "crashes": 749,
-      "injuries": 235,
+      "crashes": 750,
+      "injuries": 236,
       "fatalities": 5,
       "major_injuries": 15,
-      "minor_injuries": 220,
+      "minor_injuries": 221,
       "ksi": 20,
       "mode_ksi": {
         "pedestrian": 8,
@@ -1775,7 +1775,7 @@
       "audit": {
         "date_range": [
           "2022-01-01",
-          "2026-12-20"
+          "2026-12-26"
         ],
         "mean_join_distance_m": 7.4,
         "max_join_distance_m": 24.9,
@@ -1787,8 +1787,8 @@
           "31065915018",
           "31221007122",
           "31203722854",
-          "31294916253",
           "31298812532",
+          "31294916253",
           "31386944756",
           "31367608909",
           "31412771847",
@@ -1814,11 +1814,11 @@
       ],
       "ward_metrics": {
         "Ward 2": {
-          "crashes": 609,
+          "crashes": 611,
           "fatalities": 1,
           "major_injuries": 15,
-          "minor_injuries": 228,
-          "injuries": 243,
+          "minor_injuries": 231,
+          "injuries": 246,
           "ksi": 16
         },
         "Ward 1": {
@@ -1852,11 +1852,11 @@
         "Ward 2",
         "Ward 6"
       ],
-      "crashes": 774,
-      "injuries": 295,
+      "crashes": 776,
+      "injuries": 298,
       "fatalities": 1,
       "major_injuries": 18,
-      "minor_injuries": 277,
+      "minor_injuries": 280,
       "ksi": 19,
       "mode_ksi": {
         "pedestrian": 5,
@@ -1905,23 +1905,23 @@
       "audit": {
         "date_range": [
           "2022-01-05",
-          "2026-12-20"
+          "2026-12-24"
         ],
         "mean_join_distance_m": 3.9,
         "max_join_distance_m": 24.9,
         "sample_record_ids": [
           "30773953286",
-          "31192730878",
           "31208621395",
           "31205267474",
           "31205379094",
           "31165875050",
+          "31192730878",
           "31328509309",
           "31330433520",
-          "31428928404",
           "31451462029",
-          "31435520758",
           "31459834922",
+          "31428928404",
+          "31435520758",
           "31570626899",
           "31613594262",
           "31681204501"
@@ -2045,18 +2045,18 @@
         "sample_record_ids": [
           "30749519859",
           "31307497963",
-          "31347818114",
           "31346848004",
-          "31452323808",
+          "31347818114",
           "31441587192",
-          "31479609874",
-          "31471916060",
+          "31452323808",
           "31460181533",
+          "31471916060",
+          "31479609874",
           "31513354190",
-          "31651622813",
           "31647007592",
-          "31676091602",
+          "31651622813",
           "31682921513",
+          "31676091602",
           "31721338034"
         ]
       }
@@ -2147,21 +2147,21 @@
         "mean_join_distance_m": 1.1,
         "max_join_distance_m": 24.6,
         "sample_record_ids": [
+          "31045985548",
           "30822707396",
           "31115801665",
           "31117026375",
           "31118218071",
-          "31045985548",
           "31185023697",
-          "31286568460",
-          "31309118254",
           "31307512843",
+          "31309118254",
           "31302095767",
+          "31286568460",
           "31415727595",
           "31410718115",
           "31396285963",
-          "31446821149",
-          "31418588660"
+          "31460123789",
+          "31446821149"
         ]
       }
     },
@@ -2181,19 +2181,19 @@
       ],
       "ward_metrics": {
         "Ward 3": {
-          "crashes": 753,
+          "crashes": 758,
           "fatalities": 0,
-          "major_injuries": 8,
-          "minor_injuries": 200,
-          "injuries": 208,
-          "ksi": 8
+          "major_injuries": 9,
+          "minor_injuries": 203,
+          "injuries": 212,
+          "ksi": 9
         },
         "Ward 2": {
-          "crashes": 348,
+          "crashes": 349,
           "fatalities": 0,
           "major_injuries": 8,
-          "minor_injuries": 72,
-          "injuries": 80,
+          "minor_injuries": 73,
+          "injuries": 81,
           "ksi": 8
         }
       },
@@ -2202,14 +2202,14 @@
         "Ward 2",
         "Ward 3"
       ],
-      "crashes": 1101,
-      "injuries": 288,
+      "crashes": 1107,
+      "injuries": 293,
       "fatalities": 0,
-      "major_injuries": 16,
-      "minor_injuries": 272,
-      "ksi": 16,
+      "major_injuries": 17,
+      "minor_injuries": 276,
+      "ksi": 17,
       "mode_ksi": {
-        "pedestrian": 6,
+        "pedestrian": 7,
         "cyclist": 2,
         "driver": 5,
         "passenger": 0,
@@ -2218,21 +2218,21 @@
       "recommended_interventions": [
         {
           "id": "curb_extension",
-          "trigger": "6 pedestrian KSI; assess crossing conditions",
+          "trigger": "7 pedestrian KSI; assess crossing conditions",
           "review_status": "unreviewed",
           "confidence": "low",
           "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
         },
         {
           "id": "daylighting",
-          "trigger": "6 pedestrian KSI; assess crossing conditions",
+          "trigger": "7 pedestrian KSI; assess crossing conditions",
           "review_status": "unreviewed",
           "confidence": "low",
           "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
         },
         {
           "id": "leading_pedestrian_interval",
-          "trigger": "6 pedestrian KSI; assess crossing conditions",
+          "trigger": "7 pedestrian KSI; assess crossing conditions",
           "review_status": "unreviewed",
           "confidence": "low",
           "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
@@ -2248,7 +2248,7 @@
       "audit": {
         "date_range": [
           "2022-01-03",
-          "2026-12-19"
+          "2026-12-25"
         ],
         "mean_join_distance_m": 0.7,
         "max_join_distance_m": 24.0,
@@ -2256,16 +2256,16 @@
           "30770554638",
           "30777504876",
           "30767567105",
-          "31126458745",
-          "31092170584",
           "31043225793",
-          "31211956435",
+          "31126458745",
           "31128248670",
+          "31092170584",
+          "31211956435",
+          "31227513997",
           "31292036403",
           "31292620747",
-          "31227513997",
-          "31328116120",
           "31315793160",
+          "31328116120",
           "31411154574",
           "31410339804"
         ]
@@ -2303,11 +2303,11 @@
           "ksi": 8
         },
         "Ward 2": {
-          "crashes": 102,
+          "crashes": 103,
           "fatalities": 0,
           "major_injuries": 1,
-          "minor_injuries": 31,
-          "injuries": 32,
+          "minor_injuries": 33,
+          "injuries": 34,
           "ksi": 1
         }
       },
@@ -2317,11 +2317,11 @@
         "Ward 2",
         "Ward 5"
       ],
-      "crashes": 688,
-      "injuries": 222,
+      "crashes": 689,
+      "injuries": 224,
       "fatalities": 1,
       "major_injuries": 13,
-      "minor_injuries": 209,
+      "minor_injuries": 211,
       "ksi": 14,
       "mode_ksi": {
         "pedestrian": 3,
@@ -2370,7 +2370,7 @@
       "audit": {
         "date_range": [
           "2022-01-03",
-          "2026-12-22"
+          "2026-12-24"
         ],
         "mean_join_distance_m": 1.4,
         "max_join_distance_m": 24.2,
@@ -2381,15 +2381,15 @@
           "31349553181",
           "31411513535",
           "31415638070",
-          "31426618545",
           "31442431710",
-          "31478333943",
+          "31426618545",
           "31469930068",
-          "31548647189",
+          "31478333943",
           "31516130826",
+          "31548647189",
           "31570451314",
-          "31615514094",
-          "31612189288"
+          "31612189288",
+          "31615514094"
         ]
       }
     },
@@ -2409,11 +2409,11 @@
       ],
       "ward_metrics": {
         "Ward 8": {
-          "crashes": 562,
+          "crashes": 564,
           "fatalities": 1,
           "major_injuries": 13,
-          "minor_injuries": 200,
-          "injuries": 213,
+          "minor_injuries": 201,
+          "injuries": 214,
           "ksi": 14
         }
       },
@@ -2421,11 +2421,11 @@
       "wards": [
         "Ward 8"
       ],
-      "crashes": 562,
-      "injuries": 213,
+      "crashes": 564,
+      "injuries": 214,
       "fatalities": 1,
       "major_injuries": 13,
-      "minor_injuries": 200,
+      "minor_injuries": 201,
       "ksi": 14,
       "mode_ksi": {
         "pedestrian": 5,
@@ -2474,26 +2474,26 @@
       "audit": {
         "date_range": [
           "2022-01-07",
-          "2026-12-21"
+          "2026-12-26"
         ],
         "mean_join_distance_m": 1.4,
         "max_join_distance_m": 24.8,
         "sample_record_ids": [
-          "30857056256",
           "30903509058",
+          "30857056256",
           "31204891356",
           "31238370149",
           "31389328575",
-          "31415078416",
           "31413396226",
+          "31415078416",
           "31410474667",
           "31396654711",
           "31438248602",
           "31438902010",
           "31418889897",
           "31465615845",
-          "31560300153",
-          "31560925921"
+          "31557105711",
+          "31589592859"
         ]
       }
     },
@@ -2583,19 +2583,19 @@
         "mean_join_distance_m": 2.6,
         "max_join_distance_m": 24.5,
         "sample_record_ids": [
-          "30757915395",
           "30750159674",
-          "30784123569",
+          "30757915395",
           "31042463487",
+          "30784123569",
           "31063711825",
           "31207277541",
           "31162839786",
           "31285047340",
           "31296098358",
-          "31345287280",
           "31343764671",
-          "31351413723",
+          "31345287280",
           "31355531095",
+          "31351413723",
           "31406387185",
           "31428318600"
         ]
@@ -2617,7 +2617,7 @@
       ],
       "ward_metrics": {
         "Ward 2": {
-          "crashes": 480,
+          "crashes": 481,
           "fatalities": 2,
           "major_injuries": 11,
           "minor_injuries": 145,
@@ -2629,7 +2629,7 @@
       "wards": [
         "Ward 2"
       ],
-      "crashes": 480,
+      "crashes": 481,
       "injuries": 156,
       "fatalities": 2,
       "major_injuries": 11,
@@ -2696,8 +2696,8 @@
           "31670954902",
           "31738845277",
           "31955010886",
-          "31996131148",
           "32000811924",
+          "31996131148",
           "32226025172",
           "32491924456",
           "32497577312",
@@ -2727,11 +2727,11 @@
       ],
       "ward_metrics": {
         "Ward 2": {
-          "crashes": 779,
+          "crashes": 780,
           "fatalities": 0,
           "major_injuries": 12,
-          "minor_injuries": 211,
-          "injuries": 223,
+          "minor_injuries": 212,
+          "injuries": 224,
           "ksi": 12
         }
       },
@@ -2739,11 +2739,11 @@
       "wards": [
         "Ward 2"
       ],
-      "crashes": 779,
-      "injuries": 223,
+      "crashes": 780,
+      "injuries": 224,
       "fatalities": 0,
       "major_injuries": 12,
-      "minor_injuries": 211,
+      "minor_injuries": 212,
       "ksi": 12,
       "mode_ksi": {
         "pedestrian": 5,
@@ -2785,7 +2785,7 @@
       "audit": {
         "date_range": [
           "2022-01-01",
-          "2026-12-22"
+          "2026-12-25"
         ],
         "mean_join_distance_m": 10.4,
         "max_join_distance_m": 25.0,
@@ -2793,18 +2793,124 @@
           "30594251793",
           "30749195419",
           "30755378105",
-          "31067311340",
           "31064666394",
+          "31067311340",
           "31315562772",
           "31315784883",
           "31315867716",
-          "31348893339",
           "31388875734",
+          "31348893339",
           "31420168980",
           "31462985618",
           "31553646887",
           "31559993514",
           "31606380963"
+        ]
+      }
+    },
+    {
+      "corridor_id": "13040752_1",
+      "route_name": "GOOD HOPE RD SE",
+      "corridor_name": "Good Hope Rd SE",
+      "location_scope": "Anacostia Dr SE To Unnamed Access Road/Alabama Ave SE",
+      "from_street": "ANACOSTIA DR SE",
+      "to_street": "unnamed access road/ALABAMA AVE SE",
+      "length_mi": 1.484,
+      "source_feature_ids": [
+        74
+      ],
+      "source_lengths_mi": [
+        1.48708574
+      ],
+      "ward_metrics": {
+        "Ward 8": {
+          "crashes": 492,
+          "fatalities": 0,
+          "major_injuries": 7,
+          "minor_injuries": 132,
+          "injuries": 139,
+          "ksi": 7
+        },
+        "Ward 7": {
+          "crashes": 138,
+          "fatalities": 0,
+          "major_injuries": 5,
+          "minor_injuries": 52,
+          "injuries": 57,
+          "ksi": 5
+        }
+      },
+      "tier": 3,
+      "wards": [
+        "Ward 7",
+        "Ward 8"
+      ],
+      "crashes": 630,
+      "injuries": 196,
+      "fatalities": 0,
+      "major_injuries": 12,
+      "minor_injuries": 184,
+      "ksi": 12,
+      "mode_ksi": {
+        "pedestrian": 3,
+        "cyclist": 1,
+        "driver": 6,
+        "passenger": 0,
+        "other": 2
+      },
+      "recommended_interventions": [
+        {
+          "id": "curb_extension",
+          "trigger": "3 pedestrian KSI; assess crossing conditions",
+          "review_status": "unreviewed",
+          "confidence": "low",
+          "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
+        },
+        {
+          "id": "daylighting",
+          "trigger": "3 pedestrian KSI; assess crossing conditions",
+          "review_status": "unreviewed",
+          "confidence": "low",
+          "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
+        },
+        {
+          "id": "leading_pedestrian_interval",
+          "trigger": "3 pedestrian KSI; assess crossing conditions",
+          "review_status": "unreviewed",
+          "confidence": "low",
+          "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
+        },
+        {
+          "id": "protected_bike_lane",
+          "trigger": "1 cyclist KSI; assess network gaps",
+          "review_status": "unreviewed",
+          "confidence": "low",
+          "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
+        }
+      ],
+      "audit": {
+        "date_range": [
+          "2022-01-06",
+          "2026-12-25"
+        ],
+        "mean_join_distance_m": 7.2,
+        "max_join_distance_m": 25.0,
+        "sample_record_ids": [
+          "26904124859",
+          "31025726397",
+          "30954787845",
+          "31200262936",
+          "31210154584",
+          "31168485901",
+          "31312311199",
+          "31369955757",
+          "31403930074",
+          "31468910014",
+          "31557771142",
+          "31567107572",
+          "31614109796",
+          "31692827314",
+          "31712530278"
         ]
       }
     },
@@ -2824,11 +2930,11 @@
       ],
       "ward_metrics": {
         "Ward 5": {
-          "crashes": 465,
+          "crashes": 469,
           "fatalities": 0,
           "major_injuries": 8,
-          "minor_injuries": 151,
-          "injuries": 159,
+          "minor_injuries": 152,
+          "injuries": 160,
           "ksi": 8
         },
         "Ward 6": {
@@ -2853,11 +2959,11 @@
         "Ward 5",
         "Ward 6"
       ],
-      "crashes": 690,
-      "injuries": 240,
+      "crashes": 694,
+      "injuries": 241,
       "fatalities": 0,
       "major_injuries": 11,
-      "minor_injuries": 229,
+      "minor_injuries": 230,
       "ksi": 11,
       "mode_ksi": {
         "pedestrian": 1,
@@ -2892,7 +2998,7 @@
       "audit": {
         "date_range": [
           "2022-01-10",
-          "2026-12-19"
+          "2026-12-25"
         ],
         "mean_join_distance_m": 2.1,
         "max_join_distance_m": 24.0,
@@ -2901,17 +3007,17 @@
           "31180244215",
           "31191698158",
           "31194939522",
-          "31308829262",
-          "31306266238",
           "31297669617",
+          "31306266238",
+          "31308829262",
           "31305209191",
           "31346090356",
-          "31389392053",
           "31381487233",
+          "31389392053",
           "31414528048",
-          "31402259031",
           "31410220797",
-          "31396356323"
+          "31396356323",
+          "31396916542"
         ]
       }
     },
@@ -2931,7 +3037,7 @@
       ],
       "ward_metrics": {
         "Ward 6": {
-          "crashes": 340,
+          "crashes": 341,
           "fatalities": 2,
           "major_injuries": 7,
           "minor_injuries": 104,
@@ -2947,11 +3053,11 @@
           "ksi": 1
         },
         "Ward 2": {
-          "crashes": 226,
+          "crashes": 227,
           "fatalities": 1,
           "major_injuries": 0,
-          "minor_injuries": 67,
-          "injuries": 67,
+          "minor_injuries": 68,
+          "injuries": 68,
           "ksi": 1
         },
         "Unknown ward": {
@@ -2969,11 +3075,11 @@
         "Ward 5",
         "Ward 6"
       ],
-      "crashes": 715,
-      "injuries": 222,
+      "crashes": 717,
+      "injuries": 223,
       "fatalities": 3,
       "major_injuries": 8,
-      "minor_injuries": 214,
+      "minor_injuries": 215,
       "ksi": 11,
       "mode_ksi": {
         "pedestrian": 5,
@@ -3022,9 +3128,9 @@
       "audit": {
         "date_range": [
           "2022-01-01",
-          "2026-12-22"
+          "2026-12-24"
         ],
-        "mean_join_distance_m": 2.0,
+        "mean_join_distance_m": 1.9,
         "max_join_distance_m": 24.3,
         "sample_record_ids": [
           "30746214745",
@@ -3037,117 +3143,11 @@
           "31343890449",
           "31315603641",
           "31385329508",
-          "31433901692",
           "31454922875",
           "31459238297",
+          "31433901692",
           "31436074925",
           "31604436477"
-        ]
-      }
-    },
-    {
-      "corridor_id": "13040752_1",
-      "route_name": "GOOD HOPE RD SE",
-      "corridor_name": "Good Hope Rd SE",
-      "location_scope": "Anacostia Dr SE To Unnamed Access Road/Alabama Ave SE",
-      "from_street": "ANACOSTIA DR SE",
-      "to_street": "unnamed access road/ALABAMA AVE SE",
-      "length_mi": 1.484,
-      "source_feature_ids": [
-        74
-      ],
-      "source_lengths_mi": [
-        1.48708574
-      ],
-      "ward_metrics": {
-        "Ward 8": {
-          "crashes": 490,
-          "fatalities": 0,
-          "major_injuries": 6,
-          "minor_injuries": 132,
-          "injuries": 138,
-          "ksi": 6
-        },
-        "Ward 7": {
-          "crashes": 138,
-          "fatalities": 0,
-          "major_injuries": 5,
-          "minor_injuries": 52,
-          "injuries": 57,
-          "ksi": 5
-        }
-      },
-      "tier": 3,
-      "wards": [
-        "Ward 7",
-        "Ward 8"
-      ],
-      "crashes": 628,
-      "injuries": 195,
-      "fatalities": 0,
-      "major_injuries": 11,
-      "minor_injuries": 184,
-      "ksi": 11,
-      "mode_ksi": {
-        "pedestrian": 2,
-        "cyclist": 1,
-        "driver": 6,
-        "passenger": 0,
-        "other": 2
-      },
-      "recommended_interventions": [
-        {
-          "id": "curb_extension",
-          "trigger": "2 pedestrian KSI; assess crossing conditions",
-          "review_status": "unreviewed",
-          "confidence": "low",
-          "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
-        },
-        {
-          "id": "daylighting",
-          "trigger": "2 pedestrian KSI; assess crossing conditions",
-          "review_status": "unreviewed",
-          "confidence": "low",
-          "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
-        },
-        {
-          "id": "leading_pedestrian_interval",
-          "trigger": "2 pedestrian KSI; assess crossing conditions",
-          "review_status": "unreviewed",
-          "confidence": "low",
-          "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
-        },
-        {
-          "id": "protected_bike_lane",
-          "trigger": "1 cyclist KSI; assess network gaps",
-          "review_status": "unreviewed",
-          "confidence": "low",
-          "uncertainty": "Pattern-screened candidate only; site conditions, existing treatments, accessibility and feasibility require review."
-        }
-      ],
-      "audit": {
-        "date_range": [
-          "2022-01-06",
-          "2026-12-22"
-        ],
-        "mean_join_distance_m": 7.2,
-        "max_join_distance_m": 25.0,
-        "sample_record_ids": [
-          "26904124859",
-          "31025726397",
-          "30954787845",
-          "31210154584",
-          "31200262936",
-          "31168485901",
-          "31312311199",
-          "31369955757",
-          "31403930074",
-          "31468910014",
-          "31567107572",
-          "31557771142",
-          "31614109796",
-          "31692827314",
-          "31708817909"
         ]
       }
     },
@@ -3185,11 +3185,11 @@
           "ksi": 0
         },
         "Ward 8": {
-          "crashes": 11,
+          "crashes": 13,
           "fatalities": 0,
           "major_injuries": 0,
-          "minor_injuries": 1,
-          "injuries": 1,
+          "minor_injuries": 2,
+          "injuries": 2,
           "ksi": 0
         }
       },
@@ -3198,11 +3198,11 @@
         "Ward 6",
         "Ward 8"
       ],
-      "crashes": 467,
-      "injuries": 166,
+      "crashes": 469,
+      "injuries": 167,
       "fatalities": 0,
       "major_injuries": 11,
-      "minor_injuries": 155,
+      "minor_injuries": 156,
       "ksi": 11,
       "mode_ksi": {
         "pedestrian": 4,
@@ -3244,26 +3244,26 @@
       "audit": {
         "date_range": [
           "2022-01-06",
-          "2026-12-11"
+          "2026-12-24"
         ],
         "mean_join_distance_m": 1.0,
         "max_join_distance_m": 21.0,
         "sample_record_ids": [
-          "30824558932",
           "31041687207",
-          "31327819721",
+          "30824558932",
           "31345913696",
-          "31612679129",
+          "31327819721",
           "31600360383",
+          "31612679129",
           "31628946064",
           "31671770803",
           "32031943006",
           "32201261177",
           "32206459203",
           "32449958126",
+          "32538080375",
           "32542460482",
-          "32543026962",
-          "32538080375"
+          "32543026962"
         ]
       }
     },
@@ -3457,8 +3457,8 @@
           "30800325803",
           "31108787421",
           "31295190335",
-          "31348787380",
           "31386073795",
+          "31348787380",
           "31413325880",
           "31480428960",
           "31461111448",
@@ -3467,8 +3467,8 @@
           "31610797451",
           "31615789661",
           "31629110244",
-          "31667231675",
-          "31667557951"
+          "31664205812",
+          "31667231675"
         ]
       }
     },
@@ -3490,7 +3490,7 @@
       ],
       "ward_metrics": {
         "Ward 2": {
-          "crashes": 453,
+          "crashes": 455,
           "fatalities": 2,
           "major_injuries": 6,
           "minor_injuries": 149,
@@ -3511,7 +3511,7 @@
         "Ward 2",
         "Ward 6"
       ],
-      "crashes": 454,
+      "crashes": 456,
       "injuries": 155,
       "fatalities": 2,
       "major_injuries": 6,
@@ -3564,14 +3564,14 @@
       "audit": {
         "date_range": [
           "2022-01-21",
-          "2026-12-20"
+          "2026-12-23"
         ],
         "mean_join_distance_m": 3.1,
         "max_join_distance_m": 24.5,
         "sample_record_ids": [
           "31326334215",
-          "31468463171",
           "31470402053",
+          "31468463171",
           "31511483759",
           "31603685713",
           "31696452447",
@@ -3603,7 +3603,7 @@
       ],
       "ward_metrics": {
         "Ward 6": {
-          "crashes": 218,
+          "crashes": 219,
           "fatalities": 0,
           "major_injuries": 4,
           "minor_injuries": 95,
@@ -3624,7 +3624,7 @@
         "Ward 2",
         "Ward 6"
       ],
-      "crashes": 305,
+      "crashes": 306,
       "injuries": 134,
       "fatalities": 1,
       "major_injuries": 7,
@@ -3656,13 +3656,13 @@
       "audit": {
         "date_range": [
           "2022-01-21",
-          "2026-12-19"
+          "2026-12-23"
         ],
         "mean_join_distance_m": 0.0,
         "max_join_distance_m": 0.2,
         "sample_record_ids": [
-          "31345580197",
           "31338035826",
+          "31345580197",
           "31413727750",
           "31452912087",
           "31640724079",
@@ -3673,9 +3673,9 @@
           "32585930233",
           "32652846614",
           "32932651309",
+          "32987177381",
           "33063152839",
-          "33079922057",
-          "32987177381"
+          "33079922057"
         ]
       }
     },
@@ -3751,16 +3751,16 @@
           "31347239520",
           "31448422138",
           "31482951080",
-          "31592454785",
           "31568754164",
+          "31592454785",
           "31571392549",
           "31603963702",
           "31628280408",
           "31628550427",
           "31680061620",
           "31740532037",
-          "32018036338",
-          "32037827088"
+          "32037319117",
+          "32018036338"
         ]
       }
     },
@@ -3780,11 +3780,11 @@
       ],
       "ward_metrics": {
         "Ward 2": {
-          "crashes": 268,
+          "crashes": 269,
           "fatalities": 0,
           "major_injuries": 6,
-          "minor_injuries": 71,
-          "injuries": 77,
+          "minor_injuries": 73,
+          "injuries": 79,
           "ksi": 6
         }
       },
@@ -3792,11 +3792,11 @@
       "wards": [
         "Ward 2"
       ],
-      "crashes": 268,
-      "injuries": 77,
+      "crashes": 269,
+      "injuries": 79,
       "fatalities": 0,
       "major_injuries": 6,
-      "minor_injuries": 71,
+      "minor_injuries": 73,
       "ksi": 6,
       "mode_ksi": {
         "pedestrian": 2,
@@ -3838,7 +3838,7 @@
       "audit": {
         "date_range": [
           "2022-01-13",
-          "2026-12-17"
+          "2026-12-23"
         ],
         "mean_join_distance_m": 2.4,
         "max_join_distance_m": 24.7,
@@ -3851,8 +3851,8 @@
           "32868922119",
           "32931349534",
           "33715345038",
-          "33903958469",
           "33914046151",
+          "33903958469",
           "33981937480",
           "34296336801",
           "34521602224",
@@ -3982,7 +3982,7 @@
           "ksi": 1
         },
         "Ward 4": {
-          "crashes": 242,
+          "crashes": 243,
           "fatalities": 0,
           "major_injuries": 3,
           "minor_injuries": 84,
@@ -4003,7 +4003,7 @@
         "Ward 4",
         "Ward 5"
       ],
-      "crashes": 422,
+      "crashes": 423,
       "injuries": 145,
       "fatalities": 0,
       "major_injuries": 4,
@@ -4028,16 +4028,16 @@
       "audit": {
         "date_range": [
           "2022-01-03",
-          "2026-12-20"
+          "2026-12-24"
         ],
         "mean_join_distance_m": 1.3,
         "max_join_distance_m": 25.0,
         "sample_record_ids": [
-          "30755933552",
           "30781575553",
+          "30755933552",
           "31112195877",
-          "31189921237",
           "31210401087",
+          "31189921237",
           "31305364602",
           "31341048601",
           "31367263509",
@@ -4047,7 +4047,7 @@
           "31686187772",
           "31720515868",
           "31732447398",
-          "31944047517"
+          "31919556342"
         ]
       }
     },
@@ -4128,8 +4128,8 @@
           "31239186142",
           "31241898486",
           "31706145676",
-          "32018483224",
           "32012109547",
+          "32018483224",
           "32544503994",
           "32609212125",
           "32614971858",
@@ -4204,8 +4204,8 @@
           "32212362822",
           "32447723612",
           "32573225151",
-          "32776527375",
           "32667915790",
+          "32776527375",
           "32966899185",
           "33743107363"
         ]
@@ -4278,8 +4278,8 @@
           "32045045494",
           "32585332003",
           "32928289145",
-          "33593636859",
           "33629930238",
+          "33593636859",
           "33834228655",
           "34551288171",
           "34541297996",
@@ -4441,17 +4441,17 @@
           "31092778164",
           "31232703110",
           "31668930019",
+          "32195581565",
           "32129322964",
           "32219717834",
-          "32195581565",
           "32575584464",
           "33927080275",
           "34154411158",
           "34222840213",
           "34232420309",
           "34931050954",
-          "34973115517",
-          "34966184418"
+          "34966184418",
+          "34973115517"
         ]
       }
     },
@@ -4519,8 +4519,8 @@
           "44882366301",
           "48751747491",
           "48978739667",
-          "50944921652",
           "50939908497",
+          "50944921652",
           "50985196687",
           "51115009618",
           "51167248544",
@@ -5289,12 +5289,12 @@
           "38494311940",
           "38993725746",
           "50069665195",
-          "51589746668",
           "51664861466",
+          "51589746668",
           "52007579266",
           "52262909746",
-          "52353077790",
-          "52304353856"
+          "52304353856",
+          "52353077790"
         ]
       }
     },
@@ -5362,7 +5362,7 @@
           "57938363322",
           "57982030839",
           "60031094433",
-          "60389627621"
+          "60610460704"
         ]
       }
     },
@@ -5427,8 +5427,8 @@
           "54864561923",
           "58132360380",
           "59521126313",
-          "61008485700",
           "61189118729",
+          "61008485700",
           "61380593374",
           "63107296025"
         ]
@@ -5573,7 +5573,7 @@
       ],
       "ward_metrics": {
         "Ward 2": {
-          "crashes": 36,
+          "crashes": 37,
           "fatalities": 0,
           "major_injuries": 0,
           "minor_injuries": 3,
@@ -5585,7 +5585,7 @@
       "wards": [
         "Ward 2"
       ],
-      "crashes": 36,
+      "crashes": 37,
       "injuries": 3,
       "fatalities": 0,
       "major_injuries": 0,
@@ -5602,15 +5602,15 @@
       "audit": {
         "date_range": [
           "2022-01-14",
-          "2026-10-13"
+          "2026-12-24"
         ],
         "mean_join_distance_m": 0.2,
         "max_join_distance_m": 8.5,
         "sample_record_ids": [
           "31211184950",
           "31398615179",
-          "31473258334",
           "31481924424",
+          "31473258334",
           "31645063554",
           "32527059651",
           "33442810859",
